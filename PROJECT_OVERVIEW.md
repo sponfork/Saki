@@ -1,136 +1,142 @@
-# Saki — Project Overview
+# Saki: Project Overview
 
-> Working document. Decisions marked **(decided)** were agreed with the project owner; items marked **(open)** still need an answer.
+Live site: **https://saki-mocha.vercel.app** · Status: **v2, deployed** (November 2026)
+
+This document explains what Saki is, how it is built, why it is built that way, and how to
+maintain it. For a quick start, see `README.md`. For contributor rules, see `CLAUDE.md`.
 
 ## 1. What Saki is
 
-Saki is a **live MLBB draft simulator with an AI coach**. A user runs through a full pick/ban draft (Ranked or MPL tournament format). At every step, Saki:
+Saki is a **live draft simulator for Mobile Legends: Bang Bang (MLBB) with an AI coach**. A user
+plays through a full pick/ban draft in **Tournament (MPL)** or **Ranked** format. At every step Saki:
 
-1. **Ranks candidate picks/bans with deterministic code** using real counter data (exact numbers, no hallucination).
-2. **Explains the top suggestions in Saki's coaching voice** via a hosted LLM (Groq API), which is given only the numbers the engine computed.
+1. **Ranks candidate picks and bans with deterministic code**, using measured counter data from
+   ranked games. The numbers are exact, never generated.
+2. **Shows why**: each suggestion breaks down into counters, risk of being countered, lane fit and
+   meta. A lane board shows where each pick fits.
+3. **Explains the options in a coach's voice on request** ("Ask Saki"), using an LLM that only sees
+   the engine's facts.
 
-## 2. Decisions so far
+Saki **stores no user data**: no accounts, cookies, analytics or database. The draft lives in the
+browser tab. As with any website, the host (Vercel) keeps standard request logs, and fonts load
+from Google Fonts, so both see a visitor's IP address.
 
-| Topic | Decision |
+## 2. Architecture
+
+```
+            ┌──────────── offline, once per game patch ─────────────┐
+            │ scraper/mlbbhub.py → parse.py        → data/heroes.json        (counters)
+            │ scraper/liquipedia.py → liquipedia_parse.py → data/pro_matches.json (MPL games)
+            └────────────────────────────────────────────────────────┘
+                                         │
+ backend/ (FastAPI, Python)              ▼
+   engine/   formats.json   draft turn orders (MPL, Ranked) as data
+             data.py        hero lookup, edge(a, b) in win-rate points, MPL pick/ban stats
+             draft.py       draft state = the list of choices; legality checks
+             scoring.py     pick/ban scores = sum of named factors + evidence
+   llm/      saki.py        fact sheet → Groq LLM → commentary; number guard
+   api/      routes.py      GET /api/heroes, /api/formats · POST /api/draft/suggest, /api/draft/explain
+                                         │
+ frontend/ (React + Vite + TypeScript)   ▼
+   Phase timeline · 5v5 face-off · Saki card · "Why these picks" bars · Lane board · Hero grid
+```
+
+### Key design decisions
+
+| Decision | Why |
 |---|---|
-| Product | Live 5v5 draft simulator with pick + ban suggestions **(decided)** |
-| Draft formats | Both Ranked and Tournament (MPL), selectable **(decided)** |
-| Suggestion logic | Deterministic scoring engine; LLM only explains **(decided)** |
-| Engine factors | Counters vs enemy, avoid being countered, role/lane balance, ban suggestions **(decided)** |
-| Team synergy | **Dropped for v1.** mlbbhub.com has no synergy data (checked: no synergy pages or fields). Possible later stretch: co-pick win rates from Liquipedia pro matches. |
-| LLM | Hosted API only (Groq) **(decided)**; the persona comes from the system prompt |
-| Fine-tuned 7B | Moved to `research/`, not used by the website **(decided)** |
-| Stack | FastAPI (Python) backend + React (Vite + TypeScript) frontend **(decided)** |
-| Hosting | **Vercel Hobby** (free): one project, FastAPI function + React on the CDN, key in Vercel env vars. **(decided 2026-11-29)** Hugging Face Docker Spaces turned out to be paid-only, and the `Dockerfile` is kept as a fallback. |
-| Data freshness | Re-scrape manually each patch, commit the cleaned JSON **(decided)** |
-| Git | Commit directly to `main` on `sponfork/Saki` **(decided)** |
-| Visual design | "Coach's Board ideas in the Neon HUD look" **(decided 2026-11-29)**: near-black background, cut-corner panels, Chakra Petch + Inter fonts, blue side cyan `#22D3EE`, red side orange `#FB923C`, risk rose `#FB7185`. Key pieces: phase timeline, 5v5 hex face-off, Saki card, "why these picks" gain/risk bars, lane board, badged hero grid. Mockups: https://claude.ai/artifact/5Cg4LjE9X6kTdEGjy15nFm (desktop + phone) |
-| Hero portraits | Official MLBB art, downloaded once and served from our own site (no hotlinking), with the footer "Fan project. Not affiliated with Moonton." **(decided)** Source: Moonton's official hero list behind mobilelegends.com/en/hero (`frontend/scripts/fetch-portraits.mjs`, 133/133 matched, 500×500 JPEGs). Files are gitignored; the Vercel/Docker build downloads them. |
+| **The engine decides; the LLM only explains** | LLMs misread and invent numbers. Every suggestion's `factors` add up to its `score`, each has `evidence`, and that evidence is the only input the LLM gets. A guard re-asks once if the reply contains a number that isn't in the fact sheet. |
+| **The headline on Saki's card comes from the engine** | It is instant, free and always exact. The LLM commentary underneath is optional. |
+| **LLM commentary is on demand and cached** | Groq's free tier allows about 1,000 output tokens per minute (~7 answers/minute for the whole site). Answers are cached per draft position. |
+| **Hero slug is the single ID** | Sources spell heroes differently (`X.Borg`, `x-borg`, `xb`). Everything is keyed by slug through `normalize_name()`. Liquipedia aliases resolve through Liquipedia's own `Module:HeroNames` table, never by guessing. |
+| **Draft formats are data** | MPL (ban 3 each, picks 1-2-2-1, ban 2 each, picks 1-2-1) and Ranked (10 blind bans, picks 1-2-2-2-2-1) live in `formats.json`. A new format needs no code. |
+| **Pro data is weighted per format** | All pro data comes from MPL, so it counts fully in MPL (`pro_weight` 1.0) and much less in Ranked (0.25). |
+| **The server re-checks everything** | The browser only sends the list of choices. The server replays it, rejects illegal moves, and never accepts stats or suggestions from the client. |
+| **API-hosted LLM, not the fine-tuned 7B** | The fine-tune's training set was templated (every answer had the same two sentences), so it learned a format, not draft reasoning. A strong hosted model plus a strict prompt does better. The experiment is kept in `research/`. |
 
-## 3. Current state (review, 2026-11-29)
+### Scoring (backend/engine/scoring.py)
 
-### What exists
-- `data-scraper.py`: Playwright scraper for `mlbbhub.com/counter/<hero>` pages, writing `mlbb_raw_stats.json` (126 heroes).
-- `parser.py`: regex parser that writes `mlbb_heroes_clean.json`.
-- `rag_assistant.py`: CLI that matches a hero name in the query and sends its counter data to Groq (`qwen/qwen3.8-27b`).
-- `Tensor_converter.ipynb`: Colab notebook that LoRA-fine-tunes Qwen2.5-7B and runs a Gradio demo.
-- In `~/Projects` (not in the repo): `liquipedia_scraper.py`, `Batched_liquipedia_data.py`, `liquipedia_parsed_matches.json` (113 MPL S18 playoff games from ID/PH/MY with picks and bans), and `saki_training_dataset.jsonl` (113 rows).
+Edges are win-rate percentage points ("pp") gained in a matchup, typically 1.5 to 5.
 
-### Problems found
-1. **The parser loses ~66% of the data.** The site lists 947 counter matchups and only 318 survive. Example: Silvanna has 17 counters and 5 are kept; Belerick (+3.1, ranked #3) is missing. The regex targets summary sentences instead of the ranked list.
-2. **Merged names**: entries such as `"Benedetta and X.Borg"` and `"Hilda and Lapu-Lapu"` are stored as one hero with one score.
-3. **Name mismatches**: hero names come from URL slugs (`X Borg`, `Yi Sun Shin`, `Lapu Lapu`) while counter names keep their real spelling (`X.Borg`, `Yi Sun-shin`, `Lapu-Lapu`). Angela, Khaleed and Kimmy appear as counters but have no hero entry.
-4. **Unused data in the raw scrape**: "heroes X is strong against", role and lane of each counter, hero role, overall win rate, and game-phase strength (early/mid/late).
-5. **The README's dual-model pipeline isn't implemented.** The 27B CLI and the 7B notebook are separate.
-6. **The fine-tune training data is templated.** All 113 assistant replies are the same two-sentence template with hero names filled in, so the 7B model learned a format, not draft reasoning. This is why the website uses an API model with a good system prompt.
-7. **The RAG lookup is fragile**: it matches the first substring only, falls back to dumping 20 random heroes, and reloads the JSON on every query.
-8. **Housekeeping**: no `requirements.txt`, no tests, an empty `mlbb_heroes.json`, the raw scrape is committed, and the model ID is hardcoded.
+- **Pick** for team S, candidate c: `counters` (+Σ how much c beats enemy picks) · `countered`
+  (−Σ how much enemy picks beat c) · `exposure` (−0.5 × the strongest counter to c that is still
+  available, while the enemy has picks left) · `lane` (+3 if c fills a lane S still needs, −4 if not;
+  dual-lane heroes count for either lane) · `meta` (+0.3 per % ranked win rate above 50, + pro presence).
+- **Ban**: `threat` (+Σ how much c beats S's picks) · `enemy_lane` (+1 if the enemy still needs c's
+  lane) · `meta` (with pro presence weighted higher).
 
-### Data source notes
-- mlbbhub.com `robots.txt` allows `/counter/*` and disallows `/api/`. Keep the polite delay and credit mlbbhub on the site. **(open)** Read their ToS before the public launch.
-- Liquipedia's content is CC-BY-SA, and their API terms ask for a descriptive User-Agent and rate limiting. Credit them if pro data is shown.
+The weights in `WEIGHTS` are a tuned first guess. Change them by playing drafts and comparing.
 
-## 4. Target architecture
+## 3. Data sources
 
-```
-scraper/ (offline, run each patch)
-  mlbbhub counter pages ──► raw JSON ──► parser ──► data/heroes.json
-  liquipedia MPL games  ──► data/pro_matches.json   (pick/ban rates)
-                                   │
-backend/ (FastAPI)                 ▼
-  engine/   pure functions: score_picks(draft_state), score_bans(draft_state)
-  api/      POST /suggest  → ranked candidates + score breakdown
-            POST /explain  → Saki's commentary (Groq), given the engine output
-            GET  /heroes   → hero list for the UI
-                                   │
-frontend/ (React + Vite + TS)      ▼
-  Draft board: format picker, ban/pick slots for both sides, hero grid,
-  suggestion panel (numbers), "Ask Saki" explanation panel
+| Source | What we use | Notes |
+|---|---|---|
+| [mlbbhub.com](https://mlbbhub.com) `/counter/<hero>` | Counter and "strong against" edges, role, lane, ranked win rate, game-phase strength | Allowed by `robots.txt` (the `/api/` paths are disallowed and never used). 1 request/second. Credited on the site. The parser checks every list against the count the page states. |
+| [Liquipedia](https://liquipedia.net/mobilelegends) | 113 MPL Season 18 playoff games (ID, PH, MY): picks, bans, sides, winner | CC-BY-SA 3.0. Identifying User-Agent, 2.5 s between requests. Credited on the site. |
+| Moonton's official hero list (behind mobilelegends.com/en/hero) | Hero portraits | Art © Moonton. Downloaded at build time, **not stored in git**. If it fails, the UI shows initials. |
+| [Groq](https://groq.com) | LLM for Saki's commentary (`qwen/qwen3.8-27b` by default, set with `GROQ_MODEL`) | The key is set only as an environment variable. |
+
+Saki is a fan project, **not affiliated with Moonton**. MIT covers the code only, not game assets or third-party data.
+
+## 4. Maintenance
+
+**After a game patch** (new heroes or balance changes):
+
+```bash
+python -m scraper.mlbbhub --all && python -m scraper.parse          # counters (~3 min)
+python -m scraper.liquipedia && python -m scraper.liquipedia_parse  # pro games, when a new season ends
+(cd frontend && npm run portraits -- --force)                       # local portraits
+pytest && (cd frontend && npm test)
+git add data && git commit -m "Refresh data for patch X" && git push   # Vercel redeploys
 ```
 
-### Clean hero data shape (proposed)
-```json
-{
-  "slug": "x-borg",
-  "name": "X.Borg",
-  "role": "Fighter",
-  "lanes": ["EXP"],
-  "win_rate": 50.1,
-  "peak_phase": "late",
-  "countered_by":   [{"slug": "khufra", "edge_pp": 3.4}],
-  "strong_against": [{"slug": "aamon",  "edge_pp": 2.8}]
-}
-```
-The canonical key is the **slug**, and every reference uses slugs. A single `normalize_name()` handles spellings like `X.Borg`/`x borg`/`xborg`.
+The parser fails loudly if a page's count doesn't match what was parsed, and the data tests fail if
+pages from different scrapes are mixed. To add a Liquipedia tournament, add its page to `PAGES` in
+`scraper/liquipedia.py`.
 
-### Scoring engine (first version, weights to tune)
-For each available hero `c` (not picked or banned):
-- `+ Σ edge(c beats enemy_i)`: c counters enemy picks
-- `− Σ edge(enemy_i beats c)`: avoid picks that are already countered
-- `+ role_bonus` when c fills a lane our team is missing, and a big penalty for a duplicate lane
-- Ban score: pro ban/pick rate + threat to our current picks (`Σ edge(c beats ally_i)`)
+**Tests:** run them before pushing code changes. Nothing needs to run on a schedule: the live site has
+no state to check.
 
-The engine returns a breakdown per candidate so both the UI and the LLM can show *why* a hero is suggested.
+## 5. Deployment (Vercel)
 
-### Draft formats
-Store each format as **config data** (an ordered list of `(side, action)` steps), not code. **(open)** Check the exact current sequences in-game before encoding them:
-- Ranked (Mythic): 5 bans per side over two ban phases, alternating picks.
-- Tournament (MPL): ban 3 / pick 3 / ban 2 / pick 2 per side, with the standard blue/red order.
+Saki runs on **Vercel's free Hobby plan** (non-commercial use), as one project with two **services**
+(`vercel.json`; Services are a Vercel beta):
 
-## 5. Roadmap
+| Service | Root | Public path | Job |
+|---|---|---|---|
+| `app` | `.` | `/api/*` | FastAPI (entry point `app.py`) |
+| `frontend` | `frontend/` | everything else | Vite build plus portrait download |
 
-Each phase ends with something runnable, and is committed to `main`.
+There are no service bindings, because the browser calls `/api` on the same domain.
 
-- **Phase 0 — Repo cleanup** ✅ (2026-11-29): new folder layout, `requirements.txt`, `.env.example`, move the notebook and CLI to `research/`, bring the Liquipedia scripts and data in from `~/Projects`, delete the empty `mlbb_heroes.json`.
-- **Phase 1 — Fix the data** ✅ (2026-11-29): 133 heroes, 988 counter + 992 strong-against edges; 113 pro games with blue/red sides and names fixed via Liquipedia's alias table; 27 tests. Original plan: rewrite the parser on the existing raw scrape (no re-scrape needed), normalize names, parse strong-against, roles, lanes and win rate. Add tests that check parsed counts against the site's own "N measured counters" (target: 947 counters).
-- **Phase 2 — Engine** (✅ 2026-11-29 for MPL; Ranked format waiting for its turn order): draft state model, format configs, pick and ban scoring, unit tests.
-- **Phase 3 — API** ✅ (2026-11-29: /api/heroes, /formats, /draft/suggest, /draft/explain; number guard re-asks once if Saki uses a number that isn't in the fact sheet): FastAPI endpoints, CORS, Groq `/explain` with a Saki system prompt, model ID from env.
-- **Phase 4 — Frontend** ✅ (2026-11-29: built from the chosen design, desktop and phone; Saki commentary is on demand because of Groq's free-tier limit; portraits still to source): draft board UI that talks to the API.
-- **Phase 5 — Deploy** (Vercel config ✅, tested by running its build command and the server in a clean copy; see the Deploy guide below): plus a README rewrite with mlbbhub/Liquipedia credits.
-- **Later / stretch**: synergy from Moonton's official hero records (`relation.assist` = best teammates; also `strong`/`weak`), or from pro co-picks; more pro tournaments, a scheduled re-scrape, revisiting fine-tuning with real (non-templated) training data.
+**Setting it up from scratch:**
+1. Sign in at https://vercel.com with GitHub. **Add New → Project** → import the repo, keeping the repo root.
+2. Add the environment variable `GROQ_API_KEY` (optionally `GROQ_MODEL`). Never commit keys: all `*.env` files are gitignored.
+3. **Deploy.** After that, every push to `main` redeploys automatically.
 
-## 6. Open questions
-- Check mlbbhub's ToS for public reuse.
-- ~~MPL draft sequence~~ confirmed by the owner (2026-11-29). **Ranked sequence still needed.**
-- ~~Mixed snapshot dates~~ fixed: full re-scrape 2026-11-29, all pages dated Nov 27, 2026.
-- ~~Groq model ID~~ `qwen/qwen3.8-27b` checked on Groq (2026-11-29).
-- `~/Projects/main` is an unknown compiled binary. What is it, and does it belong to Saki?
+**Troubleshooting:** Project → *Deployments* → *Build Logs* / *Runtime Logs*. "Saki's commentary is off"
+means `GROQ_API_KEY` is missing: add it, then redeploy. "Saki is busy" means the Groq per-minute limit was hit.
 
-## Deploy guide: Vercel
+A `Dockerfile` is included as a fallback for Docker hosts (e.g. Render). It serves the site and API
+from one container on `$PORT`.
 
-Hugging Face only offers Static Spaces on the free plan (Docker/Gradio need a paid tier, checked 2026-11-29),
-so Saki runs on **Vercel's free Hobby plan** (non-commercial use; a fan project is fine). One project, two
-**services** (`vercel.json`, Services are a Vercel beta): `app` (FastAPI) serves `/api/*`, and `frontend` (Vite +
-portraits) serves everything else.
+## 6. Project history
 
-1. Sign up at https://vercel.com with **Continue with GitHub** (Hobby plan, free).
-2. **Add New → Project** → import `sponfork/Saki`. Leave Root Directory as the repo root.
-   Vercel reads `vercel.json` and sets up both services (`app` and `frontend`).
-3. **Environment Variables** (on the same screen or later under Settings): add `GROQ_API_KEY` = your key.
-   Optional: `GROQ_MODEL` = `qwen/qwen3.8-27b`. Never commit the key.
-4. Click **Deploy**. The build takes a few minutes (npm install, portraits, Vite build).
-   Your site is at `https://<project-name>.vercel.app`.
-5. After that, every `git push origin main` redeploys automatically.
+The project started as a CLI RAG assistant plus a Colab LoRA fine-tune, and was rebuilt in November 2026:
 
-Troubleshooting: Project → *Deployments* → a deployment → *Build Logs* / *Runtime Logs*.
-"Saki's commentary is off" means `GROQ_API_KEY` is missing: add it, then *Redeploy*.
+1. **Data fixes:** the original regex parser kept 318 of 947 counter matchups, merged names
+   ("Benedetta and X.Borg"), and mismatched spellings. The rewrite reads each ranked list line by line and
+   checks it against the counts the page states. 7 heroes missing from the scrape were added, and the
+   Liquipedia parser stopped truncating names (`x.borg` → `x`).
+2. **Engine and API:** deterministic scoring with explainable factors, MPL and Ranked formats, and FastAPI with tests.
+3. **Frontend:** three visual directions were mocked up. The chosen one combines a coach's-board layout
+   (lane board, gain/risk bars) with a neon HUD look.
+4. **Deployment:** Hugging Face Docker Spaces turned out to be paid-only, so the site moved to Vercel.
+
+## 7. Ideas for later
+
+- **Synergy:** Moonton's official hero records list each hero's best teammates (`relation.assist`)
+  and who they're strong or weak against. That could become a synergy factor.
+- Show small portraits instead of initials in ban slots (two heroes can share initials).
+- More pro tournaments, and tuning `WEIGHTS` against pro draft outcomes.
+- A scheduled data refresh (e.g. a GitHub Action), and CI that runs the tests on every push.

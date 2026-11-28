@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coach. See `PROJECT_OVERVIEW.md` for the product plan, decisions and roadmap, and keep it updated when decisions change.
+Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coach. Live at https://saki-mocha.vercel.app. See `PROJECT_OVERVIEW.md` for architecture, decisions, data sources and maintenance, and keep it updated when decisions change.
 
 ## Working with the owner
 - The owner is **learning**. Explain each change: what it does, why, and any concept that may be new. Work in small steps rather than big drops.
@@ -25,10 +25,10 @@ scraper/      mlbbhub.py → parse.py (counters), liquipedia.py → liquipedia_p
 data/         committed clean JSON: heroes.json (from mlbbhub), pro_matches.json (from Liquipedia)
 data/raw/     raw scrape dumps (gitignored; regenerate with the scrapers)
 research/     legacy fine-tune notebook, rag_assistant.py, training dataset — not used by the site
-backend/      engine/ (Phase 2 ✅): formats.json (turn orders), data.py, draft.py, scoring.py (WEIGHTS)
-              api/ (Phase 3 ✅): schemas.py, routes.py under /api; llm/saki.py: prompt, fact sheet, number guard
+backend/      engine/: formats.json (turn orders), data.py, draft.py, scoring.py (WEIGHTS)
+              api/: schemas.py, routes.py under /api; llm/saki.py: prompt, fact sheet, number guard
               main.py: FastAPI app + CORS; config.py: settings from env/.env
-frontend/     (Phase 4 ✅) React + Vite + TypeScript: src/api.ts (types mirror backend schemas), draft.ts,
+frontend/     React + Vite + TypeScript: src/api.ts (types mirror backend schemas), draft.ts,
               lanes.ts, evidence.ts (pure, tested in logic.test.ts), components/*, styles.css (theme variables)
               public/portraits/<slug>.jpg (optional; falls back to initials), from scripts/fetch-portraits.mjs
 tests/        pytest; fixtures/ holds sample raw pages so tests run without data/raw/
@@ -43,8 +43,8 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Hero portraits (Moonton art, gitignored, never commit): `cd frontend && npm run portraits` (`-- --force` after a patch)
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
-- Tests: `pytest`
-- Deploy: **Vercel** (Hobby), **services mode** (`vercel.json`): service `app` = FastAPI (root `.`, entrypoint `app.py`), public at `/api/*`; service `frontend` = Vite (root `frontend/`, builds portraits + site), public at `/*`. No bindings: no service calls another server-side, and the browser uses relative `/api` URLs. `requirements.txt` = server deps only (Vercel installs it; keep Playwright/pytest in `requirements-dev.txt`). `Dockerfile` = fallback for Docker hosts. Guide: PROJECT_OVERVIEW.md → Deploy guide
+- Tests: `pytest` and `cd frontend && npm test`. Run both before pushing code changes.
+- Deploy: **Vercel** (Hobby), **services mode** (`vercel.json`): service `app` = FastAPI (root `.`, entrypoint `app.py`), public at `/api/*`; service `frontend` = Vite (root `frontend/`, builds portraits + site), public at `/*`. No bindings: no service calls another server-side, and the browser uses relative `/api` URLs. `requirements.txt` = server deps only (Vercel installs it; keep Playwright/pytest in `requirements-dev.txt`). `Dockerfile` = fallback for Docker hosts. Guide: PROJECT_OVERVIEW.md → Deployment
 - Backend: `uvicorn backend.main:app --reload`, with docs at http://127.0.0.1:8000/docs
 - Frontend dev: run the backend on :8000, then `cd frontend && npm run dev` (Vite proxies /api)
 - Frontend tests/build: `cd frontend && npm test && npm run build`. A built `frontend/dist` is served by FastAPI at `/`

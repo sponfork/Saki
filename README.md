@@ -2,6 +2,8 @@
 
 **A live draft simulator for Mobile Legends: Bang Bang, with an AI coach.**
 
+**Live: https://saki-mocha.vercel.app**
+
 Run a full pick/ban draft in **Tournament (MPL)** or **Ranked** format. At every step Saki ranks
 the best picks and bans from real ranked counter data, shows *why* (what each hero counters, which
 lane it fills, what could counter it back), and can talk you through the options in a coach's voice.
@@ -41,7 +43,7 @@ For frontend work, use `npm run dev` (port 5173) while the backend runs.
 `vercel.json` defines two Vercel services on one domain: **`app`** (FastAPI, entry point `app.py`) handles
 `/api/*`, and **`frontend`** (Vite) builds the React site and downloads portraits, serving everything else.
 Import the GitHub repo in Vercel and add `GROQ_API_KEY` as an environment variable.
-Step-by-step: `PROJECT_OVERVIEW.md` → Deploy guide. A `Dockerfile` is included for Docker hosts (e.g. Render).
+Step-by-step: `PROJECT_OVERVIEW.md` → Deployment. A `Dockerfile` is included for Docker hosts (e.g. Render).
 
 ## Refreshing data after a game patch
 
