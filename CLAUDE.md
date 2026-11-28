@@ -14,23 +14,24 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 - Engine functions are pure (draft state in, ranked suggestions + score breakdown out) and have unit tests.
 - Secrets live only in `.env` (`GROQ_API_KEY`, `GROQ_MODEL`), which is gitignored. Keep `.env.example` in sync.
 
-## Layout (target — see roadmap Phase 0)
+## Layout
 ```
-scraper/      mlbbhub + liquipedia scrapers and parser (run offline, each patch)
-data/         committed clean JSON (heroes.json, pro_matches.json); raw scrapes in data/raw/ (gitignored)
-backend/      FastAPI app: engine/ (scoring), api/ (routes), llm/ (Groq client + Saki prompt)
-frontend/     React + Vite + TypeScript draft board
+scraper/      mlbbhub.py, liquipedia.py (scrapers), parse.py, paths.py (all file locations)
+data/         committed clean JSON (mlbb_heroes_clean.json → heroes.json in Phase 1, pro_matches.json)
+data/raw/     raw scrape dumps (gitignored; regenerate with the scrapers)
 research/     legacy fine-tune notebook, rag_assistant.py, training dataset — not used by the site
-tests/        pytest
+backend/      (Phase 2–3) FastAPI app: engine/ (scoring), api/ (routes), llm/ (Groq client + Saki prompt)
+frontend/     (Phase 4) React + Vite + TypeScript draft board
+tests/        (Phase 1+) pytest
 ```
+File paths go through `scraper/paths.py`. Never use bare relative filenames.
 
 ## Commands
-_Fill in as each phase lands._
-- Setup: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
-- Parse data: `python -m scraper.parse` (re-scrape only when a new patch lands: `python -m scraper.mlbbhub`)
-- Tests: `pytest`
-- Backend: `uvicorn backend.main:app --reload`
-- Frontend: `cd frontend && npm install && npm run dev`
+Run everything from the repo root. Scripts are modules (`python -m scraper.x`) so that `from scraper...` imports work.
+- Setup: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && playwright install chromium`
+- Parse data: `python -m scraper.parse`
+- Re-scrape (only when a new patch lands): `python -m scraper.mlbbhub`, `python -m scraper.liquipedia`
+- _Coming in later phases:_ `pytest`, `uvicorn backend.main:app --reload`, `cd frontend && npm run dev`
 
 ## Data sources
 - mlbbhub.com `/counter/<slug>` pages: counter edges in win-rate percentage points ("pp"). Keep the polite delay between requests, never hit `/api/`, and credit mlbbhub in the UI.

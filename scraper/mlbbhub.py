@@ -2,6 +2,8 @@ import json
 import time
 from playwright.sync_api import sync_playwright
 
+from scraper.paths import MLBBHUB_RAW
+
 BASE_URL = "https://mlbbhub.com/counter"
 
 def get_all_hero_slugs(page):
@@ -51,10 +53,11 @@ def scrape_all_counters():
             # Polite delay to prevent connection drops
             time.sleep(0.4)
 
-        with open("mlbb_raw_stats.json", "w", encoding="utf-8") as f:
+        MLBBHUB_RAW.parent.mkdir(parents=True, exist_ok=True)
+        with open(MLBBHUB_RAW, "w", encoding="utf-8") as f:
             json.dump(all_raw_data, f, indent=4)
             
-        print(f"[+] Successfully saved raw data for {len(all_raw_data)} heroes to mlbb_raw_stats.json!")
+        print(f"[+] Successfully saved raw data for {len(all_raw_data)} heroes to {MLBBHUB_RAW}!")
         browser.close()
 
 if __name__ == "__main__":

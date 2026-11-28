@@ -1,0 +1,3618 @@
+[
+  {
+    "region": "ID",
+    "length": "24:23",
+    "winner": [
+      "alice",
+      "aulus",
+      "yve",
+      "kimmy",
+      "atlas"
+    ],
+    "loser": [
+      "cici",
+      "nolan",
+      "valir",
+      "obsidia",
+      "kalea"
+    ],
+    "t1_bans": [
+      "fanny",
+      "valentina",
+      "harley",
+      "uranus",
+      "arlott"
+    ],
+    "t2_bans": [
+      "freya",
+      "paquito",
+      "masha",
+      "lylia",
+      "zetian"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:45",
+    "winner": [
+      "sora",
+      "aulus",
+      "zhuxin",
+      "clint",
+      "kalea"
+    ],
+    "loser": [
+      "uranus",
+      "nolan",
+      "kimmy",
+      "chou",
+      "belerick"
+    ],
+    "t1_bans": [
+      "fanny",
+      "alice",
+      "atlas",
+      "marcel",
+      "valentina"
+    ],
+    "t2_bans": [
+      "freya",
+      "paquito",
+      "masha",
+      "esmeralda",
+      "hirara"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "18:41",
+    "winner": [
+      "carmilla",
+      "hirara",
+      "eudora",
+      "claude",
+      "kalea"
+    ],
+    "loser": [
+      "barats",
+      "aulus",
+      "zhuxin",
+      "kimmy",
+      "atlas"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "alice",
+      "zetian",
+      "lylia"
+    ],
+    "t2_bans": [
+      "masha",
+      "freya",
+      "paquito",
+      "clint",
+      "uranus"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "11:40",
+    "winner": [
+      "carmilla",
+      "hirara",
+      "valir",
+      "moskov",
+      "kalea"
+    ],
+    "loser": [
+      "uranus",
+      "aulus",
+      "kimmy",
+      "obsidia",
+      "atlas"
+    ],
+    "t1_bans": [
+      "fanny",
+      "alice",
+      "esmeralda",
+      "harley",
+      "zetian"
+    ],
+    "t2_bans": [
+      "masha",
+      "paquito",
+      "freya",
+      "clint",
+      "lylia"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "19:39",
+    "winner": [
+      "yz",
+      "nolan",
+      "kimmy",
+      "esmeralda",
+      "masha"
+    ],
+    "loser": [
+      "dyrroth",
+      "suyou",
+      "lylia",
+      "paquito",
+      "kalea"
+    ],
+    "t1_bans": [
+      "carmilla",
+      "zhuxin",
+      "alice",
+      "aulus",
+      "cici"
+    ],
+    "t2_bans": [
+      "marcel",
+      "freya",
+      "chou",
+      "valentina",
+      "valir"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "26:01",
+    "winner": [
+      "alice",
+      "aulus",
+      "kimmy",
+      "lesley",
+      "gloo"
+    ],
+    "loser": [
+      "phoveus",
+      "nolan",
+      "valir",
+      "cici",
+      "mathilda"
+    ],
+    "t1_bans": [
+      "carmilla",
+      "zhuxin",
+      "kalea",
+      "estes",
+      "paquito"
+    ],
+    "t2_bans": [
+      "marcel",
+      "freya",
+      "masha",
+      "faramis",
+      "lylia"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:11",
+    "winner": [
+      "cici",
+      "alice",
+      "lylia",
+      "paquito",
+      "masha"
+    ],
+    "loser": [
+      "freya",
+      "aulus",
+      "zhuxin",
+      "moskov",
+      "kalea"
+    ],
+    "t1_bans": [
+      "carmilla",
+      "kimmy",
+      "nolan",
+      "hirara",
+      "phoveus"
+    ],
+    "t2_bans": [
+      "marcel",
+      "esmeralda",
+      "fanny",
+      "alpha",
+      "chou"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "16:36",
+    "winner": [
+      "yu",
+      "fanny",
+      "selena",
+      "cici",
+      "kalea"
+    ],
+    "loser": [
+      "esmeralda",
+      "suyou",
+      "kagura",
+      "kimmy",
+      "badang"
+    ],
+    "t1_bans": [
+      "carmilla",
+      "alice",
+      "lylia",
+      "obsidia",
+      "paquito"
+    ],
+    "t2_bans": [
+      "marcel",
+      "freya",
+      "masha",
+      "dyrroth",
+      "chou"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:57",
+    "winner": [
+      "esmeralda",
+      "nolan",
+      "novaria",
+      "cici",
+      "gloo"
+    ],
+    "loser": [
+      "sora",
+      "aulus",
+      "lylia",
+      "paquito",
+      "atlas"
+    ],
+    "t1_bans": [
+      "masha",
+      "kalea",
+      "alice",
+      "dyrroth",
+      "lesley"
+    ],
+    "t2_bans": [
+      "marcel",
+      "fanny",
+      "selena",
+      "valir",
+      "valentina"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "13:16",
+    "winner": [
+      "atlas",
+      "suyou",
+      "kimmy",
+      "cici",
+      "gloo"
+    ],
+    "loser": [
+      "sora",
+      "hirara",
+      "valentina",
+      "paquito",
+      "carmilla"
+    ],
+    "t1_bans": [
+      "kalea",
+      "marcel",
+      "esmeralda",
+      "phoveus",
+      "obsidia"
+    ],
+    "t2_bans": [
+      "aulus",
+      "masha",
+      "freya",
+      "alice",
+      "arlott"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "13:44",
+    "winner": [
+      "masha",
+      "paquito",
+      "valir",
+      "chou",
+      "atlas"
+    ],
+    "loser": [
+      "alice",
+      "suyou",
+      "zhuxin",
+      "freya",
+      "rafaela"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "kalea",
+      "kimmy",
+      "hirara",
+      "carmilla"
+    ],
+    "t2_bans": [
+      "aulus",
+      "marcel",
+      "valentina",
+      "estes",
+      "lylia"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "21:26",
+    "winner": [
+      "freya",
+      "paquito",
+      "zhuxin",
+      "chou",
+      "belerick"
+    ],
+    "loser": [
+      "sora",
+      "hirara",
+      "valir",
+      "clint",
+      "masha"
+    ],
+    "t1_bans": [
+      "marcel",
+      "kalea",
+      "atlas",
+      "phoveus",
+      "obsidia"
+    ],
+    "t2_bans": [
+      "aulus",
+      "esmeralda",
+      "nolan",
+      "khaleed",
+      "valentina"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:01",
+    "winner": [
+      "uranus",
+      "nolan",
+      "zhuxin",
+      "obsidia",
+      "hilda"
+    ],
+    "loser": [
+      "alice",
+      "hirara",
+      "kimmy",
+      "claude",
+      "marcel"
+    ],
+    "t1_bans": [
+      "kalea",
+      "masha",
+      "freya",
+      "cici",
+      "sora"
+    ],
+    "t2_bans": [
+      "aulus",
+      "paquito",
+      "esmeralda",
+      "gloo",
+      "atlas"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "13:23",
+    "winner": [
+      "freya",
+      "hirara",
+      "lylia",
+      "harith",
+      "masha"
+    ],
+    "loser": [
+      "uranus",
+      "alice",
+      "kimmy",
+      "cici",
+      "gatot"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "eudora",
+      "kalea",
+      "aulus"
+    ],
+    "t2_bans": [
+      "zhuxin",
+      "nolan",
+      "paquito",
+      "zetian",
+      "valir"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:20",
+    "winner": [
+      "kalea",
+      "aulus",
+      "zhuxin",
+      "bruno",
+      "marcel"
+    ],
+    "loser": [
+      "carmilla",
+      "nolan",
+      "selena",
+      "claude",
+      "masha"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "eudora",
+      "chou",
+      "alice"
+    ],
+    "t2_bans": [
+      "paquito",
+      "lylia",
+      "freya",
+      "cici",
+      "atlas"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "16:59",
+    "winner": [
+      "alice",
+      "nolan",
+      "valir",
+      "paquito",
+      "gloo"
+    ],
+    "loser": [
+      "yz",
+      "hirara",
+      "zhuxin",
+      "cici",
+      "atlas"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "masha",
+      "lylia",
+      "selena"
+    ],
+    "t2_bans": [
+      "freya",
+      "kalea",
+      "marcel",
+      "valentina",
+      "moskov"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "22:51",
+    "winner": [
+      "atlas",
+      "nolan",
+      "zetian",
+      "harith",
+      "marcel"
+    ],
+    "loser": [
+      "yz",
+      "yss",
+      "novaria",
+      "cici",
+      "gloo"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "paquito",
+      "alice",
+      "harley"
+    ],
+    "t2_bans": [
+      "masha",
+      "kalea",
+      "freya",
+      "lylia",
+      "zhuxin"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "21:28",
+    "winner": [
+      "barats",
+      "suyou",
+      "eudora",
+      "freya",
+      "khaleed"
+    ],
+    "loser": [
+      "uranus",
+      "nolan",
+      "valir",
+      "paquito",
+      "marcel"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "zhuxin",
+      "selena",
+      "alice"
+    ],
+    "t2_bans": [
+      "masha",
+      "kalea",
+      "atlas",
+      "gloo",
+      "hilda"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "09:04",
+    "winner": [
+      "freya",
+      "nolan",
+      "yve",
+      "chou",
+      "gloo"
+    ],
+    "loser": [
+      "yz",
+      "aulus",
+      "zhuxin",
+      "paquito",
+      "khaleed"
+    ],
+    "t1_bans": [
+      "masha",
+      "marcel",
+      "selena",
+      "obsidia",
+      "valir"
+    ],
+    "t2_bans": [
+      "atlas",
+      "kalea",
+      "esmeralda",
+      "suyou",
+      "hirara"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "11:34",
+    "winner": [
+      "yz",
+      "nolan",
+      "zhuxin",
+      "chou",
+      "atlas"
+    ],
+    "loser": [
+      "carmilla",
+      "aulus",
+      "kimmy",
+      "paquito",
+      "hylos"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "marcel",
+      "val",
+      "alice"
+    ],
+    "t2_bans": [
+      "masha",
+      "freya",
+      "kalea",
+      "estes",
+      "valir"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "13:30",
+    "winner": [
+      "phoveus",
+      "nolan",
+      "zhuxin",
+      "obsidia",
+      "badang"
+    ],
+    "loser": [
+      "freya",
+      "suyou",
+      "zetian",
+      "paquito",
+      "atlas"
+    ],
+    "t1_bans": [
+      "fanny",
+      "masha",
+      "yve",
+      "uranus",
+      "sora"
+    ],
+    "t2_bans": [
+      "kalea",
+      "esmeralda",
+      "eudora",
+      "gloo",
+      "marcel"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "17:39",
+    "winner": [
+      "alice",
+      "nolan",
+      "yve",
+      "cici",
+      "gloo"
+    ],
+    "loser": [
+      "esmeralda",
+      "suyou",
+      "valir",
+      "harith",
+      "khaleed"
+    ],
+    "t1_bans": [
+      "chou",
+      "fanny",
+      "masha",
+      "selena",
+      "claude"
+    ],
+    "t2_bans": [
+      "kalea",
+      "zhuxin",
+      "freya",
+      "badang",
+      "atlas"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "19:06",
+    "winner": [
+      "belerick",
+      "aulus",
+      "zetian",
+      "cici",
+      "masha"
+    ],
+    "loser": [
+      "freya",
+      "suyou",
+      "valir",
+      "chou",
+      "atlas"
+    ],
+    "t1_bans": [
+      "kalea",
+      "marcel",
+      "nolan",
+      "lylia",
+      "valentina"
+    ],
+    "t2_bans": [
+      "paquito",
+      "esmeralda",
+      "zhuxin",
+      "alice",
+      "hirara"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "17:57",
+    "winner": [
+      "uranus",
+      "aulus",
+      "kimmy",
+      "freya",
+      "gatotkaca"
+    ],
+    "loser": [
+      "yu",
+      "alice",
+      "valir",
+      "cici",
+      "masha"
+    ],
+    "t1_bans": [
+      "kalea",
+      "marcel",
+      "nolan",
+      "zetian",
+      "lylia"
+    ],
+    "t2_bans": [
+      "paquito",
+      "esmeralda",
+      "zhuxin",
+      "atlas",
+      "belerick"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:13",
+    "winner": [
+      "belerick",
+      "hirara",
+      "estes",
+      "kimmy",
+      "masha"
+    ],
+    "loser": [
+      "freya",
+      "nolan",
+      "selena",
+      "claude",
+      "atlas"
+    ],
+    "t1_bans": [
+      "kalea",
+      "aulus",
+      "marcel",
+      "phoveus",
+      "gloo"
+    ],
+    "t2_bans": [
+      "paquito",
+      "esmeralda",
+      "zhuxin",
+      "chou",
+      "uranus"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:05",
+    "winner": [
+      "masha",
+      "suyou",
+      "kimmy",
+      "bruno",
+      "marcel"
+    ],
+    "loser": [
+      "freya",
+      "hirara",
+      "zhuxin",
+      "claude",
+      "atlas"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "kalea",
+      "aulus",
+      "gloo",
+      "hilda"
+    ],
+    "t2_bans": [
+      "paquito",
+      "cici",
+      "lylia",
+      "nolan",
+      "obsidia"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "27:08",
+    "winner": [
+      "freya",
+      "nolan",
+      "lylia",
+      "bruno",
+      "gatotkaca"
+    ],
+    "loser": [
+      "carmilla",
+      "hirara",
+      "kimmy",
+      "cici",
+      "masha"
+    ],
+    "t1_bans": [
+      "kalea",
+      "marcel",
+      "aulus",
+      "belerick",
+      "atlas"
+    ],
+    "t2_bans": [
+      "paquito",
+      "esmeralda",
+      "zhuxin",
+      "chou",
+      "uranus"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:57",
+    "winner": [
+      "alice",
+      "hirara",
+      "zhuxin",
+      "cici",
+      "masha"
+    ],
+    "loser": [
+      "freya",
+      "aulus",
+      "lylia",
+      "obsidia",
+      "belerick"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esme",
+      "nolan",
+      "paquito",
+      "bruno"
+    ],
+    "t2_bans": [
+      "kalea",
+      "marcel",
+      "atlas",
+      "phoveus",
+      "estes"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "15:05",
+    "winner": [
+      "pove",
+      "hirara",
+      "yve",
+      "cici",
+      "masha"
+    ],
+    "loser": [
+      "freya",
+      "aulus",
+      "kimmy",
+      "gatot",
+      "xb"
+    ],
+    "t1_bans": [
+      "fanny",
+      "nolan",
+      "esme",
+      "paqu",
+      "chou"
+    ],
+    "t2_bans": [
+      "kalea",
+      "marcel",
+      "zx",
+      "estes",
+      "atlas"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "20:13",
+    "winner": [
+      "pove",
+      "hirara",
+      "zx",
+      "lesley",
+      "gloo"
+    ],
+    "loser": [
+      "freya",
+      "aulus",
+      "lylia",
+      "obsi",
+      "gatot"
+    ],
+    "t1_bans": [
+      "fanny",
+      "nolan",
+      "esme",
+      "cici",
+      "paqu"
+    ],
+    "t2_bans": [
+      "kalea",
+      "marcel",
+      "masha",
+      "bruno",
+      "atlas"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "17:01",
+    "winner": [
+      "alice",
+      "hirara",
+      "lylia",
+      "kimmy",
+      "atlas"
+    ],
+    "loser": [
+      "esme",
+      "aulus",
+      "zx",
+      "chou",
+      "gloo"
+    ],
+    "t1_bans": [
+      "fanny",
+      "nolan",
+      "freya",
+      "suyou",
+      "lesley"
+    ],
+    "t2_bans": [
+      "kalea",
+      "marcel",
+      "masha",
+      "cici",
+      "bruno"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:35",
+    "winner": [
+      "yz",
+      "harley",
+      "yve",
+      "freya",
+      "atlas"
+    ],
+    "loser": [
+      "esme",
+      "aulus",
+      "zx",
+      "obsi",
+      "mino"
+    ],
+    "t1_bans": [
+      "fanny",
+      "nolan",
+      "masha",
+      "suyou",
+      "alice"
+    ],
+    "t2_bans": [
+      "kalea",
+      "marcel",
+      "hirara",
+      "cici",
+      "gloo"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "11:38",
+    "winner": [
+      "belerick",
+      "suyou",
+      "estes",
+      "kimmy",
+      "kalea"
+    ],
+    "loser": [
+      "bene",
+      "alice",
+      "lylia",
+      "cici",
+      "atlas"
+    ],
+    "t1_bans": [
+      "fanny",
+      "nolan",
+      "freya",
+      "yz",
+      "harley"
+    ],
+    "t2_bans": [
+      "marcel",
+      "masha",
+      "hirara",
+      "aulus",
+      "zhuxin"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "17:40",
+    "winner": [
+      "yz",
+      "harley",
+      "nova",
+      "clint",
+      "masha"
+    ],
+    "loser": [
+      "barats",
+      "hirara",
+      "rafa",
+      "kimmy",
+      "atlas"
+    ],
+    "t1_bans": [
+      "fanny",
+      "nolan",
+      "freya",
+      "yve",
+      "lylia"
+    ],
+    "t2_bans": [
+      "kalea",
+      "marcel",
+      "estes",
+      "belerick",
+      "alice"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:40",
+    "winner": [
+      "sora",
+      "nolan",
+      "selena",
+      "freya",
+      "gloo"
+    ],
+    "loser": [
+      "phoveus",
+      "lancelot",
+      "kimmy",
+      "paquito",
+      "atlas"
+    ],
+    "t1_bans": [
+      "masha",
+      "fanny",
+      "esmeralda",
+      "alice",
+      "yu"
+    ],
+    "t2_bans": [
+      "kalea",
+      "marcel",
+      "zhuxin",
+      "hirara",
+      "valir"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "20:12",
+    "winner": [
+      "belerick",
+      "paquito",
+      "lylia",
+      "freya",
+      "carmilla"
+    ],
+    "loser": [
+      "phoveus",
+      "hirara",
+      "zhuxin",
+      "brody",
+      "atlas"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "nolan",
+      "chou",
+      "cici"
+    ],
+    "t2_bans": [
+      "marcel",
+      "kalea",
+      "masha",
+      "alice",
+      "uranus"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "20:11",
+    "winner": [
+      "yu",
+      "aulus",
+      "yve",
+      "freya",
+      "atlas"
+    ],
+    "loser": [
+      "sora",
+      "hirara",
+      "zhuxin",
+      "esmeralda",
+      "gatotkaca"
+    ],
+    "t1_bans": [
+      "masha",
+      "fanny",
+      "nolan",
+      "harley",
+      "lesley"
+    ],
+    "t2_bans": [
+      "kalea",
+      "marcel",
+      "paquito",
+      "phoveus",
+      "alice"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "29:28",
+    "winner": [
+      "alice",
+      "hirara",
+      "zhuxin",
+      "freya",
+      "gloo"
+    ],
+    "loser": [
+      "phoveus",
+      "nolan",
+      "selena",
+      "cici",
+      "atlas"
+    ],
+    "t1_bans": [
+      "fanny",
+      "yu",
+      "esmeralda",
+      "zetian",
+      "paquito"
+    ],
+    "t2_bans": [
+      "marcel",
+      "kalea",
+      "masha",
+      "belerick",
+      "uranus"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "14:43",
+    "winner": [
+      "atlas",
+      "paquito",
+      "zhuxin",
+      "bruno",
+      "carmilla"
+    ],
+    "loser": [
+      "alice",
+      "nolan",
+      "selena",
+      "clint",
+      "gloo"
+    ],
+    "t1_bans": [
+      "masha",
+      "yu",
+      "freya",
+      "chou",
+      "lesley"
+    ],
+    "t2_bans": [
+      "kalea",
+      "marcel",
+      "esmeralda",
+      "belerick",
+      "barats"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "13:58",
+    "winner": [
+      "sora",
+      "fanny",
+      "yve",
+      "brody",
+      "marcel"
+    ],
+    "loser": [
+      "uranus",
+      "nolan",
+      "zhuxin",
+      "moskov",
+      "hilda"
+    ],
+    "t1_bans": [
+      "masha",
+      "yu",
+      "freya",
+      "lesley",
+      "bruno"
+    ],
+    "t2_bans": [
+      "kalea",
+      "paquito",
+      "atlas",
+      "badang",
+      "khufra"
+    ]
+  },
+  {
+    "region": "ID",
+    "length": "22:59",
+    "winner": [
+      "sora",
+      "hirara",
+      "zhuxin",
+      "chou",
+      "gloo"
+    ],
+    "loser": [
+      "atlas",
+      "paquito",
+      "lylia",
+      "obsidia",
+      "carmilla"
+    ],
+    "t1_bans": [
+      "fanny",
+      "yu",
+      "freya",
+      "lesley",
+      "clint"
+    ],
+    "t2_bans": [
+      "kalea",
+      "marcel",
+      "masha",
+      "belerick",
+      "bruno"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "16:48",
+    "winner": [
+      "freya",
+      "aulus",
+      "kimmy",
+      "obsidia",
+      "hylos"
+    ],
+    "loser": [
+      "kalea",
+      "nolan",
+      "pharsa",
+      "cici",
+      "masha"
+    ],
+    "t1_bans": [
+      "zhuxin",
+      "esmeralda",
+      "atlas",
+      "marcel",
+      "badang"
+    ],
+    "t2_bans": [
+      "carmilla",
+      "lukas",
+      "valentina",
+      "selena",
+      "lylia"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "16:05",
+    "winner": [
+      "alice",
+      "aulus",
+      "zhuxin",
+      "claude",
+      "marcel"
+    ],
+    "loser": [
+      "uranus",
+      "suyou",
+      "kimmy",
+      "obsidia",
+      "kalea"
+    ],
+    "t1_bans": [
+      "masha",
+      "atlas",
+      "valentina",
+      "nolan",
+      "harley"
+    ],
+    "t2_bans": [
+      "carmilla",
+      "esmeralda",
+      "freya",
+      "barats",
+      "lukas"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "14:08",
+    "winner": [
+      "freya",
+      "nolan",
+      "lylia",
+      "claude",
+      "atlas"
+    ],
+    "loser": [
+      "phoveus",
+      "suyou",
+      "valentina",
+      "obsidia",
+      "kalea"
+    ],
+    "t1_bans": [
+      "zhuxin",
+      "aulus",
+      "esmeralda",
+      "fanny",
+      "harley"
+    ],
+    "t2_bans": [
+      "carmilla",
+      "masha",
+      "marcel",
+      "alice",
+      "barats"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "17:00",
+    "winner": [
+      "freya",
+      "paquito",
+      "lylia",
+      "miya",
+      "atlas"
+    ],
+    "loser": [
+      "lukas",
+      "nolan",
+      "zhuxin",
+      "claude",
+      "kalea"
+    ],
+    "t1_bans": [
+      "masha",
+      "aulus",
+      "marcel",
+      "obsidia",
+      "hirara"
+    ],
+    "t2_bans": [
+      "carmilla",
+      "esmeralda",
+      "valentina",
+      "cici",
+      "alice"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "20:52",
+    "winner": [
+      "belerick",
+      "hirara",
+      "lylia",
+      "cici",
+      "masha"
+    ],
+    "loser": [
+      "esmeralda",
+      "aulus",
+      "kimmy",
+      "ruby",
+      "kalea"
+    ],
+    "t1_bans": [
+      "zhuxin",
+      "atlas",
+      "valentina",
+      "obsidia",
+      "uranus"
+    ],
+    "t2_bans": [
+      "carmilla",
+      "freya",
+      "marcel",
+      "alice",
+      "dyrroth"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "24:24",
+    "winner": [
+      "barats",
+      "hirara",
+      "zhuxin",
+      "freya",
+      "gatotkaca"
+    ],
+    "loser": [
+      "carmilla",
+      "harley",
+      "yve",
+      "paquito",
+      "kalea"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "atlas",
+      "marcel",
+      "cici",
+      "uranus"
+    ],
+    "t2_bans": [
+      "rafaela",
+      "masha",
+      "nolan",
+      "alice",
+      "dyrroth"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "13:49",
+    "winner": [
+      "barats",
+      "aulus",
+      "kimmy",
+      "obsidia",
+      "kalea"
+    ],
+    "loser": [
+      "alice",
+      "paquito",
+      "lylia",
+      "miya",
+      "marcel"
+    ],
+    "t1_bans": [
+      "masha",
+      "carmilla",
+      "freya",
+      "eudora",
+      "selena"
+    ],
+    "t2_bans": [
+      "rafaela",
+      "atlas",
+      "esmeralda",
+      "uranus",
+      "zetian"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "20:20",
+    "winner": [
+      "uranus",
+      "paquito",
+      "yve",
+      "bruno",
+      "marcel"
+    ],
+    "loser": [
+      "esmeralda",
+      "nolan",
+      "zhuxin",
+      "obsidia",
+      "gloo"
+    ],
+    "t1_bans": [
+      "kalea",
+      "aulus",
+      "freya",
+      "brody",
+      "hirara"
+    ],
+    "t2_bans": [
+      "masha",
+      "rafaela",
+      "atlas",
+      "fanny",
+      "dyrroth"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "18:55",
+    "winner": [
+      "minotaur",
+      "hirara",
+      "zetian",
+      "obsidia",
+      "gatotkaca"
+    ],
+    "loser": [
+      "carmilla",
+      "paquito",
+      "kimmy",
+      "bruno",
+      "kalea"
+    ],
+    "t1_bans": [
+      "masha",
+      "freya",
+      "aulus",
+      "lylia",
+      "uranus"
+    ],
+    "t2_bans": [
+      "rafaela",
+      "atlas",
+      "fanny",
+      "alice",
+      "barats"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "22:26",
+    "winner": [
+      "barats",
+      "hirara",
+      "zetian",
+      "claude",
+      "belerick"
+    ],
+    "loser": [
+      "hylos",
+      "fanny",
+      "yve",
+      "obsidia",
+      "kalea"
+    ],
+    "t1_bans": [
+      "aulus",
+      "marcel",
+      "freya",
+      "uranus",
+      "selena"
+    ],
+    "t2_bans": [
+      "rafaela",
+      "atlas",
+      "masha",
+      "badang",
+      "gatotkaca"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "19:51",
+    "winner": [
+      "hylos",
+      "hirara",
+      "zhuxin",
+      "paquito",
+      "mathilda"
+    ],
+    "loser": [
+      "atlas",
+      "nolan",
+      "yve",
+      "cici",
+      "marcel"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "kalea",
+      "lylia",
+      "selena"
+    ],
+    "t2_bans": [
+      "masha",
+      "freya",
+      "aulus",
+      "harley",
+      "saber"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "14:26",
+    "winner": [
+      "barats",
+      "hirara",
+      "rafaela",
+      "paquito",
+      "kalea"
+    ],
+    "loser": [
+      "lapu",
+      "fanny",
+      "valentina",
+      "cici",
+      "masha"
+    ],
+    "t1_bans": [
+      "freya",
+      "atlas",
+      "lylia",
+      "harley",
+      "alice"
+    ],
+    "t2_bans": [
+      "zhuxin",
+      "nolan",
+      "aulus",
+      "hylos",
+      "kimmy"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "18:04",
+    "winner": [
+      "cici",
+      "alice",
+      "pharsa",
+      "paquito",
+      "kalea"
+    ],
+    "loser": [
+      "gatotkaca",
+      "aulus",
+      "cecilion",
+      "chou",
+      "carmilla"
+    ],
+    "t1_bans": [
+      "atlas",
+      "lylia",
+      "zhuxin",
+      "obsidia",
+      "esmeralda"
+    ],
+    "t2_bans": [
+      "masha",
+      "freya",
+      "marcel",
+      "valentina",
+      "kimmy"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "19:49",
+    "winner": [
+      "aulus",
+      "nolan",
+      "aurora",
+      "paquito",
+      "minotaur"
+    ],
+    "loser": [
+      "alice",
+      "hirara",
+      "zhuxin",
+      "harith",
+      "khaleed"
+    ],
+    "t1_bans": [
+      "marcel",
+      "valentina",
+      "obsidia",
+      "gloo",
+      "brody"
+    ],
+    "t2_bans": [
+      "masha",
+      "atlas",
+      "freya",
+      "lylia",
+      "eudora"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "20:55",
+    "winner": [
+      "barats",
+      "hirara",
+      "kimmy",
+      "esmeralda",
+      "masha"
+    ],
+    "loser": [
+      "alice",
+      "nolan",
+      "zetian",
+      "aulus",
+      "kalea"
+    ],
+    "t1_bans": [
+      "marcel",
+      "freya",
+      "zhuxin",
+      "obsidia",
+      "fanny"
+    ],
+    "t2_bans": [
+      "paquito",
+      "atlas",
+      "cici",
+      "uranus",
+      "lylia"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "13:30",
+    "winner": [
+      "cici",
+      "hirara",
+      "kimmy",
+      "esmeralda",
+      "belerick"
+    ],
+    "loser": [
+      "alice",
+      "nolan",
+      "zhuxin",
+      "freya",
+      "minotaur"
+    ],
+    "t1_bans": [
+      "marcel",
+      "valentina",
+      "obsidia",
+      "gatotkaca",
+      "barats"
+    ],
+    "t2_bans": [
+      "masha",
+      "atlas",
+      "paquito",
+      "arlott",
+      "kalea"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "21:10",
+    "winner": [
+      "uranus",
+      "hirara",
+      "eudora",
+      "clint",
+      "marcel"
+    ],
+    "loser": [
+      "arlott",
+      "harley",
+      "valentina",
+      "aulus",
+      "minotaur"
+    ],
+    "t1_bans": [
+      "masha",
+      "kimmy",
+      "freya",
+      "obsidia",
+      "cici"
+    ],
+    "t2_bans": [
+      "paquito",
+      "atlas",
+      "esmeralda",
+      "lylia",
+      "pharsa"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "15:15",
+    "winner": [
+      "lukas",
+      "nolan",
+      "lylia",
+      "aulus",
+      "atlas"
+    ],
+    "loser": [
+      "uranus",
+      "hirara",
+      "selena",
+      "bruno",
+      "kalea"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "cici",
+      "obsidia",
+      "claude"
+    ],
+    "t2_bans": [
+      "masha",
+      "freya",
+      "paquito",
+      "marcel",
+      "alice"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "11:35",
+    "winner": [
+      "sora",
+      "hirara",
+      "valentina",
+      "aulus",
+      "marcel"
+    ],
+    "loser": [
+      "hylos",
+      "nolan",
+      "lylia",
+      "cici",
+      "gloo"
+    ],
+    "t1_bans": [
+      "masha",
+      "freya",
+      "kalea",
+      "barats",
+      "alice"
+    ],
+    "t2_bans": [
+      "esmeralda",
+      "paquito",
+      "atlas",
+      "lukas",
+      "arlott"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "13:17",
+    "winner": [
+      "aulus",
+      "suyou",
+      "zhuxin",
+      "harith",
+      "masha"
+    ],
+    "loser": [
+      "phoveus",
+      "hirara",
+      "kimmy",
+      "cici",
+      "hylos"
+    ],
+    "t1_bans": [
+      "fanny",
+      "esmeralda",
+      "kalea",
+      "rafaela",
+      "marcel"
+    ],
+    "t2_bans": [
+      "paquito",
+      "freya",
+      "atlas",
+      "nolan",
+      "harley"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "19:47",
+    "winner": [
+      "barats",
+      "aulus",
+      "zetian",
+      "kimmy",
+      "marcel"
+    ],
+    "loser": [
+      "carmilla",
+      "hirara",
+      "eudora",
+      "cici",
+      "rafaela"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "nolan",
+      "kalea",
+      "saber",
+      "fanny"
+    ],
+    "t2_bans": [
+      "masha",
+      "paquito",
+      "freya",
+      "chou",
+      "mathilda"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "13:32",
+    "winner": [
+      "cici",
+      "aulus",
+      "rafaela",
+      "esmeralda",
+      "kalea"
+    ],
+    "loser": [
+      "barats",
+      "hirara",
+      "zetian",
+      "claude",
+      "masha"
+    ],
+    "t1_bans": [
+      "freya",
+      "nolan",
+      "kimmy",
+      "x",
+      "harith"
+    ],
+    "t2_bans": [
+      "paquito",
+      "chou",
+      "atlas",
+      "alice",
+      "uranus"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "15:05",
+    "winner": [
+      "uranus",
+      "hirara",
+      "yve",
+      "cici",
+      "gatotkaca"
+    ],
+    "loser": [
+      "dyrroth",
+      "nolan",
+      "lylia",
+      "chou",
+      "kalea"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "kimmy",
+      "atlas",
+      "zhuxin",
+      "zetian"
+    ],
+    "t2_bans": [
+      "masha",
+      "paquito",
+      "freya",
+      "eudora",
+      "rafaela"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "26:42",
+    "winner": [
+      "atlas",
+      "nolan",
+      "lylia",
+      "cici",
+      "marcel"
+    ],
+    "loser": [
+      "barats",
+      "hirara",
+      "eudora",
+      "esmeralda",
+      "gatotkaca"
+    ],
+    "t1_bans": [
+      "freya",
+      "kimmy",
+      "masha",
+      "mathilda",
+      "rafaela"
+    ],
+    "t2_bans": [
+      "paquito",
+      "kalea",
+      "chou",
+      "dyrroth",
+      "selena"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "11:52",
+    "winner": [
+      "hylos",
+      "hirara",
+      "pharsa",
+      "cici",
+      "kalea"
+    ],
+    "loser": [
+      "uranus",
+      "aulus",
+      "zhuxin",
+      "claude",
+      "marcel"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "kimmy",
+      "nolan",
+      "obsidia",
+      "clint"
+    ],
+    "t2_bans": [
+      "masha",
+      "paquito",
+      "freya",
+      "eudora",
+      "rafaela"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "19:34",
+    "winner": [
+      "atlas",
+      "aulus",
+      "pharsa",
+      "harith",
+      "marcel"
+    ],
+    "loser": [
+      "gatotkaca",
+      "nolan",
+      "zetian",
+      "cici",
+      "belerick"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "hirara",
+      "kimmy",
+      "valentina",
+      "uranus"
+    ],
+    "t2_bans": [
+      "masha",
+      "paquito",
+      "freya",
+      "eudora",
+      "lylia"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "10:38",
+    "winner": [
+      "yz",
+      "suyou",
+      "yve",
+      "freya",
+      "kalea"
+    ],
+    "loser": [
+      "sora",
+      "hirara",
+      "zhuxin",
+      "aulus",
+      "gatotkaca"
+    ],
+    "t1_bans": [
+      "masha",
+      "kimmy",
+      "nolan",
+      "barats",
+      "uranus"
+    ],
+    "t2_bans": [
+      "paquito",
+      "atlas",
+      "esmeralda",
+      "cici",
+      "marcel"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "15:07",
+    "winner": [
+      "barats",
+      "aulus",
+      "valentina",
+      "freya",
+      "marcel"
+    ],
+    "loser": [
+      "cici",
+      "nolan",
+      "lylia",
+      "thamuz",
+      "kalea"
+    ],
+    "t1_bans": [
+      "hirara",
+      "esmeralda",
+      "kimmy",
+      "zhuxin",
+      "uranus"
+    ],
+    "t2_bans": [
+      "masha",
+      "paquito",
+      "atlas",
+      "zetian",
+      "harith"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "20:45",
+    "winner": [
+      "barats",
+      "hirara",
+      "zhuxin",
+      "cici",
+      "kalea"
+    ],
+    "loser": [
+      "lukas",
+      "aulus",
+      "lylia",
+      "obsidia",
+      "marcel"
+    ],
+    "t1_bans": [
+      "masha",
+      "kimmy",
+      "freya",
+      "valentina",
+      "yve"
+    ],
+    "t2_bans": [
+      "paquito",
+      "atlas",
+      "esmeralda",
+      "harith",
+      "uranus"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "15:45",
+    "winner": [
+      "barats",
+      "nolan",
+      "zetian",
+      "claude",
+      "marcel"
+    ],
+    "loser": [
+      "uranus",
+      "harley",
+      "valentina",
+      "cici",
+      "atlas"
+    ],
+    "t1_bans": [
+      "kalea",
+      "hirara",
+      "kimmy",
+      "obsidia",
+      "harith"
+    ],
+    "t2_bans": [
+      "masha",
+      "paquito",
+      "freya",
+      "eudora",
+      "pharsa"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "16:52",
+    "winner": [
+      "aulus",
+      "nolan",
+      "zhuxin",
+      "harith",
+      "belerick"
+    ],
+    "loser": [
+      "barats",
+      "hirara",
+      "kimmy",
+      "cici",
+      "hylos"
+    ],
+    "t1_bans": [
+      "masha",
+      "kalea",
+      "freya",
+      "marcel",
+      "gatotkaca"
+    ],
+    "t2_bans": [
+      "paquito",
+      "atlas",
+      "esmeralda",
+      "uranus",
+      "carmilla"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "13:50",
+    "winner": [
+      "yu",
+      "suyou",
+      "kimmy",
+      "harith",
+      "atlas"
+    ],
+    "loser": [
+      "uranus",
+      "nolan",
+      "lylia",
+      "claude",
+      "minotaur"
+    ],
+    "t1_bans": [
+      "valentina",
+      "esmeralda",
+      "kalea",
+      "hirara",
+      "aulus"
+    ],
+    "t2_bans": [
+      "masha",
+      "paquito",
+      "freya",
+      "marcel",
+      "cici"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "14:24",
+    "winner": [
+      "arlott",
+      "suyou",
+      "zhuxin",
+      "chou",
+      "atlas"
+    ],
+    "loser": [
+      "alice",
+      "hirara",
+      "eudora",
+      "cici",
+      "marcel"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "kalea",
+      "kimmy",
+      "yuzhong",
+      "obsidia"
+    ],
+    "t2_bans": [
+      "masha",
+      "paquito",
+      "freya",
+      "barats",
+      "hylos"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "13:24",
+    "winner": [
+      "esmeralda",
+      "saber",
+      "zhuxin",
+      "claude",
+      "kalea"
+    ],
+    "loser": [
+      "atlas",
+      "nolan",
+      "zetian",
+      "kimmy",
+      "belerick"
+    ],
+    "t1_bans": [
+      "freya",
+      "masha",
+      "hirara",
+      "dyrroth",
+      "barats"
+    ],
+    "t2_bans": [
+      "paquito",
+      "chou",
+      "marcel",
+      "cici",
+      "harith"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "20:41",
+    "winner": [
+      "hylos",
+      "hirara",
+      "pharsa",
+      "cici",
+      "marcel"
+    ],
+    "loser": [
+      "barats",
+      "suyou",
+      "zhuxin",
+      "chou",
+      "atlas"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "kalea",
+      "nolan",
+      "harith",
+      "kimmy"
+    ],
+    "t2_bans": [
+      "masha",
+      "paquito",
+      "freya",
+      "lylia",
+      "zetian"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "10:23",
+    "winner": [
+      "barats",
+      "suyou",
+      "estes",
+      "kimmy",
+      "masha"
+    ],
+    "loser": [
+      "cici",
+      "hirara",
+      "rafaela",
+      "claude",
+      "kalea"
+    ],
+    "t1_bans": [
+      "freya",
+      "zhuxin",
+      "nolan",
+      "lylia",
+      "zetian"
+    ],
+    "t2_bans": [
+      "paquito",
+      "esmeralda",
+      "atlas",
+      "chou",
+      "carmilla"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "12:42",
+    "winner": [
+      "atlas",
+      "hirara",
+      "yve",
+      "chou",
+      "estes"
+    ],
+    "loser": [
+      "hylos",
+      "aulus",
+      "zhuxin",
+      "paquito",
+      "mathilda"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "kimmy",
+      "barats",
+      "yuzhong",
+      "cici"
+    ],
+    "t2_bans": [
+      "masha",
+      "freya",
+      "marcel",
+      "kalea",
+      "saber"
+    ]
+  },
+  {
+    "region": "PH",
+    "length": "11:41",
+    "winner": [
+      "barats",
+      "suyou",
+      "zhuxin",
+      "clint",
+      "atlas"
+    ],
+    "loser": [
+      "kalea",
+      "hirara",
+      "kimmy",
+      "miya",
+      "marcel"
+    ],
+    "t1_bans": [
+      "freya",
+      "masha",
+      "estes",
+      "arlott",
+      "mathilda"
+    ],
+    "t2_bans": [
+      "esmeralda",
+      "paquito",
+      "chou",
+      "cici",
+      "harith"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "11:50",
+    "winner": [
+      "benedetta",
+      "alice",
+      "valir",
+      "obsidia",
+      "kalea"
+    ],
+    "loser": [
+      "cici",
+      "aulus",
+      "valentina",
+      "moskov",
+      "masha"
+    ],
+    "t1_bans": [
+      "freya",
+      "nolan",
+      "atlas",
+      "zetian",
+      "lylia"
+    ],
+    "t2_bans": [
+      "paquito",
+      "esmeralda",
+      "zhuxin",
+      "kimmy",
+      "arlott"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "13:46",
+    "winner": [
+      "uranus",
+      "nolan",
+      "zhuxin",
+      "obsidia",
+      "gloo"
+    ],
+    "loser": [
+      "barats",
+      "paquito",
+      "selena",
+      "brody",
+      "marcel"
+    ],
+    "t1_bans": [
+      "freya",
+      "rafaela",
+      "kalea",
+      "alice",
+      "yz"
+    ],
+    "t2_bans": [
+      "fanny",
+      "esmeralda",
+      "masha",
+      "eudora",
+      "arlott"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "11:36",
+    "winner": [
+      "dyrroth",
+      "nolan",
+      "valir",
+      "claude",
+      "kalea"
+    ],
+    "loser": [
+      "esmeralda",
+      "saber",
+      "zetian",
+      "obsidia",
+      "hylos"
+    ],
+    "t1_bans": [
+      "freya",
+      "marcel",
+      "rafaela",
+      "brody",
+      "lylia"
+    ],
+    "t2_bans": [
+      "fanny",
+      "masha",
+      "atlas",
+      "gatot",
+      "belerick"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "12:48",
+    "winner": [
+      "uranus",
+      "hirara",
+      "valir",
+      "paquito",
+      "masha"
+    ],
+    "loser": [
+      "dyrroth",
+      "nolan",
+      "lylia",
+      "bruno",
+      "atlas"
+    ],
+    "t1_bans": [
+      "marcel",
+      "obsidia",
+      "rafaela",
+      "esmeralda",
+      "brody"
+    ],
+    "t2_bans": [
+      "fanny",
+      "freya",
+      "kalea",
+      "arlott",
+      "aulus"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "17:40",
+    "winner": [
+      "atlas",
+      "suyou",
+      "kimmy",
+      "aulus",
+      "marcel"
+    ],
+    "loser": [
+      "uranus",
+      "nolan",
+      "cecilion",
+      "sora",
+      "carmilla"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "paquito",
+      "kalea",
+      "barats",
+      "cici"
+    ],
+    "t2_bans": [
+      "freya",
+      "alice",
+      "masha",
+      "yu",
+      "chou"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "18:37",
+    "winner": [
+      "uranus",
+      "aulus",
+      "yve",
+      "kimmy",
+      "atlas"
+    ],
+    "loser": [
+      "belerick",
+      "nolan",
+      "zhuxin",
+      "bruno",
+      "marcel"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "paquito",
+      "kalea",
+      "barats",
+      "estes"
+    ],
+    "t2_bans": [
+      "freya",
+      "alice",
+      "masha",
+      "obsidia",
+      "minotaur"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "11:26",
+    "winner": [
+      "uranus",
+      "aulus",
+      "zhuxin",
+      "kimmy",
+      "atlas"
+    ],
+    "loser": [
+      "barats",
+      "nolan",
+      "selena",
+      "moskov",
+      "marcel"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "paquito",
+      "kalea",
+      "estes",
+      "yz"
+    ],
+    "t2_bans": [
+      "freya",
+      "alice",
+      "masha",
+      "obsidia",
+      "harith"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "24:19",
+    "winner": [
+      "carmilla",
+      "paquito",
+      "yve",
+      "obsidia",
+      "atlas"
+    ],
+    "loser": [
+      "uranus",
+      "suyou",
+      "kimmy",
+      "moskov",
+      "marcel"
+    ],
+    "t1_bans": [
+      "esmeralda",
+      "kalea",
+      "aulus",
+      "dyrroth",
+      "brody"
+    ],
+    "t2_bans": [
+      "freya",
+      "alice",
+      "masha",
+      "estes",
+      "mathilda"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "22:10",
+    "winner": [
+      "aulus",
+      "alice",
+      "zhuxin",
+      "bruno",
+      "gloo"
+    ],
+    "loser": [
+      "cici",
+      "hirara",
+      "valir",
+      "kimmy",
+      "atlas"
+    ],
+    "t1_bans": [
+      "obsidia",
+      "nolan",
+      "masha",
+      "yve",
+      "lylia"
+    ],
+    "t2_bans": [
+      "freya",
+      "marcel",
+      "kalea",
+      "mathilda",
+      "paquito"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "13:42",
+    "winner": [
+      "phoveus",
+      "nolan",
+      "zetian",
+      "claude",
+      "marcel"
+    ],
+    "loser": [
+      "freya",
+      "suyou",
+      "zhuxin",
+      "obsidia",
+      "hylos"
+    ],
+    "t1_bans": [
+      "gloo",
+      "fanny",
+      "kalea",
+      "masha",
+      "belerick"
+    ],
+    "t2_bans": [
+      "bruno",
+      "atlas",
+      "selena",
+      "esmeralda",
+      "brody"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "11:01",
+    "winner": [
+      "aulus",
+      "alice",
+      "kimmy",
+      "chou",
+      "rafaela"
+    ],
+    "loser": [
+      "yu",
+      "harley",
+      "zhuxin",
+      "paquito",
+      "atlas"
+    ],
+    "t1_bans": [
+      "masha",
+      "kalea",
+      "freya",
+      "fanny",
+      "yi"
+    ],
+    "t2_bans": [
+      "esmeralda",
+      "marcel",
+      "nolan",
+      "gloo",
+      "obsidia"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "18:01",
+    "winner": [
+      "thamuz",
+      "suyou",
+      "zetian",
+      "obsidia",
+      "marcel"
+    ],
+    "loser": [
+      "alice",
+      "paquito",
+      "zhuxin",
+      "moskov",
+      "atlas"
+    ],
+    "t1_bans": [
+      "aulus",
+      "kimmy",
+      "kalea",
+      "carmilla",
+      "claude"
+    ],
+    "t2_bans": [
+      "freya",
+      "nolan",
+      "masha",
+      "esmeralda",
+      "uranus"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "11:40",
+    "winner": [
+      "esmeralda",
+      "nolan",
+      "lylia",
+      "moskov",
+      "marcel"
+    ],
+    "loser": [
+      "barats",
+      "suyou",
+      "zhuxin",
+      "paquito",
+      "atlas"
+    ],
+    "t1_bans": [
+      "aulus",
+      "kimmy",
+      "kalea",
+      "carmilla",
+      "claude"
+    ],
+    "t2_bans": [
+      "freya",
+      "obsidia",
+      "masha",
+      "zetian",
+      "valir"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "12:53",
+    "winner": [
+      "alice",
+      "nolan",
+      "selena",
+      "moskov",
+      "marcel"
+    ],
+    "loser": [
+      "esmeralda",
+      "paquito",
+      "lylia",
+      "claude",
+      "atlas"
+    ],
+    "t1_bans": [
+      "aulus",
+      "kimmy",
+      "kalea",
+      "carmilla",
+      "zhuxin"
+    ],
+    "t2_bans": [
+      "freya",
+      "obsidia",
+      "masha",
+      "barats",
+      "dyrroth"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "13:27",
+    "winner": [
+      "arlott",
+      "nolan",
+      "valir",
+      "obsidia",
+      "minotaur"
+    ],
+    "loser": [
+      "masha",
+      "hirara",
+      "zetian",
+      "bruno",
+      "kalea"
+    ],
+    "t1_bans": [
+      "aulus",
+      "kimmy",
+      "paquito",
+      "rafaela",
+      "lylia"
+    ],
+    "t2_bans": [
+      "freya",
+      "marcel",
+      "atlas",
+      "carmilla",
+      "esmeralda"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "10:59",
+    "winner": [
+      "arlott",
+      "nolan",
+      "valir",
+      "harith",
+      "masha"
+    ],
+    "loser": [
+      "alice",
+      "hirara",
+      "kimmy",
+      "cici",
+      "kalea"
+    ],
+    "t1_bans": [
+      "freya",
+      "paquito",
+      "aulus",
+      "rafaela",
+      "estes"
+    ],
+    "t2_bans": [
+      "atlas",
+      "marcel",
+      "fanny",
+      "obsidia",
+      "bruno"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "13:45",
+    "winner": [
+      "masha",
+      "suyou",
+      "yve",
+      "bruno",
+      "kalea"
+    ],
+    "loser": [
+      "uranus",
+      "nolan",
+      "valir",
+      "obsidia",
+      "minotaur"
+    ],
+    "t1_bans": [
+      "aulus",
+      "paquito",
+      "kimmy",
+      "lylia",
+      "rafaela"
+    ],
+    "t2_bans": [
+      "freya",
+      "marcel",
+      "atlas",
+      "arlott",
+      "esmeralda"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "14:46",
+    "winner": [
+      "arlott",
+      "nolan",
+      "selena",
+      "claude",
+      "marcel"
+    ],
+    "loser": [
+      "uranus",
+      "aulus",
+      "zhuxin",
+      "obsidia",
+      "gloo"
+    ],
+    "t1_bans": [
+      "freya",
+      "paquito",
+      "masha",
+      "phoveus",
+      "yz"
+    ],
+    "t2_bans": [
+      "fanny",
+      "atlas",
+      "kalea",
+      "lylia",
+      "zetian"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "14:08",
+    "winner": [
+      "alice",
+      "harley",
+      "zetian",
+      "freya",
+      "atlas"
+    ],
+    "loser": [
+      "esmeralda",
+      "suyou",
+      "valentina",
+      "cici",
+      "gatotkaca"
+    ],
+    "t1_bans": [
+      "masha",
+      "kalea",
+      "nolan",
+      "eudora",
+      "zhuxin"
+    ],
+    "t2_bans": [
+      "kimmy",
+      "aulus",
+      "marcel",
+      "chou",
+      "obsidia"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "10:49",
+    "winner": [
+      "uranus",
+      "suyou",
+      "lylia",
+      "kimmy",
+      "atlas"
+    ],
+    "loser": [
+      "freya",
+      "alice",
+      "zetian",
+      "wanwan",
+      "minotaur"
+    ],
+    "t1_bans": [
+      "nolan",
+      "obsidia",
+      "masha",
+      "esmeralda",
+      "phoveus"
+    ],
+    "t2_bans": [
+      "aulus",
+      "marcel",
+      "kalea",
+      "gatotkaca",
+      "harley"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "13:21",
+    "winner": [
+      "freya",
+      "suyou",
+      "zetian",
+      "claude",
+      "gloo"
+    ],
+    "loser": [
+      "alice",
+      "nolan",
+      "zhuxin",
+      "obsidia",
+      "gatotkaca"
+    ],
+    "t1_bans": [
+      "masha",
+      "kalea",
+      "atlas",
+      "thamuz",
+      "dyrroth"
+    ],
+    "t2_bans": [
+      "kimmy",
+      "aulus",
+      "marcel",
+      "esmeralda",
+      "phoveus"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "21:33",
+    "winner": [
+      "masha",
+      "hirara",
+      "lylia",
+      "esmeralda",
+      "kalea"
+    ],
+    "loser": [
+      "uranus",
+      "suyou",
+      "kimmy",
+      "freya",
+      "hylos"
+    ],
+    "t1_bans": [
+      "nolan",
+      "atlas",
+      "valir",
+      "fanny",
+      "yss"
+    ],
+    "t2_bans": [
+      "aulus",
+      "marcel",
+      "alice",
+      "valentina",
+      "zetian"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "13:20",
+    "winner": [
+      "uranus",
+      "suyou",
+      "zhuxin",
+      "claude",
+      "kalea"
+    ],
+    "loser": [
+      "masha",
+      "hirara",
+      "zetian",
+      "obsidia",
+      "atlas"
+    ],
+    "t1_bans": [
+      "freya",
+      "nolan",
+      "valir",
+      "arlott",
+      "dyrroth"
+    ],
+    "t2_bans": [
+      "aulus",
+      "marcel",
+      "alice",
+      "fanny",
+      "paquito"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "19:29",
+    "winner": [
+      "alice",
+      "fanny",
+      "zetian",
+      "obsidia",
+      "chou"
+    ],
+    "loser": [
+      "arlott",
+      "guin",
+      "lylia",
+      "claude",
+      "atlas"
+    ],
+    "t1_bans": [
+      "freya",
+      "nolan",
+      "masha",
+      "barats",
+      "hirara"
+    ],
+    "t2_bans": [
+      "aulus",
+      "marcel",
+      "kalea",
+      "valentina",
+      "selena"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "14:06",
+    "winner": [
+      "paquito",
+      "leomord",
+      "zetian",
+      "harith",
+      "masha"
+    ],
+    "loser": [
+      "uranus",
+      "suyou",
+      "lylia",
+      "cici",
+      "kalea"
+    ],
+    "t1_bans": [
+      "nolan",
+      "valir",
+      "freya",
+      "fanny",
+      "arlott"
+    ],
+    "t2_bans": [
+      "aulus",
+      "marcel",
+      "alice",
+      "zhuxin",
+      "kimmy"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "14:12",
+    "winner": [
+      "barats",
+      "suyou",
+      "zhuxin",
+      "claude",
+      "kalea"
+    ],
+    "loser": [
+      "benedetta",
+      "alice",
+      "lylia",
+      "harith",
+      "masha"
+    ],
+    "t1_bans": [
+      "nolan",
+      "freya",
+      "valir",
+      "paquito",
+      "hirara"
+    ],
+    "t2_bans": [
+      "aulus",
+      "marcel",
+      "fanny",
+      "obsidia",
+      "esmeralda"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "10:41",
+    "winner": [
+      "carmilla",
+      "suyou",
+      "valentina",
+      "claude",
+      "kalea"
+    ],
+    "loser": [
+      "barats",
+      "paquito",
+      "zetian",
+      "freya",
+      "mathilda"
+    ],
+    "t1_bans": [
+      "nolan",
+      "valir",
+      "masha",
+      "gloo",
+      "minotaur"
+    ],
+    "t2_bans": [
+      "aulus",
+      "marcel",
+      "zhuxin",
+      "esmeralda",
+      "phoveus"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "11:04",
+    "winner": [
+      "alice",
+      "nolan",
+      "selena",
+      "miya",
+      "masha"
+    ],
+    "loser": [
+      "minotaur",
+      "suyou",
+      "valentina",
+      "claude",
+      "kalea"
+    ],
+    "t1_bans": [
+      "aulus",
+      "marcel",
+      "zhuxin",
+      "carmilla",
+      "atlas"
+    ],
+    "t2_bans": [
+      "kimmy",
+      "freya",
+      "zetian",
+      "uranus",
+      "esmeralda"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "15:00",
+    "winner": [
+      "cici",
+      "alice",
+      "zhuxin",
+      "bruno",
+      "masha"
+    ],
+    "loser": [
+      "esmeralda",
+      "paquito",
+      "valentina",
+      "moskov",
+      "kalea"
+    ],
+    "t1_bans": [
+      "aulus",
+      "kimmy",
+      "marcel",
+      "barats",
+      "carmilla"
+    ],
+    "t2_bans": [
+      "freya",
+      "nolan",
+      "zetian",
+      "lylia",
+      "valir"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "17:14",
+    "winner": [
+      "esmeralda",
+      "suyou",
+      "lylia",
+      "obsidia",
+      "kalea"
+    ],
+    "loser": [
+      "alice",
+      "yss",
+      "zetian",
+      "paquito",
+      "masha"
+    ],
+    "t1_bans": [
+      "aulus",
+      "marcel",
+      "zhuxin",
+      "fanny",
+      "claude"
+    ],
+    "t2_bans": [
+      "kimmy",
+      "freya",
+      "nolan",
+      "uranus",
+      "thamuz"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "14:09",
+    "winner": [
+      "barats",
+      "alpha",
+      "zhuxin",
+      "obsidia",
+      "kalea"
+    ],
+    "loser": [
+      "alice",
+      "suyou",
+      "yve",
+      "bruno",
+      "masha"
+    ],
+    "t1_bans": [
+      "aulus",
+      "kimmy",
+      "fanny",
+      "paquito",
+      "claude"
+    ],
+    "t2_bans": [
+      "freya",
+      "nolan",
+      "selena",
+      "zetian",
+      "lylia"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "14:32",
+    "winner": [
+      "lapu",
+      "suyou",
+      "zhuxin",
+      "claude",
+      "marcel"
+    ],
+    "loser": [
+      "barats",
+      "alice",
+      "zetian",
+      "obsidia",
+      "rafaela"
+    ],
+    "t1_bans": [
+      "aulus",
+      "kimmy",
+      "kalea",
+      "harley",
+      "carmilla"
+    ],
+    "t2_bans": [
+      "freya",
+      "nolan",
+      "masha",
+      "uranus",
+      "esmeralda"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "14:07",
+    "winner": [
+      "cici",
+      "alice",
+      "valentina",
+      "bruno",
+      "masha"
+    ],
+    "loser": [
+      "thamuz",
+      "suyou",
+      "zetian",
+      "miya",
+      "kalea"
+    ],
+    "t1_bans": [
+      "aulus",
+      "marcel",
+      "zhuxin",
+      "claude",
+      "fanny"
+    ],
+    "t2_bans": [
+      "kimmy",
+      "freya",
+      "nolan",
+      "uranus",
+      "esmeralda"
+    ]
+  },
+  {
+    "region": "MY",
+    "length": "13:48",
+    "winner": [
+      "carmilla",
+      "suyou",
+      "zhuxin",
+      "claude",
+      "hilda"
+    ],
+    "loser": [
+      "barats",
+      "nolan",
+      "zetian",
+      "bruno",
+      "chou"
+    ],
+    "t1_bans": [
+      "masha",
+      "kalea",
+      "marcel",
+      "rafaela",
+      "valentina"
+    ],
+    "t2_bans": [
+      "kimmy",
+      "freya",
+      "atlas",
+      "uranus",
+      "alice"
+    ]
+  }
+]

@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Saki: large raw scrape dumps (regenerate with python -m scraper.mlbbhub)
+data/raw/

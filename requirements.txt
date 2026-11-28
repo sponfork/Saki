@@ -1,0 +1,9 @@
+# Data pipeline (scraper/)
+playwright==1.64.1   # after install, run: playwright install chromium
+requests==2.34.2
+
+# LLM + config (research/rag_assistant.py now, backend/ later)
+groq==1.7.0
+python-dotenv==1.2.4
+
+# Fine-tuning deps (unsloth, trl, ...) are installed inside the Colab notebook, not here.

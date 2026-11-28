@@ -2,12 +2,15 @@ import os
 import json
 from groq import Groq
 from dotenv import load_dotenv
+from pathlib import Path
+
+HEROES_CLEAN = Path(__file__).resolve().parent.parent / "data" / "mlbb_heroes_clean.json"
 
 load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def load_hero_database():
-    with open("mlbb_heroes_clean.json", "r", encoding="utf-8") as f:
+    with open(HEROES_CLEAN, "r", encoding="utf-8") as f:
         return json.load(f)
 
 def query_ai_with_rag(user_prompt):
@@ -37,7 +40,7 @@ def query_ai_with_rag(user_prompt):
     """
 
     response = client.chat.completions.create(
-        model="qwen/qwen3.8-27b",
+        model=os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"),
         messages=[{"role": "user", "content": full_prompt}]
     )
     

@@ -1,8 +1,10 @@
 import json
 import re
 
+from scraper.paths import HEROES_CLEAN, MLBBHUB_RAW
+
 def parse_counters():
-    with open("mlbb_raw_stats.json", "r", encoding="utf-8") as f:
+    with open(MLBBHUB_RAW, "r", encoding="utf-8") as f:
         raw_data = json.load(f)
 
     cleaned = []
@@ -42,7 +44,7 @@ def parse_counters():
             "countered_by": counters
         })
 
-    with open("mlbb_heroes_clean.json", "w", encoding="utf-8") as f:
+    with open(HEROES_CLEAN, "w", encoding="utf-8") as f:
         json.dump(cleaned, f, indent=2)
 
     print(f"[+] Cleaned and parsed counter data for {len(cleaned)} heroes!")
