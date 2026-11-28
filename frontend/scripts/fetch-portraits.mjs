@@ -23,7 +23,12 @@ const force = process.argv.includes('--force')
 // Same rule as scraper/names.py normalize_name(): "X.Borg" == "x-borg" == "xborg".
 const normalize = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, '')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-const isJpeg = (buf) => buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff
+// Most portraits are JPEG; a few (e.g. Wanwan) are PNG. We keep the .jpg name for all of them:
+// browsers read the real format from the file's content, so the frontend needs only one URL pattern.
+const isImage = (buf) =>
+  (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) || // JPEG
+  buf.subarray(0, 4).toString('hex') === '89504e47' || // PNG
+  (buf.subarray(0, 4).toString() === 'RIFF' && buf.subarray(8, 12).toString() === 'WEBP') // WebP
 
 async function main() {
   const ours = new Map(JSON.parse(readFileSync(HEROES_JSON, 'utf8')).heroes.map((h) => [normalize(h.name), h.slug]))
@@ -51,7 +56,7 @@ async function main() {
     const img = await fetch(url, { headers: { 'User-Agent': USER_AGENT } })
     const buf = Buffer.from(await img.arrayBuffer())
     // Check the file itself: some older images are served without a Content-Type.
-    if (!img.ok || !isJpeg(buf)) { console.log(`[!] ${name}: not a JPEG (HTTP ${img.status})`); continue }
+    if (!img.ok || !isImage(buf)) { console.log(`[!] ${name}: not an image (HTTP ${img.status})`); continue }
     writeFileSync(path, buf)
     saved++
     await sleep(DELAY_MS)
