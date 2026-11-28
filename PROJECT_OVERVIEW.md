@@ -24,6 +24,8 @@ Saki is a **live MLBB draft simulator with an AI coach**. A user runs through a 
 | Hosting | Free tiers only: frontend on Vercel/Netlify, backend on Render/Fly free tier, Groq free tier **(decided)** |
 | Data freshness | Re-scrape manually each patch, commit the cleaned JSON **(decided)** |
 | Git | Commit directly to `main` on `sponfork/Saki` **(decided)** |
+| Visual design | "Coach's Board ideas in the Neon HUD look" **(decided 2026-11-29)**: near-black background, cut-corner panels, Chakra Petch + Inter fonts, blue side cyan `#22D3EE`, red side orange `#FB923C`, risk rose `#FB7185`. Key pieces: phase timeline, 5v5 hex face-off, Saki card, "why these picks" gain/risk bars, lane board, badged hero grid. Mockups: https://claude.ai/artifact/5Cg4LjE9X6kTdEGjy15nFm (desktop + phone) |
+| Hero portraits | Official MLBB art, downloaded once and served from our own site (no hotlinking), with the footer "Fan project. Not affiliated with Moonton." **(decided)** Source still to pick in Phase 4. |
 
 ## 3. Current state (review, 2026-11-29)
 
