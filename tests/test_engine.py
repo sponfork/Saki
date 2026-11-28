@@ -135,3 +135,14 @@ def test_full_auto_draft_ranked():
         s = apply(s, suggest(s, data, n=1)[0].slug, data)
     assert len(s.heroes("blue", "ban")) == len(s.heroes("red", "ban")) == 5
     assert len(set(s.choices)) == 20
+
+
+def test_pro_weight_per_format():
+    """Pro data is MPL-only, so it should count for less in ranked."""
+    from backend.engine.scoring import score_ban
+    data = load_game_data()
+    hero = max(data.heroes, key=data.presence)  # most picked/banned pro hero
+    mpl = score_ban(new_draft("mpl"), "blue", hero, data).factors["meta"]
+    ranked = score_ban(new_draft("ranked"), "blue", hero, data).factors["meta"]
+    assert FORMATS["mpl"].pro_weight > FORMATS["ranked"].pro_weight
+    assert mpl > ranked

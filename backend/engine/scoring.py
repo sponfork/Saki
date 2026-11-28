@@ -10,6 +10,7 @@ PICK score for team S choosing hero c:
   exposure        - strongest counter to c still available, if the enemy still has picks left
   lane            + bonus if c fills a lane S doesn't cover yet, - penalty if it doesn't
   meta            + ranked win rate above 50%, + pro presence (picked/banned rate)
+                    x the format's pro_weight (MPL 1.0, Ranked 0.25: pro data is all MPL)
 
 BAN score for team S banning hero c:
   threat          + sum of how much c beats S's current picks
@@ -75,10 +76,10 @@ def _finish(c: str, factors: dict, evidence: list) -> Suggestion:
     return Suggestion(c, round(sum(factors.values()), 2), factors, evidence)
 
 
-def _meta(c: str, data: GameData, presence_weight: float, factors: dict, evidence: list):
+def _meta(state: DraftState, c: str, data: GameData, presence_weight: float, factors: dict, evidence: list):
     hero = data.heroes[c]
     factors["meta"] = round(WEIGHTS["win_rate"] * (hero.win_rate - 50)
-                            + presence_weight * data.presence(c), 2)
+                            + presence_weight * state.format.pro_weight * data.presence(c), 2)
     evidence.append({"type": "meta", "win_rate": hero.win_rate,
                      "pro_presence": round(data.presence(c), 2), "pro_games": data.pro_games})
 
@@ -110,7 +111,7 @@ def score_pick(state: DraftState, side: str, c: str, data: GameData) -> Suggesti
         factors["lane"] = WEIGHTS["lane_duplicate"]
         evidence.append({"type": "lane_taken", "lanes": list(data.heroes[c].lanes)})
 
-    _meta(c, data, WEIGHTS["pro_presence_pick"], factors, evidence)
+    _meta(state, c, data, WEIGHTS["pro_presence_pick"], factors, evidence)
     return _finish(c, factors, evidence)
 
 
@@ -127,7 +128,7 @@ def score_ban(state: DraftState, side: str, c: str, data: GameData) -> Suggestio
         factors["enemy_lane"] = WEIGHTS["enemy_lane"]
         evidence.append({"type": "enemy_needs_lane", "lanes": list(data.heroes[c].lanes)})
 
-    _meta(c, data, WEIGHTS["pro_presence_ban"], factors, evidence)
+    _meta(state, c, data, WEIGHTS["pro_presence_ban"], factors, evidence)
     return _finish(c, factors, evidence)
 
 

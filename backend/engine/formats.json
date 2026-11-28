@@ -1,6 +1,7 @@
 {
   "mpl": {
     "name": "Tournament (MPL)",
+    "pro_weight": 1.0,
     "description": "Ban 3 each (blue first), picks 1-2-2-1 (blue first), ban 2 each (red first), picks 1-2-1 (red has last pick).",
     "steps": [
       {"side": "blue", "action": "ban"},
@@ -27,6 +28,7 @@
   },
   "ranked": {
     "name": "Ranked (Mythic, 10 bans)",
+    "pro_weight": 0.25,
     "description": "All 10 players ban at once (5 per team), bans are revealed together, then picks 1-2-2-2-2-1 (blue first, red last). Mixed-rank lobbies use the ban count of the highest-ranked player.",
     "steps": [
       {"side": "blue", "action": "ban", "simultaneous": true},

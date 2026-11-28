@@ -12,7 +12,7 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 - **Hero slug is the canonical ID** (e.g. `x-borg`, `yi-sun-shin`). All data and API payloads reference heroes by slug, and display names come from `data/heroes.json`. Route all name matching through `normalize_name()`.
 - Draft formats (Ranked, MPL) are **config data**, not hardcoded logic. They live in `backend/engine/formats.json`.
 - Every suggestion's `factors` must add up to its `score`, and each factor needs `evidence` behind it. That evidence is the only thing the LLM gets to explain.
-- Tune scoring through `WEIGHTS` in `scoring.py` and keep its docstring in sync.
+- Tune scoring through `WEIGHTS` in `scoring.py` (keep its docstring in sync) and per-format `pro_weight` in `formats.json`. Pro data is MPL-only, so Ranked uses a low `pro_weight`.
 - Engine functions are pure (draft state in, ranked suggestions + score breakdown out) and have unit tests.
 - Secrets live only in `.env` (`GROQ_API_KEY`, `GROQ_MODEL`), which is gitignored. Keep `.env.example` in sync.
 

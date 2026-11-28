@@ -20,6 +20,9 @@ class DraftFormat:
     name: str
     description: str
     steps: tuple[Step, ...]
+    # Multiplier on pro (MPL) pick/ban presence in scoring. Our pro data is all MPL,
+    # so it fits the tournament format well and ranked games much less.
+    pro_weight: float = 1.0
 
 
 def _load() -> dict[str, DraftFormat]:
@@ -33,7 +36,8 @@ def _load() -> dict[str, DraftFormat]:
         for side in SIDES:
             if sum(1 for s in steps if s.side == side and s.action == "pick") != 5:
                 raise ValueError(f"format {fid}: {side} must pick exactly 5 heroes")
-        formats[fid] = DraftFormat(fid, f["name"], f.get("description", ""), steps)
+        formats[fid] = DraftFormat(fid, f["name"], f.get("description", ""), steps,
+                                   float(f.get("pro_weight", 1.0)))
     return formats
 
 
