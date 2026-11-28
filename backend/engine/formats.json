@@ -1,0 +1,54 @@
+{
+  "mpl": {
+    "name": "Tournament (MPL)",
+    "description": "Ban 3 each (blue first), picks 1-2-2-1 (blue first), ban 2 each (red first), picks 1-2-1 (red has last pick).",
+    "steps": [
+      {"side": "blue", "action": "ban"},
+      {"side": "red", "action": "ban"},
+      {"side": "blue", "action": "ban"},
+      {"side": "red", "action": "ban"},
+      {"side": "blue", "action": "ban"},
+      {"side": "red", "action": "ban"},
+      {"side": "blue", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "red", "action": "ban"},
+      {"side": "blue", "action": "ban"},
+      {"side": "red", "action": "ban"},
+      {"side": "blue", "action": "ban"},
+      {"side": "red", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "red", "action": "pick"}
+    ]
+  },
+  "ranked": {
+    "name": "Ranked (Mythic, 10 bans)",
+    "description": "All 10 players ban at once (5 per team), bans are revealed together, then picks 1-2-2-2-2-1 (blue first, red last). Mixed-rank lobbies use the ban count of the highest-ranked player.",
+    "steps": [
+      {"side": "blue", "action": "ban", "simultaneous": true},
+      {"side": "blue", "action": "ban", "simultaneous": true},
+      {"side": "blue", "action": "ban", "simultaneous": true},
+      {"side": "blue", "action": "ban", "simultaneous": true},
+      {"side": "blue", "action": "ban", "simultaneous": true},
+      {"side": "red", "action": "ban", "simultaneous": true},
+      {"side": "red", "action": "ban", "simultaneous": true},
+      {"side": "red", "action": "ban", "simultaneous": true},
+      {"side": "red", "action": "ban", "simultaneous": true},
+      {"side": "red", "action": "ban", "simultaneous": true},
+      {"side": "blue", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "red", "action": "pick"}
+    ]
+  }
+}

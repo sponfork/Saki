@@ -1,0 +1,137 @@
+"""Engine tests. Most use a tiny made-up dataset so expected results are easy to reason about."""
+import pytest
+
+from backend.engine import DraftError, FORMATS, apply, current_step, load_game_data, new_draft, suggest
+from backend.engine.data import build_game_data
+from backend.engine.draft import DraftState
+from backend.engine.scoring import lanes_covered, score_pick
+
+
+def hero(slug, lanes, wr=50.0, countered_by=(), strong_against=()):
+    return {"slug": slug, "name": slug.title(), "roles": ["Fighter"], "lanes": lanes, "win_rate": wr,
+            "countered_by": [{"slug": s, "edge_pp": e} for s, e in countered_by],
+            "strong_against": [{"slug": s, "edge_pp": e} for s, e in strong_against]}
+
+
+@pytest.fixture
+def toy():
+    # "killer" beats "target" by 4pp. "blocker" shares Jungle with "jungler".
+    return build_game_data({"heroes": [
+        hero("target", ["Mid"], countered_by=[("killer", 4.0)]),
+        hero("killer", ["EXP"]),
+        hero("jungler", ["Jungle"]),
+        hero("blocker", ["Jungle"]),
+        hero("gold", ["Gold"]),
+        hero("roam", ["Roam"]),
+        hero("flex", ["EXP", "Roam"]),
+    ]})
+
+
+# --- formats ---------------------------------------------------------------
+
+def test_mpl_format_matches_spec():
+    steps = FORMATS["mpl"].steps
+    assert len(steps) == 20
+    order = [f"{s.side[0]}{s.action[0]}" for s in steps]  # e.g. "bb" = blue ban
+    assert order == ["bb", "rb", "bb", "rb", "bb", "rb",
+                     "bp", "rp", "rp", "bp", "bp", "rp",
+                     "rb", "bb", "rb", "bb",
+                     "rp", "bp", "bp", "rp"]
+
+
+# --- draft state -----------------------------------------------------------
+
+def test_apply_and_turns(toy):
+    s = new_draft("mpl")
+    assert (current_step(s).side, current_step(s).action) == ("blue", "ban")
+    s = apply(s, "target", toy)
+    assert current_step(s).side == "red"
+    assert s.heroes("blue", "ban") == ["target"]
+
+
+def test_illegal_moves(toy):
+    s = apply(new_draft("mpl"), "target", toy)
+    with pytest.raises(DraftError):
+        apply(s, "target", toy)          # already banned
+    with pytest.raises(DraftError):
+        apply(s, "nobody", toy)          # unknown hero
+    with pytest.raises(DraftError):
+        new_draft("nonsense")
+
+
+def test_apply_does_not_mutate(toy):
+    s = new_draft("mpl")
+    apply(s, "target", toy)
+    assert s.choices == ()
+
+
+# --- lanes -----------------------------------------------------------------
+
+def test_lanes_covered_uses_flex_heroes():
+    # flex (EXP/Roam) can take Roam because EXP is already taken.
+    assert lanes_covered([("EXP",), ("EXP", "Roam")]) == 2
+    assert lanes_covered([("Jungle",), ("Jungle",)]) == 1
+    assert lanes_covered([]) == 0
+
+
+# --- scoring ---------------------------------------------------------------
+
+def test_counter_pick_ranks_first(toy):
+    # The toy set is too small to play 6 real bans, so build the state directly:
+    # 6 placeholder bans, then blue picks "target"; now it's red's pick.
+    s = DraftState("mpl", ("a", "b", "c", "d", "e", "f", "target"))
+    killer = score_pick(s, "red", "killer", toy)
+    assert killer.factors["counters"] == 4.0
+    assert "countered" not in killer.factors  # zero factors are dropped
+    assert {"type": "counters", "hero": "target", "edge_pp": 4.0} in killer.evidence
+    assert killer.score > score_pick(s, "red", "jungler", toy).score
+
+
+def test_duplicate_lane_penalised(toy):
+    # red has picked jungler at step 8; red picks again at step 9.
+    s = DraftState("mpl", ("a", "b", "c", "d", "e", "f", "target", "jungler"))
+    assert score_pick(s, "red", "blocker", toy).factors["lane"] < 0   # Jungle again
+    assert score_pick(s, "red", "gold", toy).factors["lane"] > 0      # new lane
+
+
+# --- real data smoke test --------------------------------------------------
+
+def test_full_auto_draft_on_real_data():
+    """Always take the top suggestion; the draft must finish legally with 5 picks per side."""
+    data = load_game_data()
+    s = new_draft("mpl")
+    while current_step(s):
+        top = suggest(s, data, n=3)
+        assert top, "no suggestions"
+        assert top[0].score == round(sum(top[0].factors.values()), 2)
+        s = apply(s, top[0].slug, data)
+    assert len(s.heroes("blue", "pick")) == len(s.heroes("red", "pick")) == 5
+    assert len(set(s.choices)) == 20
+    for side in ("blue", "red"):
+        lanes = [data.heroes[h].lanes for h in s.heroes(side, "pick")]
+        assert lanes_covered(lanes) == 5, f"{side} ended with a missing lane"
+
+
+def test_suggest_is_deterministic():
+    data = load_game_data()
+    s = new_draft("mpl")
+    assert [x.slug for x in suggest(s, data)] == [x.slug for x in suggest(s, data)]
+
+
+def test_ranked_format_matches_spec():
+    steps = FORMATS["ranked"].steps
+    bans, picks = steps[:10], steps[10:]
+    assert all(s.action == "ban" and s.simultaneous for s in bans)
+    assert sum(s.side == "blue" for s in bans) == sum(s.side == "red" for s in bans) == 5
+    # 1-2-2-2-2-1 snake, blue first
+    assert [s.side[0] for s in picks] == list("brrbbrrbbr")
+    assert all(not s.simultaneous for s in picks)
+
+
+def test_full_auto_draft_ranked():
+    data = load_game_data()
+    s = new_draft("ranked")
+    while current_step(s):
+        s = apply(s, suggest(s, data, n=1)[0].slug, data)
+    assert len(s.heroes("blue", "ban")) == len(s.heroes("red", "ban")) == 5
+    assert len(set(s.choices)) == 20

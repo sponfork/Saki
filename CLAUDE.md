@@ -10,7 +10,9 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 ## Core rules
 - **The engine decides and the LLM explains.** Pick/ban suggestions come from deterministic code in `backend/engine/`. The LLM (Groq) only gets the engine's output and turns it into commentary. Never let the LLM invent stats or choose heroes.
 - **Hero slug is the canonical ID** (e.g. `x-borg`, `yi-sun-shin`). All data and API payloads reference heroes by slug, and display names come from `data/heroes.json`. Route all name matching through `normalize_name()`.
-- Draft formats (Ranked, MPL) are **config data**, not hardcoded logic.
+- Draft formats (Ranked, MPL) are **config data**, not hardcoded logic. They live in `backend/engine/formats.json`.
+- Every suggestion's `factors` must add up to its `score`, and each factor needs `evidence` behind it. That evidence is the only thing the LLM gets to explain.
+- Tune scoring through `WEIGHTS` in `scoring.py` and keep its docstring in sync.
 - Engine functions are pure (draft state in, ranked suggestions + score breakdown out) and have unit tests.
 - Secrets live only in `.env` (`GROQ_API_KEY`, `GROQ_MODEL`), which is gitignored. Keep `.env.example` in sync.
 
@@ -21,7 +23,8 @@ scraper/      mlbbhub.py → parse.py (counters), liquipedia.py → liquipedia_p
 data/         committed clean JSON: heroes.json (from mlbbhub), pro_matches.json (from Liquipedia)
 data/raw/     raw scrape dumps (gitignored; regenerate with the scrapers)
 research/     legacy fine-tune notebook, rag_assistant.py, training dataset — not used by the site
-backend/      (Phase 2–3) FastAPI app: engine/ (scoring), api/ (routes), llm/ (Groq client + Saki prompt)
+backend/      engine/ (Phase 2 ✅): formats.json (turn orders), data.py, draft.py, scoring.py (WEIGHTS)
+              api/ + llm/ come in Phase 3
 frontend/     (Phase 4) React + Vite + TypeScript draft board
 tests/        pytest; fixtures/ holds sample raw pages so tests run without data/raw/
 ```

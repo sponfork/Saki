@@ -1,0 +1,40 @@
+"""Draft formats, loaded from formats.json (turn orders are data, not code)."""
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+SIDES = ("blue", "red")
+ACTIONS = ("ban", "pick")
+
+
+@dataclass(frozen=True)
+class Step:
+    side: str    # "blue" or "red"
+    action: str  # "ban" or "pick"
+    simultaneous: bool = False  # ranked bans: chosen blind, revealed together
+
+
+@dataclass(frozen=True)
+class DraftFormat:
+    id: str
+    name: str
+    description: str
+    steps: tuple[Step, ...]
+
+
+def _load() -> dict[str, DraftFormat]:
+    raw = json.loads((Path(__file__).parent / "formats.json").read_text(encoding="utf-8"))
+    formats = {}
+    for fid, f in raw.items():
+        steps = tuple(Step(s["side"], s["action"], s.get("simultaneous", False)) for s in f["steps"])
+        for s in steps:
+            if s.side not in SIDES or s.action not in ACTIONS:
+                raise ValueError(f"format {fid}: bad step {s}")
+        for side in SIDES:
+            if sum(1 for s in steps if s.side == side and s.action == "pick") != 5:
+                raise ValueError(f"format {fid}: {side} must pick exactly 5 heroes")
+        formats[fid] = DraftFormat(fid, f["name"], f.get("description", ""), steps)
+    return formats
+
+
+FORMATS: dict[str, DraftFormat] = _load()
