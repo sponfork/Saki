@@ -100,7 +100,7 @@ Store each format as **config data** (an ordered list of `(side, action)` steps)
 Each phase ends with something runnable, and is committed to `main`.
 
 - **Phase 0 — Repo cleanup** ✅ (2026-11-29): new folder layout, `requirements.txt`, `.env.example`, move the notebook and CLI to `research/`, bring the Liquipedia scripts and data in from `~/Projects`, delete the empty `mlbb_heroes.json`.
-- **Phase 1 — Fix the data**: rewrite the parser on the existing raw scrape (no re-scrape needed), normalize names, parse strong-against, roles, lanes and win rate. Add tests that check parsed counts against the site's own "N measured counters" (target: 947 counters).
+- **Phase 1 — Fix the data** (mlbbhub part ✅ 2026-11-29: 133 heroes, 988 counter + 992 strong-against edges, 21 tests; Liquipedia part pending: name truncation + aliases): rewrite the parser on the existing raw scrape (no re-scrape needed), normalize names, parse strong-against, roles, lanes and win rate. Add tests that check parsed counts against the site's own "N measured counters" (target: 947 counters).
 - **Phase 2 — Engine**: draft state model, format configs, pick and ban scoring, unit tests.
 - **Phase 3 — API**: FastAPI endpoints, CORS, Groq `/explain` with a Saki system prompt, model ID from env.
 - **Phase 4 — Frontend**: draft board UI that talks to the API.

@@ -7,3 +7,6 @@ groq==1.7.0
 python-dotenv==1.2.4
 
 # Fine-tuning deps (unsloth, trl, ...) are installed inside the Colab notebook, not here.
+
+# Dev
+pytest==9.2.0

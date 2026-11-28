@@ -1,0 +1,48 @@
+"""Consistency checks on the committed data/heroes.json (what the website will load)."""
+import json
+
+import pytest
+
+from scraper.paths import HEROES
+
+VALID_ROLES = {"Fighter", "Mage", "Assassin", "Tank", "Marksman", "Support"}
+VALID_LANES = {"EXP", "Jungle", "Roam", "Mid", "Gold"}
+VALID_PHASES = {None, "early", "mid", "late"}
+
+
+@pytest.fixture(scope="module")
+def data():
+    with open(HEROES, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_every_referenced_hero_has_a_page(data):
+    assert data["heroes_without_page"] == []
+    slugs = {h["slug"] for h in data["heroes"]}
+    for h in data["heroes"]:
+        for e in h["countered_by"] + h["strong_against"]:
+            assert e["slug"] in slugs, (h["slug"], e["slug"])
+
+
+def test_slugs_and_names_unique(data):
+    slugs = [h["slug"] for h in data["heroes"]]
+    names = [h["name"] for h in data["heroes"]]
+    assert len(slugs) == len(set(slugs))
+    assert len(names) == len(set(names))
+
+
+def test_fields_valid(data):
+    for h in data["heroes"]:
+        assert h["roles"] and set(h["roles"]) <= VALID_ROLES, h["slug"]
+        assert h["lanes"] and set(h["lanes"]) <= VALID_LANES, h["slug"]
+        assert h["peak_phase"] in VALID_PHASES and h["weak_phase"] in VALID_PHASES
+        assert 30 < h["win_rate"] < 70
+        for e in h["countered_by"] + h["strong_against"]:
+            assert 0 < e["edge_pp"] < 20
+            assert e["slug"] != h["slug"]
+
+
+def test_expected_size(data):
+    # 133 heroes on mlbbhub as of Nov 2026. Update when new heroes release.
+    assert len(data["heroes"]) >= 133
+    assert sum(len(h["countered_by"]) for h in data["heroes"]) >= 900

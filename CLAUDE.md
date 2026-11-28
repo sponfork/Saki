@@ -17,12 +17,12 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 ## Layout
 ```
 scraper/      mlbbhub.py, liquipedia.py (scrapers), parse.py, paths.py (all file locations)
-data/         committed clean JSON (mlbb_heroes_clean.json → heroes.json in Phase 1, pro_matches.json)
+data/         committed clean JSON: heroes.json (from mlbbhub), pro_matches.json (from Liquipedia)
 data/raw/     raw scrape dumps (gitignored; regenerate with the scrapers)
 research/     legacy fine-tune notebook, rag_assistant.py, training dataset — not used by the site
 backend/      (Phase 2–3) FastAPI app: engine/ (scoring), api/ (routes), llm/ (Groq client + Saki prompt)
 frontend/     (Phase 4) React + Vite + TypeScript draft board
-tests/        (Phase 1+) pytest
+tests/        pytest; fixtures/ holds sample raw pages so tests run without data/raw/
 ```
 File paths go through `scraper/paths.py`. Never use bare relative filenames.
 
@@ -30,8 +30,10 @@ File paths go through `scraper/paths.py`. Never use bare relative filenames.
 Run everything from the repo root. Scripts are modules (`python -m scraper.x`) so that `from scraper...` imports work.
 - Setup: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && playwright install chromium`
 - Parse data: `python -m scraper.parse`
-- Re-scrape (only when a new patch lands): `python -m scraper.mlbbhub`, `python -m scraper.liquipedia`
-- _Coming in later phases:_ `pytest`, `uvicorn backend.main:app --reload`, `cd frontend && npm run dev`
+- Fill missing mlbbhub pages: `python -m scraper.mlbbhub` (full re-scrape after a patch: `--all`, then re-parse)
+- Re-scrape pro matches: `python -m scraper.liquipedia`
+- Tests: `pytest`
+- _Coming in later phases:_ `uvicorn backend.main:app --reload`, `cd frontend && npm run dev`
 
 ## Data sources
 - mlbbhub.com `/counter/<slug>` pages: counter edges in win-rate percentage points ("pp"). Keep the polite delay between requests, never hit `/api/`, and credit mlbbhub in the UI.

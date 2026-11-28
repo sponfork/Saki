@@ -6,5 +6,5 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"  # gitignored: large scrape dumps
 
 MLBBHUB_RAW = RAW_DIR / "mlbb_raw_stats.json"
-HEROES_CLEAN = DATA_DIR / "mlbb_heroes_clean.json"
+HEROES = DATA_DIR / "heroes.json"
 PRO_MATCHES = DATA_DIR / "pro_matches.json"

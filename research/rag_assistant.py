@@ -4,14 +4,14 @@ from groq import Groq
 from dotenv import load_dotenv
 from pathlib import Path
 
-HEROES_CLEAN = Path(__file__).resolve().parent.parent / "data" / "mlbb_heroes_clean.json"
+HEROES = Path(__file__).resolve().parent.parent / "data" / "heroes.json"
 
 load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def load_hero_database():
-    with open(HEROES_CLEAN, "r", encoding="utf-8") as f:
-        return json.load(f)
+    with open(HEROES, "r", encoding="utf-8") as f:
+        return json.load(f)["heroes"]  # matchups reference heroes by slug
 
 def query_ai_with_rag(user_prompt):
     heroes = load_hero_database()
