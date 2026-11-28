@@ -1,0 +1,11 @@
+# Full development setup: the server plus scrapers and tests.
+-r requirements.txt
+
+# Data pipeline (scraper/)
+playwright==1.64.1   # after install, run: playwright install chromium
+requests==2.34.2
+
+# Dev
+pytest==9.2.0
+
+# Fine-tuning deps (unsloth, trl, ...) are installed inside the Colab notebook, not here.

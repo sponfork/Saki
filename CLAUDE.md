@@ -30,21 +30,21 @@ backend/      engine/ (Phase 2 ✅): formats.json (turn orders), data.py, draft.
               main.py: FastAPI app + CORS; config.py: settings from env/.env
 frontend/     (Phase 4 ✅) React + Vite + TypeScript: src/api.ts (types mirror backend schemas), draft.ts,
               lanes.ts, evidence.ts (pure, tested in logic.test.ts), components/*, styles.css (theme variables)
-              public/portraits/<slug>.jpg (optional; falls back to initials)
+              public/portraits/<slug>.jpg (optional; falls back to initials), from scripts/fetch-portraits.mjs
 tests/        pytest; fixtures/ holds sample raw pages so tests run without data/raw/
 ```
 File paths go through `scraper/paths.py`. Never use bare relative filenames.
 
 ## Commands
 Run everything from the repo root. Scripts are modules (`python -m scraper.x`) so that `from scraper...` imports work.
-- Setup: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && playwright install chromium`
+- Setup: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements-dev.txt && playwright install chromium`
 - Parse data: `python -m scraper.parse`
 - Fill missing mlbbhub pages: `python -m scraper.mlbbhub` (full re-scrape after a patch: `--all`, then re-parse)
-- Hero portraits (Moonton art, gitignored, never commit): `python -m scraper.portraits` (`--force` after a patch)
+- Hero portraits (Moonton art, gitignored, never commit): `cd frontend && npm run portraits` (`-- --force` after a patch)
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
 - Tests: `pytest`
-- Deploy: `Dockerfile` (port 7860) → Hugging Face Docker Space; the README front matter configures the Space. Server-only deps live in `requirements-server.txt` (keep Playwright out of it). Guide: PROJECT_OVERVIEW.md → Deploy guide
+- Deploy: **Vercel** (Hobby). `app.py` is the entrypoint, and `vercel.json` has the build command and the function `excludeFiles`. `requirements.txt` = server deps only (Vercel installs it; keep Playwright/pytest in `requirements-dev.txt`). `Dockerfile` = fallback for Docker hosts. Guide: PROJECT_OVERVIEW.md → Deploy guide
 - Backend: `uvicorn backend.main:app --reload`, with docs at http://127.0.0.1:8000/docs
 - Frontend dev: run the backend on :8000, then `cd frontend && npm run dev` (Vite proxies /api)
 - Frontend tests/build: `cd frontend && npm test && npm run build`. A built `frontend/dist` is served by FastAPI at `/`

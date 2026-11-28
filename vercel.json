@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "cd frontend && npm ci && npm run portraits && npm run build",
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{frontend/node_modules/**,frontend/src/**,frontend/public/**,research/**,tests/**,data/raw/**,scraper/mlbbhub.py,scraper/liquipedia*.py,scraper/parse.py,*.md,Dockerfile}"
+    }
+  }
+}

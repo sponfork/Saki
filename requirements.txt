@@ -1,10 +1,5 @@
-# Full development setup: the server plus scrapers and tests.
--r requirements-server.txt
-
-# Data pipeline (scraper/)
-playwright==1.64.1   # after install, run: playwright install chromium
-
-# Dev
-pytest==9.2.0
-
-# Fine-tuning deps (unsloth, trl, ...) are installed inside the Colab notebook, not here.
+# What the running website needs. Vercel installs this file; keep it lean.
+fastapi==0.165.0
+uvicorn==0.55.0
+groq==1.7.0
+python-dotenv==1.2.4

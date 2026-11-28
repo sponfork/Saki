@@ -21,11 +21,11 @@ Saki is a **live MLBB draft simulator with an AI coach**. A user runs through a 
 | LLM | Hosted API only (Groq) **(decided)**; the persona comes from the system prompt |
 | Fine-tuned 7B | Moved to `research/`, not used by the website **(decided)** |
 | Stack | FastAPI (Python) backend + React (Vite + TypeScript) frontend **(decided)** |
-| Hosting | One **Hugging Face Docker Space** (free): FastAPI serves the API and the built React site at one URL. Groq key goes in the Space secrets. Free Spaces sleep after ~48h without visitors and wake on the next visit. **(decided 2026-11-29, replaces Vercel + Render)** |
+| Hosting | **Vercel Hobby** (free): one project, FastAPI function + React on the CDN, key in Vercel env vars. **(decided 2026-11-29)** Hugging Face Docker Spaces turned out to be paid-only, and the `Dockerfile` is kept as a fallback. |
 | Data freshness | Re-scrape manually each patch, commit the cleaned JSON **(decided)** |
 | Git | Commit directly to `main` on `sponfork/Saki` **(decided)** |
 | Visual design | "Coach's Board ideas in the Neon HUD look" **(decided 2026-11-29)**: near-black background, cut-corner panels, Chakra Petch + Inter fonts, blue side cyan `#22D3EE`, red side orange `#FB923C`, risk rose `#FB7185`. Key pieces: phase timeline, 5v5 hex face-off, Saki card, "why these picks" gain/risk bars, lane board, badged hero grid. Mockups: https://claude.ai/artifact/5Cg4LjE9X6kTdEGjy15nFm (desktop + phone) |
-| Hero portraits | Official MLBB art, downloaded once and served from our own site (no hotlinking), with the footer "Fan project. Not affiliated with Moonton." **(decided)** Source: Moonton's official hero list behind mobilelegends.com/en/hero (`scraper/portraits.py`, 133/133 matched, 500×500 JPEGs). Files are gitignored; the Docker build downloads them. |
+| Hero portraits | Official MLBB art, downloaded once and served from our own site (no hotlinking), with the footer "Fan project. Not affiliated with Moonton." **(decided)** Source: Moonton's official hero list behind mobilelegends.com/en/hero (`frontend/scripts/fetch-portraits.mjs`, 133/133 matched, 500×500 JPEGs). Files are gitignored; the Vercel/Docker build downloads them. |
 
 ## 3. Current state (review, 2026-11-29)
 
@@ -106,7 +106,7 @@ Each phase ends with something runnable, and is committed to `main`.
 - **Phase 2 — Engine** (✅ 2026-11-29 for MPL; Ranked format waiting for its turn order): draft state model, format configs, pick and ban scoring, unit tests.
 - **Phase 3 — API** ✅ (2026-11-29: /api/heroes, /formats, /draft/suggest, /draft/explain; number guard re-asks once if Saki uses a number that isn't in the fact sheet): FastAPI endpoints, CORS, Groq `/explain` with a Saki system prompt, model ID from env.
 - **Phase 4 — Frontend** ✅ (2026-11-29: built from the chosen design, desktop and phone; Saki commentary is on demand because of Groq's free-tier limit; portraits still to source): draft board UI that talks to the API.
-- **Phase 5 — Deploy** (Dockerfile ✅, tested with a hand-run copy of its steps since there's no Docker here; Space setup: see the Deploy guide below): plus a README rewrite with mlbbhub/Liquipedia credits.
+- **Phase 5 — Deploy** (Vercel config ✅, tested by running its build command and the server in a clean copy; see the Deploy guide below): plus a README rewrite with mlbbhub/Liquipedia credits.
 - **Later / stretch**: synergy from Moonton's official hero records (`relation.assist` = best teammates; also `strong`/`weak`), or from pro co-picks; more pro tournaments, a scheduled re-scrape, revisiting fine-tuning with real (non-templated) training data.
 
 ## 6. Open questions
@@ -116,26 +116,20 @@ Each phase ends with something runnable, and is committed to `main`.
 - ~~Groq model ID~~ `qwen/qwen3.8-27b` checked on Groq (2026-11-29).
 - `~/Projects/main` is an unknown compiled binary. What is it, and does it belong to Saki?
 
-## Deploy guide: Hugging Face Space
+## Deploy guide: Vercel
 
-One Docker Space serves the API and the site. Free hardware (CPU basic) is plenty. Free Spaces
-sleep after ~48 hours without visitors and wake (slowly) on the next visit.
+Hugging Face only offers Static Spaces on the free plan (Docker/Gradio need a paid tier, checked 2026-11-29),
+so Saki runs on **Vercel's free Hobby plan** (non-commercial use; a fan project is fine). One project serves
+everything: `app.py` (FastAPI entrypoint) + `vercel.json` (build command: frontend + portraits).
 
-1. **Create the Space:** https://huggingface.co/new-space
-   - Name: e.g. `saki-draft`. SDK: **Docker** (Blank template). Hardware: **CPU basic (free)**. Visibility: Public.
-2. **Add the key:** Space → *Settings* → *Variables and secrets* → **New secret**
-   - `GROQ_API_KEY` = your Groq key. Optional **variable**: `GROQ_MODEL` = `qwen/qwen3.8-27b`.
-   - Never commit the key. The Space passes it to the app as an environment variable.
-3. **Get a token:** https://huggingface.co/settings/tokens → new token with **Write** access.
-4. **Push the code** (from the repo root):
-   ```bash
-   git remote add space https://huggingface.co/spaces/<your-hf-username>/saki-draft
-   git push --force space main   # username = HF username, password = the token
-   ```
-   `--force` is only needed the first time, to replace the starter commit Hugging Face creates.
-   After that use `git push space main` (and `git push origin main` for GitHub, as usual).
-5. **Watch it build:** the Space page shows *Building* (a few minutes; portraits download at 1/s),
-   then *Running*. Your site is at `https://<your-hf-username>-saki-draft.hf.space`.
+1. Sign up at https://vercel.com with **Continue with GitHub** (Hobby plan, free).
+2. **Add New → Project** → import `sponfork/Saki`. Leave Root Directory as the repo root.
+   Vercel reads `vercel.json` and `requirements.txt` and sets up a Python (FastAPI) project.
+3. **Environment Variables** (on the same screen or later under Settings): add `GROQ_API_KEY` = your key.
+   Optional: `GROQ_MODEL` = `qwen/qwen3.8-27b`. Never commit the key.
+4. Click **Deploy**. The build takes a few minutes (npm install, portraits, Vite build).
+   Your site is at `https://<project-name>.vercel.app`.
+5. After that, every `git push origin main` redeploys automatically.
 
-Troubleshooting: the *Logs* tab shows build and runtime output. "Saki's commentary is off" means
-the `GROQ_API_KEY` secret is missing; add it and click *Restart Space*.
+Troubleshooting: Project → *Deployments* → a deployment → *Build Logs* / *Runtime Logs*.
+"Saki's commentary is off" means `GROQ_API_KEY` is missing: add it, then *Redeploy*.

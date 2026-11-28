@@ -1,15 +1,3 @@
----
-title: Saki Draft Coach
-emoji: 🎯
-colorFrom: blue
-colorTo: yellow
-sdk: docker
-app_port: 7860
-pinned: false
-license: mit
-short_description: Live MLBB draft simulator with an AI coach
----
-
 # Saki // Draft
 
 **A live draft simulator for Mobile Legends: Bang Bang, with an AI coach.**
@@ -17,8 +5,6 @@ short_description: Live MLBB draft simulator with an AI coach
 Run a full pick/ban draft in **Tournament (MPL)** or **Ranked** format. At every step Saki ranks
 the best picks and bans from real ranked counter data, shows *why* (what each hero counters, which
 lane it fills, what could counter it back), and can talk you through the options in a coach's voice.
-
-> The block at the top of this file configures the Hugging Face Space. GitHub shows it as a small table.
 
 ## How it works
 
@@ -41,29 +27,28 @@ Moonton hero list ─────────┘                         │    
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt && playwright install chromium
+pip install -r requirements-dev.txt && playwright install chromium
 cp .env.example .env            # add your GROQ_API_KEY (optional: the site works without it)
-python -m scraper.portraits     # optional: official hero portraits
-
-cd frontend && npm install && npm run build && cd ..
+cd frontend && npm install && npm run portraits && npm run build && cd ..   # portraits are optional
 uvicorn backend.main:app --reload   # open http://127.0.0.1:8000
 ```
 
 Tests: `pytest` (backend) and `cd frontend && npm test`.
 For frontend work, use `npm run dev` (port 5173) while the backend runs.
 
-## Deploy (Hugging Face Space)
+## Deploy (Vercel, free Hobby plan)
 
-The `Dockerfile` builds the React site, installs the server, downloads portraits, and serves
-everything on port 7860. Add `GROQ_API_KEY` as a **secret** in the Space settings. See
-`PROJECT_OVERVIEW.md` for the step-by-step guide.
+`app.py` is the entry point Vercel looks for, and `vercel.json` builds the React site and downloads
+portraits. FastAPI serves the site with `app.frontend()`, and Vercel puts those files on its CDN.
+Import the GitHub repo in Vercel and add `GROQ_API_KEY` as an environment variable.
+Step-by-step: `PROJECT_OVERVIEW.md` → Deploy guide. A `Dockerfile` is included for Docker hosts (e.g. Render).
 
 ## Refreshing data after a game patch
 
 ```bash
 python -m scraper.mlbbhub --all && python -m scraper.parse          # counters
 python -m scraper.liquipedia && python -m scraper.liquipedia_parse  # pro games
-python -m scraper.portraits --force                                 # portraits
+(cd frontend && npm run portraits -- --force)                       # portraits
 pytest
 ```
 

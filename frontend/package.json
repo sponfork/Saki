@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
+    "portraits": "node scripts/fetch-portraits.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
