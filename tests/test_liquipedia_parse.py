@@ -1,0 +1,86 @@
+"""Tests for scraper.liquipedia_parse, using a small hand-written wikitext sample."""
+import json
+
+import pytest
+
+from scraper.liquipedia_parse import ParseError, make_resolver, parse_alias_table, parse_wikitext
+from scraper.names import normalize_name
+from scraper.paths import HEROES, PRO_MATCHES
+
+ALIASES_LUA = """return {
+\t['yss'] = 'Yi Sun-shin',
+\t['xb'] = 'X.Borg',
+\t['val'] = 'Valentina',
+}"""
+
+HEROES_BY_KEY = {normalize_name(n): s for n, s in [
+    ("Yi Sun-shin", "yi-sun-shin"), ("X.Borg", "x-borg"), ("Valentina", "valentina"),
+    ("Popol and Kupa", "popol-and-kupa"), ("Kimmy", "kimmy"), ("Atlas", "atlas"),
+    ("Fanny", "fanny"), ("Freya", "freya"), ("Yu Zhong", "yu-zhong"), ("Chou", "chou"),
+    ("Kalea", "kalea"), ("Nolan", "nolan"),
+]}
+
+WIKITEXT = """
+    |date=November 4, 2026 - 14:30 {{Abbr/ICT}}
+    |map1={{Map|vod=https://example.com
+        |team1side=red |team2side=blue |length=24:23 |winner=2 |mapmode=rw
+        |t1h1=yi sun shin |t1h2=x.borg |t1h3=val |t1h4=popol and kupa |t1h5=kimmy
+        |t2h1=yss |t2h2=xb |t2h3=atlas |t2h4=yu zhong |t2h5=chou
+        |t1b1=fanny |t1b2=kalea
+        |t2b1=freya |t2b2=nolan
+    }}
+    |map2={{Map|finished=skip
+    }}
+"""
+
+
+@pytest.fixture
+def resolve():
+    return make_resolver(parse_alias_table(ALIASES_LUA), HEROES_BY_KEY)
+
+
+def test_alias_table():
+    assert parse_alias_table(ALIASES_LUA)["yss"] == "Yi Sun-shin"
+
+
+def test_resolves_full_names_with_spaces_and_dots(resolve):
+    assert resolve("yi sun shin") == "yi-sun-shin"
+    assert resolve("x.borg") == "x-borg"
+    assert resolve("popol and kupa") == "popol-and-kupa"
+
+
+def test_resolves_aliases(resolve):
+    assert resolve("yss") == "yi-sun-shin"
+    assert resolve("val") == "valentina"
+
+
+def test_unknown_hero_raises(resolve):
+    with pytest.raises(ParseError):
+        resolve("notahero")
+
+
+def test_parse_game(resolve):
+    games = parse_wikitext(WIKITEXT, "ID", resolve)
+    assert len(games) == 1  # map2 was skipped
+    g = games[0]
+    assert g["winner"] == "blue"  # winner=2 and team2 is blue
+    assert g["date"] == "November 4, 2026 - 14:30"
+    assert g["red"]["picks"] == ["yi-sun-shin", "x-borg", "valentina", "popol-and-kupa", "kimmy"]
+    assert g["blue"]["picks"] == ["yi-sun-shin", "x-borg", "atlas", "yu-zhong", "chou"]
+    assert g["red"]["bans"] == ["fanny", "kalea"]
+
+
+def test_committed_pro_matches_reference_real_heroes():
+    with open(HEROES, encoding="utf-8") as f:
+        slugs = {h["slug"] for h in json.load(f)["heroes"]}
+    with open(PRO_MATCHES, encoding="utf-8") as f:
+        games = json.load(f)["games"]
+    assert len(games) >= 100
+    for g in games:
+        assert g["winner"] in ("blue", "red")
+        heroes = []
+        for side in ("blue", "red"):
+            assert len(g[side]["picks"]) == 5
+            heroes += g[side]["picks"] + g[side]["bans"]
+        assert set(heroes) <= slugs
+        assert len(heroes) == len(set(heroes)), "a hero appears twice in one game"

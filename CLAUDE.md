@@ -16,7 +16,8 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 
 ## Layout
 ```
-scraper/      mlbbhub.py, liquipedia.py (scrapers), parse.py, paths.py (all file locations)
+scraper/      mlbbhub.py → parse.py (counters), liquipedia.py → liquipedia_parse.py (pro games),
+              names.py (normalize_name), paths.py (all file locations)
 data/         committed clean JSON: heroes.json (from mlbbhub), pro_matches.json (from Liquipedia)
 data/raw/     raw scrape dumps (gitignored; regenerate with the scrapers)
 research/     legacy fine-tune notebook, rag_assistant.py, training dataset — not used by the site
@@ -31,7 +32,8 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Setup: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && playwright install chromium`
 - Parse data: `python -m scraper.parse`
 - Fill missing mlbbhub pages: `python -m scraper.mlbbhub` (full re-scrape after a patch: `--all`, then re-parse)
-- Re-scrape pro matches: `python -m scraper.liquipedia`
+- Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
+  (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
 - Tests: `pytest`
 - _Coming in later phases:_ `uvicorn backend.main:app --reload`, `cd frontend && npm run dev`
 

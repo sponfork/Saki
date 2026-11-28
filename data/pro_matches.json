@@ -1,3618 +1,4300 @@
-[
-  {
-    "region": "ID",
-    "length": "24:23",
-    "winner": [
-      "alice",
-      "aulus",
-      "yve",
-      "kimmy",
-      "atlas"
-    ],
-    "loser": [
-      "cici",
-      "nolan",
-      "valir",
-      "obsidia",
-      "kalea"
-    ],
-    "t1_bans": [
-      "fanny",
-      "valentina",
-      "harley",
-      "uranus",
-      "arlott"
-    ],
-    "t2_bans": [
-      "freya",
-      "paquito",
-      "masha",
-      "lylia",
-      "zetian"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:45",
-    "winner": [
-      "sora",
-      "aulus",
-      "zhuxin",
-      "clint",
-      "kalea"
-    ],
-    "loser": [
-      "uranus",
-      "nolan",
-      "kimmy",
-      "chou",
-      "belerick"
-    ],
-    "t1_bans": [
-      "fanny",
-      "alice",
-      "atlas",
-      "marcel",
-      "valentina"
-    ],
-    "t2_bans": [
-      "freya",
-      "paquito",
-      "masha",
-      "esmeralda",
-      "hirara"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "18:41",
-    "winner": [
-      "carmilla",
-      "hirara",
-      "eudora",
-      "claude",
-      "kalea"
-    ],
-    "loser": [
-      "barats",
-      "aulus",
-      "zhuxin",
-      "kimmy",
-      "atlas"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "alice",
-      "zetian",
-      "lylia"
-    ],
-    "t2_bans": [
-      "masha",
-      "freya",
-      "paquito",
-      "clint",
-      "uranus"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "11:40",
-    "winner": [
-      "carmilla",
-      "hirara",
-      "valir",
-      "moskov",
-      "kalea"
-    ],
-    "loser": [
-      "uranus",
-      "aulus",
-      "kimmy",
-      "obsidia",
-      "atlas"
-    ],
-    "t1_bans": [
-      "fanny",
-      "alice",
-      "esmeralda",
-      "harley",
-      "zetian"
-    ],
-    "t2_bans": [
-      "masha",
-      "paquito",
-      "freya",
-      "clint",
-      "lylia"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "19:39",
-    "winner": [
-      "yz",
-      "nolan",
-      "kimmy",
-      "esmeralda",
-      "masha"
-    ],
-    "loser": [
-      "dyrroth",
-      "suyou",
-      "lylia",
-      "paquito",
-      "kalea"
-    ],
-    "t1_bans": [
-      "carmilla",
-      "zhuxin",
-      "alice",
-      "aulus",
-      "cici"
-    ],
-    "t2_bans": [
-      "marcel",
-      "freya",
-      "chou",
-      "valentina",
-      "valir"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "26:01",
-    "winner": [
-      "alice",
-      "aulus",
-      "kimmy",
-      "lesley",
-      "gloo"
-    ],
-    "loser": [
-      "phoveus",
-      "nolan",
-      "valir",
-      "cici",
-      "mathilda"
-    ],
-    "t1_bans": [
-      "carmilla",
-      "zhuxin",
-      "kalea",
-      "estes",
-      "paquito"
-    ],
-    "t2_bans": [
-      "marcel",
-      "freya",
-      "masha",
-      "faramis",
-      "lylia"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:11",
-    "winner": [
-      "cici",
-      "alice",
-      "lylia",
-      "paquito",
-      "masha"
-    ],
-    "loser": [
-      "freya",
-      "aulus",
-      "zhuxin",
-      "moskov",
-      "kalea"
-    ],
-    "t1_bans": [
-      "carmilla",
-      "kimmy",
-      "nolan",
-      "hirara",
-      "phoveus"
-    ],
-    "t2_bans": [
-      "marcel",
-      "esmeralda",
-      "fanny",
-      "alpha",
-      "chou"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "16:36",
-    "winner": [
-      "yu",
-      "fanny",
-      "selena",
-      "cici",
-      "kalea"
-    ],
-    "loser": [
-      "esmeralda",
-      "suyou",
-      "kagura",
-      "kimmy",
-      "badang"
-    ],
-    "t1_bans": [
-      "carmilla",
-      "alice",
-      "lylia",
-      "obsidia",
-      "paquito"
-    ],
-    "t2_bans": [
-      "marcel",
-      "freya",
-      "masha",
-      "dyrroth",
-      "chou"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:57",
-    "winner": [
-      "esmeralda",
-      "nolan",
-      "novaria",
-      "cici",
-      "gloo"
-    ],
-    "loser": [
-      "sora",
-      "aulus",
-      "lylia",
-      "paquito",
-      "atlas"
-    ],
-    "t1_bans": [
-      "masha",
-      "kalea",
-      "alice",
-      "dyrroth",
-      "lesley"
-    ],
-    "t2_bans": [
-      "marcel",
-      "fanny",
-      "selena",
-      "valir",
-      "valentina"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "13:16",
-    "winner": [
-      "atlas",
-      "suyou",
-      "kimmy",
-      "cici",
-      "gloo"
-    ],
-    "loser": [
-      "sora",
-      "hirara",
-      "valentina",
-      "paquito",
-      "carmilla"
-    ],
-    "t1_bans": [
-      "kalea",
-      "marcel",
-      "esmeralda",
-      "phoveus",
-      "obsidia"
-    ],
-    "t2_bans": [
-      "aulus",
-      "masha",
-      "freya",
-      "alice",
-      "arlott"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "13:44",
-    "winner": [
-      "masha",
-      "paquito",
-      "valir",
-      "chou",
-      "atlas"
-    ],
-    "loser": [
-      "alice",
-      "suyou",
-      "zhuxin",
-      "freya",
-      "rafaela"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "kalea",
-      "kimmy",
-      "hirara",
-      "carmilla"
-    ],
-    "t2_bans": [
-      "aulus",
-      "marcel",
-      "valentina",
-      "estes",
-      "lylia"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "21:26",
-    "winner": [
-      "freya",
-      "paquito",
-      "zhuxin",
-      "chou",
-      "belerick"
-    ],
-    "loser": [
-      "sora",
-      "hirara",
-      "valir",
-      "clint",
-      "masha"
-    ],
-    "t1_bans": [
-      "marcel",
-      "kalea",
-      "atlas",
-      "phoveus",
-      "obsidia"
-    ],
-    "t2_bans": [
-      "aulus",
-      "esmeralda",
-      "nolan",
-      "khaleed",
-      "valentina"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:01",
-    "winner": [
-      "uranus",
-      "nolan",
-      "zhuxin",
-      "obsidia",
-      "hilda"
-    ],
-    "loser": [
-      "alice",
-      "hirara",
-      "kimmy",
-      "claude",
-      "marcel"
-    ],
-    "t1_bans": [
-      "kalea",
-      "masha",
-      "freya",
-      "cici",
-      "sora"
-    ],
-    "t2_bans": [
-      "aulus",
-      "paquito",
-      "esmeralda",
-      "gloo",
-      "atlas"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "13:23",
-    "winner": [
-      "freya",
-      "hirara",
-      "lylia",
-      "harith",
-      "masha"
-    ],
-    "loser": [
-      "uranus",
-      "alice",
-      "kimmy",
-      "cici",
-      "gatot"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "eudora",
-      "kalea",
-      "aulus"
-    ],
-    "t2_bans": [
-      "zhuxin",
-      "nolan",
-      "paquito",
-      "zetian",
-      "valir"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:20",
-    "winner": [
-      "kalea",
-      "aulus",
-      "zhuxin",
-      "bruno",
-      "marcel"
-    ],
-    "loser": [
-      "carmilla",
-      "nolan",
-      "selena",
-      "claude",
-      "masha"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "eudora",
-      "chou",
-      "alice"
-    ],
-    "t2_bans": [
-      "paquito",
-      "lylia",
-      "freya",
-      "cici",
-      "atlas"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "16:59",
-    "winner": [
-      "alice",
-      "nolan",
-      "valir",
-      "paquito",
-      "gloo"
-    ],
-    "loser": [
-      "yz",
-      "hirara",
-      "zhuxin",
-      "cici",
-      "atlas"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "masha",
-      "lylia",
-      "selena"
-    ],
-    "t2_bans": [
-      "freya",
-      "kalea",
-      "marcel",
-      "valentina",
-      "moskov"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "22:51",
-    "winner": [
-      "atlas",
-      "nolan",
-      "zetian",
-      "harith",
-      "marcel"
-    ],
-    "loser": [
-      "yz",
-      "yss",
-      "novaria",
-      "cici",
-      "gloo"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "paquito",
-      "alice",
-      "harley"
-    ],
-    "t2_bans": [
-      "masha",
-      "kalea",
-      "freya",
-      "lylia",
-      "zhuxin"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "21:28",
-    "winner": [
-      "barats",
-      "suyou",
-      "eudora",
-      "freya",
-      "khaleed"
-    ],
-    "loser": [
-      "uranus",
-      "nolan",
-      "valir",
-      "paquito",
-      "marcel"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "zhuxin",
-      "selena",
-      "alice"
-    ],
-    "t2_bans": [
-      "masha",
-      "kalea",
-      "atlas",
-      "gloo",
-      "hilda"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "09:04",
-    "winner": [
-      "freya",
-      "nolan",
-      "yve",
-      "chou",
-      "gloo"
-    ],
-    "loser": [
-      "yz",
-      "aulus",
-      "zhuxin",
-      "paquito",
-      "khaleed"
-    ],
-    "t1_bans": [
-      "masha",
-      "marcel",
-      "selena",
-      "obsidia",
-      "valir"
-    ],
-    "t2_bans": [
-      "atlas",
-      "kalea",
-      "esmeralda",
-      "suyou",
-      "hirara"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "11:34",
-    "winner": [
-      "yz",
-      "nolan",
-      "zhuxin",
-      "chou",
-      "atlas"
-    ],
-    "loser": [
-      "carmilla",
-      "aulus",
-      "kimmy",
-      "paquito",
-      "hylos"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "marcel",
-      "val",
-      "alice"
-    ],
-    "t2_bans": [
-      "masha",
-      "freya",
-      "kalea",
-      "estes",
-      "valir"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "13:30",
-    "winner": [
-      "phoveus",
-      "nolan",
-      "zhuxin",
-      "obsidia",
-      "badang"
-    ],
-    "loser": [
-      "freya",
-      "suyou",
-      "zetian",
-      "paquito",
-      "atlas"
-    ],
-    "t1_bans": [
-      "fanny",
-      "masha",
-      "yve",
-      "uranus",
-      "sora"
-    ],
-    "t2_bans": [
-      "kalea",
-      "esmeralda",
-      "eudora",
-      "gloo",
-      "marcel"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "17:39",
-    "winner": [
-      "alice",
-      "nolan",
-      "yve",
-      "cici",
-      "gloo"
-    ],
-    "loser": [
-      "esmeralda",
-      "suyou",
-      "valir",
-      "harith",
-      "khaleed"
-    ],
-    "t1_bans": [
-      "chou",
-      "fanny",
-      "masha",
-      "selena",
-      "claude"
-    ],
-    "t2_bans": [
-      "kalea",
-      "zhuxin",
-      "freya",
-      "badang",
-      "atlas"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "19:06",
-    "winner": [
-      "belerick",
-      "aulus",
-      "zetian",
-      "cici",
-      "masha"
-    ],
-    "loser": [
-      "freya",
-      "suyou",
-      "valir",
-      "chou",
-      "atlas"
-    ],
-    "t1_bans": [
-      "kalea",
-      "marcel",
-      "nolan",
-      "lylia",
-      "valentina"
-    ],
-    "t2_bans": [
-      "paquito",
-      "esmeralda",
-      "zhuxin",
-      "alice",
-      "hirara"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "17:57",
-    "winner": [
-      "uranus",
-      "aulus",
-      "kimmy",
-      "freya",
-      "gatotkaca"
-    ],
-    "loser": [
-      "yu",
-      "alice",
-      "valir",
-      "cici",
-      "masha"
-    ],
-    "t1_bans": [
-      "kalea",
-      "marcel",
-      "nolan",
-      "zetian",
-      "lylia"
-    ],
-    "t2_bans": [
-      "paquito",
-      "esmeralda",
-      "zhuxin",
-      "atlas",
-      "belerick"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:13",
-    "winner": [
-      "belerick",
-      "hirara",
-      "estes",
-      "kimmy",
-      "masha"
-    ],
-    "loser": [
-      "freya",
-      "nolan",
-      "selena",
-      "claude",
-      "atlas"
-    ],
-    "t1_bans": [
-      "kalea",
-      "aulus",
-      "marcel",
-      "phoveus",
-      "gloo"
-    ],
-    "t2_bans": [
-      "paquito",
-      "esmeralda",
-      "zhuxin",
-      "chou",
-      "uranus"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:05",
-    "winner": [
-      "masha",
-      "suyou",
-      "kimmy",
-      "bruno",
-      "marcel"
-    ],
-    "loser": [
-      "freya",
-      "hirara",
-      "zhuxin",
-      "claude",
-      "atlas"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "kalea",
-      "aulus",
-      "gloo",
-      "hilda"
-    ],
-    "t2_bans": [
-      "paquito",
-      "cici",
-      "lylia",
-      "nolan",
-      "obsidia"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "27:08",
-    "winner": [
-      "freya",
-      "nolan",
-      "lylia",
-      "bruno",
-      "gatotkaca"
-    ],
-    "loser": [
-      "carmilla",
-      "hirara",
-      "kimmy",
-      "cici",
-      "masha"
-    ],
-    "t1_bans": [
-      "kalea",
-      "marcel",
-      "aulus",
-      "belerick",
-      "atlas"
-    ],
-    "t2_bans": [
-      "paquito",
-      "esmeralda",
-      "zhuxin",
-      "chou",
-      "uranus"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:57",
-    "winner": [
-      "alice",
-      "hirara",
-      "zhuxin",
-      "cici",
-      "masha"
-    ],
-    "loser": [
-      "freya",
-      "aulus",
-      "lylia",
-      "obsidia",
-      "belerick"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esme",
-      "nolan",
-      "paquito",
-      "bruno"
-    ],
-    "t2_bans": [
-      "kalea",
-      "marcel",
-      "atlas",
-      "phoveus",
-      "estes"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "15:05",
-    "winner": [
-      "pove",
-      "hirara",
-      "yve",
-      "cici",
-      "masha"
-    ],
-    "loser": [
-      "freya",
-      "aulus",
-      "kimmy",
-      "gatot",
-      "xb"
-    ],
-    "t1_bans": [
-      "fanny",
-      "nolan",
-      "esme",
-      "paqu",
-      "chou"
-    ],
-    "t2_bans": [
-      "kalea",
-      "marcel",
-      "zx",
-      "estes",
-      "atlas"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "20:13",
-    "winner": [
-      "pove",
-      "hirara",
-      "zx",
-      "lesley",
-      "gloo"
-    ],
-    "loser": [
-      "freya",
-      "aulus",
-      "lylia",
-      "obsi",
-      "gatot"
-    ],
-    "t1_bans": [
-      "fanny",
-      "nolan",
-      "esme",
-      "cici",
-      "paqu"
-    ],
-    "t2_bans": [
-      "kalea",
-      "marcel",
-      "masha",
-      "bruno",
-      "atlas"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "17:01",
-    "winner": [
-      "alice",
-      "hirara",
-      "lylia",
-      "kimmy",
-      "atlas"
-    ],
-    "loser": [
-      "esme",
-      "aulus",
-      "zx",
-      "chou",
-      "gloo"
-    ],
-    "t1_bans": [
-      "fanny",
-      "nolan",
-      "freya",
-      "suyou",
-      "lesley"
-    ],
-    "t2_bans": [
-      "kalea",
-      "marcel",
-      "masha",
-      "cici",
-      "bruno"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:35",
-    "winner": [
-      "yz",
-      "harley",
-      "yve",
-      "freya",
-      "atlas"
-    ],
-    "loser": [
-      "esme",
-      "aulus",
-      "zx",
-      "obsi",
-      "mino"
-    ],
-    "t1_bans": [
-      "fanny",
-      "nolan",
-      "masha",
-      "suyou",
-      "alice"
-    ],
-    "t2_bans": [
-      "kalea",
-      "marcel",
-      "hirara",
-      "cici",
-      "gloo"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "11:38",
-    "winner": [
-      "belerick",
-      "suyou",
-      "estes",
-      "kimmy",
-      "kalea"
-    ],
-    "loser": [
-      "bene",
-      "alice",
-      "lylia",
-      "cici",
-      "atlas"
-    ],
-    "t1_bans": [
-      "fanny",
-      "nolan",
-      "freya",
-      "yz",
-      "harley"
-    ],
-    "t2_bans": [
-      "marcel",
-      "masha",
-      "hirara",
-      "aulus",
-      "zhuxin"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "17:40",
-    "winner": [
-      "yz",
-      "harley",
-      "nova",
-      "clint",
-      "masha"
-    ],
-    "loser": [
-      "barats",
-      "hirara",
-      "rafa",
-      "kimmy",
-      "atlas"
-    ],
-    "t1_bans": [
-      "fanny",
-      "nolan",
-      "freya",
-      "yve",
-      "lylia"
-    ],
-    "t2_bans": [
-      "kalea",
-      "marcel",
-      "estes",
-      "belerick",
-      "alice"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:40",
-    "winner": [
-      "sora",
-      "nolan",
-      "selena",
-      "freya",
-      "gloo"
-    ],
-    "loser": [
-      "phoveus",
-      "lancelot",
-      "kimmy",
-      "paquito",
-      "atlas"
-    ],
-    "t1_bans": [
-      "masha",
-      "fanny",
-      "esmeralda",
-      "alice",
-      "yu"
-    ],
-    "t2_bans": [
-      "kalea",
-      "marcel",
-      "zhuxin",
-      "hirara",
-      "valir"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "20:12",
-    "winner": [
-      "belerick",
-      "paquito",
-      "lylia",
-      "freya",
-      "carmilla"
-    ],
-    "loser": [
-      "phoveus",
-      "hirara",
-      "zhuxin",
-      "brody",
-      "atlas"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "nolan",
-      "chou",
-      "cici"
-    ],
-    "t2_bans": [
-      "marcel",
-      "kalea",
-      "masha",
-      "alice",
-      "uranus"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "20:11",
-    "winner": [
-      "yu",
-      "aulus",
-      "yve",
-      "freya",
-      "atlas"
-    ],
-    "loser": [
-      "sora",
-      "hirara",
-      "zhuxin",
-      "esmeralda",
-      "gatotkaca"
-    ],
-    "t1_bans": [
-      "masha",
-      "fanny",
-      "nolan",
-      "harley",
-      "lesley"
-    ],
-    "t2_bans": [
-      "kalea",
-      "marcel",
-      "paquito",
-      "phoveus",
-      "alice"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "29:28",
-    "winner": [
-      "alice",
-      "hirara",
-      "zhuxin",
-      "freya",
-      "gloo"
-    ],
-    "loser": [
-      "phoveus",
-      "nolan",
-      "selena",
-      "cici",
-      "atlas"
-    ],
-    "t1_bans": [
-      "fanny",
-      "yu",
-      "esmeralda",
-      "zetian",
-      "paquito"
-    ],
-    "t2_bans": [
-      "marcel",
-      "kalea",
-      "masha",
-      "belerick",
-      "uranus"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "14:43",
-    "winner": [
-      "atlas",
-      "paquito",
-      "zhuxin",
-      "bruno",
-      "carmilla"
-    ],
-    "loser": [
-      "alice",
-      "nolan",
-      "selena",
-      "clint",
-      "gloo"
-    ],
-    "t1_bans": [
-      "masha",
-      "yu",
-      "freya",
-      "chou",
-      "lesley"
-    ],
-    "t2_bans": [
-      "kalea",
-      "marcel",
-      "esmeralda",
-      "belerick",
-      "barats"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "13:58",
-    "winner": [
-      "sora",
-      "fanny",
-      "yve",
-      "brody",
-      "marcel"
-    ],
-    "loser": [
-      "uranus",
-      "nolan",
-      "zhuxin",
-      "moskov",
-      "hilda"
-    ],
-    "t1_bans": [
-      "masha",
-      "yu",
-      "freya",
-      "lesley",
-      "bruno"
-    ],
-    "t2_bans": [
-      "kalea",
-      "paquito",
-      "atlas",
-      "badang",
-      "khufra"
-    ]
-  },
-  {
-    "region": "ID",
-    "length": "22:59",
-    "winner": [
-      "sora",
-      "hirara",
-      "zhuxin",
-      "chou",
-      "gloo"
-    ],
-    "loser": [
-      "atlas",
-      "paquito",
-      "lylia",
-      "obsidia",
-      "carmilla"
-    ],
-    "t1_bans": [
-      "fanny",
-      "yu",
-      "freya",
-      "lesley",
-      "clint"
-    ],
-    "t2_bans": [
-      "kalea",
-      "marcel",
-      "masha",
-      "belerick",
-      "bruno"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "16:48",
-    "winner": [
-      "freya",
-      "aulus",
-      "kimmy",
-      "obsidia",
-      "hylos"
-    ],
-    "loser": [
-      "kalea",
-      "nolan",
-      "pharsa",
-      "cici",
-      "masha"
-    ],
-    "t1_bans": [
-      "zhuxin",
-      "esmeralda",
-      "atlas",
-      "marcel",
-      "badang"
-    ],
-    "t2_bans": [
-      "carmilla",
-      "lukas",
-      "valentina",
-      "selena",
-      "lylia"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "16:05",
-    "winner": [
-      "alice",
-      "aulus",
-      "zhuxin",
-      "claude",
-      "marcel"
-    ],
-    "loser": [
-      "uranus",
-      "suyou",
-      "kimmy",
-      "obsidia",
-      "kalea"
-    ],
-    "t1_bans": [
-      "masha",
-      "atlas",
-      "valentina",
-      "nolan",
-      "harley"
-    ],
-    "t2_bans": [
-      "carmilla",
-      "esmeralda",
-      "freya",
-      "barats",
-      "lukas"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "14:08",
-    "winner": [
-      "freya",
-      "nolan",
-      "lylia",
-      "claude",
-      "atlas"
-    ],
-    "loser": [
-      "phoveus",
-      "suyou",
-      "valentina",
-      "obsidia",
-      "kalea"
-    ],
-    "t1_bans": [
-      "zhuxin",
-      "aulus",
-      "esmeralda",
-      "fanny",
-      "harley"
-    ],
-    "t2_bans": [
-      "carmilla",
-      "masha",
-      "marcel",
-      "alice",
-      "barats"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "17:00",
-    "winner": [
-      "freya",
-      "paquito",
-      "lylia",
-      "miya",
-      "atlas"
-    ],
-    "loser": [
-      "lukas",
-      "nolan",
-      "zhuxin",
-      "claude",
-      "kalea"
-    ],
-    "t1_bans": [
-      "masha",
-      "aulus",
-      "marcel",
-      "obsidia",
-      "hirara"
-    ],
-    "t2_bans": [
-      "carmilla",
-      "esmeralda",
-      "valentina",
-      "cici",
-      "alice"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "20:52",
-    "winner": [
-      "belerick",
-      "hirara",
-      "lylia",
-      "cici",
-      "masha"
-    ],
-    "loser": [
-      "esmeralda",
-      "aulus",
-      "kimmy",
-      "ruby",
-      "kalea"
-    ],
-    "t1_bans": [
-      "zhuxin",
-      "atlas",
-      "valentina",
-      "obsidia",
-      "uranus"
-    ],
-    "t2_bans": [
-      "carmilla",
-      "freya",
-      "marcel",
-      "alice",
-      "dyrroth"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "24:24",
-    "winner": [
-      "barats",
-      "hirara",
-      "zhuxin",
-      "freya",
-      "gatotkaca"
-    ],
-    "loser": [
-      "carmilla",
-      "harley",
-      "yve",
-      "paquito",
-      "kalea"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "atlas",
-      "marcel",
-      "cici",
-      "uranus"
-    ],
-    "t2_bans": [
-      "rafaela",
-      "masha",
-      "nolan",
-      "alice",
-      "dyrroth"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "13:49",
-    "winner": [
-      "barats",
-      "aulus",
-      "kimmy",
-      "obsidia",
-      "kalea"
-    ],
-    "loser": [
-      "alice",
-      "paquito",
-      "lylia",
-      "miya",
-      "marcel"
-    ],
-    "t1_bans": [
-      "masha",
-      "carmilla",
-      "freya",
-      "eudora",
-      "selena"
-    ],
-    "t2_bans": [
-      "rafaela",
-      "atlas",
-      "esmeralda",
-      "uranus",
-      "zetian"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "20:20",
-    "winner": [
-      "uranus",
-      "paquito",
-      "yve",
-      "bruno",
-      "marcel"
-    ],
-    "loser": [
-      "esmeralda",
-      "nolan",
-      "zhuxin",
-      "obsidia",
-      "gloo"
-    ],
-    "t1_bans": [
-      "kalea",
-      "aulus",
-      "freya",
-      "brody",
-      "hirara"
-    ],
-    "t2_bans": [
-      "masha",
-      "rafaela",
-      "atlas",
-      "fanny",
-      "dyrroth"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "18:55",
-    "winner": [
-      "minotaur",
-      "hirara",
-      "zetian",
-      "obsidia",
-      "gatotkaca"
-    ],
-    "loser": [
-      "carmilla",
-      "paquito",
-      "kimmy",
-      "bruno",
-      "kalea"
-    ],
-    "t1_bans": [
-      "masha",
-      "freya",
-      "aulus",
-      "lylia",
-      "uranus"
-    ],
-    "t2_bans": [
-      "rafaela",
-      "atlas",
-      "fanny",
-      "alice",
-      "barats"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "22:26",
-    "winner": [
-      "barats",
-      "hirara",
-      "zetian",
-      "claude",
-      "belerick"
-    ],
-    "loser": [
-      "hylos",
-      "fanny",
-      "yve",
-      "obsidia",
-      "kalea"
-    ],
-    "t1_bans": [
-      "aulus",
-      "marcel",
-      "freya",
-      "uranus",
-      "selena"
-    ],
-    "t2_bans": [
-      "rafaela",
-      "atlas",
-      "masha",
-      "badang",
-      "gatotkaca"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "19:51",
-    "winner": [
-      "hylos",
-      "hirara",
-      "zhuxin",
-      "paquito",
-      "mathilda"
-    ],
-    "loser": [
-      "atlas",
-      "nolan",
-      "yve",
-      "cici",
-      "marcel"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "kalea",
-      "lylia",
-      "selena"
-    ],
-    "t2_bans": [
-      "masha",
-      "freya",
-      "aulus",
-      "harley",
-      "saber"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "14:26",
-    "winner": [
-      "barats",
-      "hirara",
-      "rafaela",
-      "paquito",
-      "kalea"
-    ],
-    "loser": [
-      "lapu",
-      "fanny",
-      "valentina",
-      "cici",
-      "masha"
-    ],
-    "t1_bans": [
-      "freya",
-      "atlas",
-      "lylia",
-      "harley",
-      "alice"
-    ],
-    "t2_bans": [
-      "zhuxin",
-      "nolan",
-      "aulus",
-      "hylos",
-      "kimmy"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "18:04",
-    "winner": [
-      "cici",
-      "alice",
-      "pharsa",
-      "paquito",
-      "kalea"
-    ],
-    "loser": [
-      "gatotkaca",
-      "aulus",
-      "cecilion",
-      "chou",
-      "carmilla"
-    ],
-    "t1_bans": [
-      "atlas",
-      "lylia",
-      "zhuxin",
-      "obsidia",
-      "esmeralda"
-    ],
-    "t2_bans": [
-      "masha",
-      "freya",
-      "marcel",
-      "valentina",
-      "kimmy"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "19:49",
-    "winner": [
-      "aulus",
-      "nolan",
-      "aurora",
-      "paquito",
-      "minotaur"
-    ],
-    "loser": [
-      "alice",
-      "hirara",
-      "zhuxin",
-      "harith",
-      "khaleed"
-    ],
-    "t1_bans": [
-      "marcel",
-      "valentina",
-      "obsidia",
-      "gloo",
-      "brody"
-    ],
-    "t2_bans": [
-      "masha",
-      "atlas",
-      "freya",
-      "lylia",
-      "eudora"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "20:55",
-    "winner": [
-      "barats",
-      "hirara",
-      "kimmy",
-      "esmeralda",
-      "masha"
-    ],
-    "loser": [
-      "alice",
-      "nolan",
-      "zetian",
-      "aulus",
-      "kalea"
-    ],
-    "t1_bans": [
-      "marcel",
-      "freya",
-      "zhuxin",
-      "obsidia",
-      "fanny"
-    ],
-    "t2_bans": [
-      "paquito",
-      "atlas",
-      "cici",
-      "uranus",
-      "lylia"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "13:30",
-    "winner": [
-      "cici",
-      "hirara",
-      "kimmy",
-      "esmeralda",
-      "belerick"
-    ],
-    "loser": [
-      "alice",
-      "nolan",
-      "zhuxin",
-      "freya",
-      "minotaur"
-    ],
-    "t1_bans": [
-      "marcel",
-      "valentina",
-      "obsidia",
-      "gatotkaca",
-      "barats"
-    ],
-    "t2_bans": [
-      "masha",
-      "atlas",
-      "paquito",
-      "arlott",
-      "kalea"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "21:10",
-    "winner": [
-      "uranus",
-      "hirara",
-      "eudora",
-      "clint",
-      "marcel"
-    ],
-    "loser": [
-      "arlott",
-      "harley",
-      "valentina",
-      "aulus",
-      "minotaur"
-    ],
-    "t1_bans": [
-      "masha",
-      "kimmy",
-      "freya",
-      "obsidia",
-      "cici"
-    ],
-    "t2_bans": [
-      "paquito",
-      "atlas",
-      "esmeralda",
-      "lylia",
-      "pharsa"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "15:15",
-    "winner": [
-      "lukas",
-      "nolan",
-      "lylia",
-      "aulus",
-      "atlas"
-    ],
-    "loser": [
-      "uranus",
-      "hirara",
-      "selena",
-      "bruno",
-      "kalea"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "cici",
-      "obsidia",
-      "claude"
-    ],
-    "t2_bans": [
-      "masha",
-      "freya",
-      "paquito",
-      "marcel",
-      "alice"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "11:35",
-    "winner": [
-      "sora",
-      "hirara",
-      "valentina",
-      "aulus",
-      "marcel"
-    ],
-    "loser": [
-      "hylos",
-      "nolan",
-      "lylia",
-      "cici",
-      "gloo"
-    ],
-    "t1_bans": [
-      "masha",
-      "freya",
-      "kalea",
-      "barats",
-      "alice"
-    ],
-    "t2_bans": [
-      "esmeralda",
-      "paquito",
-      "atlas",
-      "lukas",
-      "arlott"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "13:17",
-    "winner": [
-      "aulus",
-      "suyou",
-      "zhuxin",
-      "harith",
-      "masha"
-    ],
-    "loser": [
-      "phoveus",
-      "hirara",
-      "kimmy",
-      "cici",
-      "hylos"
-    ],
-    "t1_bans": [
-      "fanny",
-      "esmeralda",
-      "kalea",
-      "rafaela",
-      "marcel"
-    ],
-    "t2_bans": [
-      "paquito",
-      "freya",
-      "atlas",
-      "nolan",
-      "harley"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "19:47",
-    "winner": [
-      "barats",
-      "aulus",
-      "zetian",
-      "kimmy",
-      "marcel"
-    ],
-    "loser": [
-      "carmilla",
-      "hirara",
-      "eudora",
-      "cici",
-      "rafaela"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "nolan",
-      "kalea",
-      "saber",
-      "fanny"
-    ],
-    "t2_bans": [
-      "masha",
-      "paquito",
-      "freya",
-      "chou",
-      "mathilda"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "13:32",
-    "winner": [
-      "cici",
-      "aulus",
-      "rafaela",
-      "esmeralda",
-      "kalea"
-    ],
-    "loser": [
-      "barats",
-      "hirara",
-      "zetian",
-      "claude",
-      "masha"
-    ],
-    "t1_bans": [
-      "freya",
-      "nolan",
-      "kimmy",
-      "x",
-      "harith"
-    ],
-    "t2_bans": [
-      "paquito",
-      "chou",
-      "atlas",
-      "alice",
-      "uranus"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "15:05",
-    "winner": [
-      "uranus",
-      "hirara",
-      "yve",
-      "cici",
-      "gatotkaca"
-    ],
-    "loser": [
-      "dyrroth",
-      "nolan",
-      "lylia",
-      "chou",
-      "kalea"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "kimmy",
-      "atlas",
-      "zhuxin",
-      "zetian"
-    ],
-    "t2_bans": [
-      "masha",
-      "paquito",
-      "freya",
-      "eudora",
-      "rafaela"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "26:42",
-    "winner": [
-      "atlas",
-      "nolan",
-      "lylia",
-      "cici",
-      "marcel"
-    ],
-    "loser": [
-      "barats",
-      "hirara",
-      "eudora",
-      "esmeralda",
-      "gatotkaca"
-    ],
-    "t1_bans": [
-      "freya",
-      "kimmy",
-      "masha",
-      "mathilda",
-      "rafaela"
-    ],
-    "t2_bans": [
-      "paquito",
-      "kalea",
-      "chou",
-      "dyrroth",
-      "selena"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "11:52",
-    "winner": [
-      "hylos",
-      "hirara",
-      "pharsa",
-      "cici",
-      "kalea"
-    ],
-    "loser": [
-      "uranus",
-      "aulus",
-      "zhuxin",
-      "claude",
-      "marcel"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "kimmy",
-      "nolan",
-      "obsidia",
-      "clint"
-    ],
-    "t2_bans": [
-      "masha",
-      "paquito",
-      "freya",
-      "eudora",
-      "rafaela"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "19:34",
-    "winner": [
-      "atlas",
-      "aulus",
-      "pharsa",
-      "harith",
-      "marcel"
-    ],
-    "loser": [
-      "gatotkaca",
-      "nolan",
-      "zetian",
-      "cici",
-      "belerick"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "hirara",
-      "kimmy",
-      "valentina",
-      "uranus"
-    ],
-    "t2_bans": [
-      "masha",
-      "paquito",
-      "freya",
-      "eudora",
-      "lylia"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "10:38",
-    "winner": [
-      "yz",
-      "suyou",
-      "yve",
-      "freya",
-      "kalea"
-    ],
-    "loser": [
-      "sora",
-      "hirara",
-      "zhuxin",
-      "aulus",
-      "gatotkaca"
-    ],
-    "t1_bans": [
-      "masha",
-      "kimmy",
-      "nolan",
-      "barats",
-      "uranus"
-    ],
-    "t2_bans": [
-      "paquito",
-      "atlas",
-      "esmeralda",
-      "cici",
-      "marcel"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "15:07",
-    "winner": [
-      "barats",
-      "aulus",
-      "valentina",
-      "freya",
-      "marcel"
-    ],
-    "loser": [
-      "cici",
-      "nolan",
-      "lylia",
-      "thamuz",
-      "kalea"
-    ],
-    "t1_bans": [
-      "hirara",
-      "esmeralda",
-      "kimmy",
-      "zhuxin",
-      "uranus"
-    ],
-    "t2_bans": [
-      "masha",
-      "paquito",
-      "atlas",
-      "zetian",
-      "harith"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "20:45",
-    "winner": [
-      "barats",
-      "hirara",
-      "zhuxin",
-      "cici",
-      "kalea"
-    ],
-    "loser": [
-      "lukas",
-      "aulus",
-      "lylia",
-      "obsidia",
-      "marcel"
-    ],
-    "t1_bans": [
-      "masha",
-      "kimmy",
-      "freya",
-      "valentina",
-      "yve"
-    ],
-    "t2_bans": [
-      "paquito",
-      "atlas",
-      "esmeralda",
-      "harith",
-      "uranus"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "15:45",
-    "winner": [
-      "barats",
-      "nolan",
-      "zetian",
-      "claude",
-      "marcel"
-    ],
-    "loser": [
-      "uranus",
-      "harley",
-      "valentina",
-      "cici",
-      "atlas"
-    ],
-    "t1_bans": [
-      "kalea",
-      "hirara",
-      "kimmy",
-      "obsidia",
-      "harith"
-    ],
-    "t2_bans": [
-      "masha",
-      "paquito",
-      "freya",
-      "eudora",
-      "pharsa"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "16:52",
-    "winner": [
-      "aulus",
-      "nolan",
-      "zhuxin",
-      "harith",
-      "belerick"
-    ],
-    "loser": [
-      "barats",
-      "hirara",
-      "kimmy",
-      "cici",
-      "hylos"
-    ],
-    "t1_bans": [
-      "masha",
-      "kalea",
-      "freya",
-      "marcel",
-      "gatotkaca"
-    ],
-    "t2_bans": [
-      "paquito",
-      "atlas",
-      "esmeralda",
-      "uranus",
-      "carmilla"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "13:50",
-    "winner": [
-      "yu",
-      "suyou",
-      "kimmy",
-      "harith",
-      "atlas"
-    ],
-    "loser": [
-      "uranus",
-      "nolan",
-      "lylia",
-      "claude",
-      "minotaur"
-    ],
-    "t1_bans": [
-      "valentina",
-      "esmeralda",
-      "kalea",
-      "hirara",
-      "aulus"
-    ],
-    "t2_bans": [
-      "masha",
-      "paquito",
-      "freya",
-      "marcel",
-      "cici"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "14:24",
-    "winner": [
-      "arlott",
-      "suyou",
-      "zhuxin",
-      "chou",
-      "atlas"
-    ],
-    "loser": [
-      "alice",
-      "hirara",
-      "eudora",
-      "cici",
-      "marcel"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "kalea",
-      "kimmy",
-      "yuzhong",
-      "obsidia"
-    ],
-    "t2_bans": [
-      "masha",
-      "paquito",
-      "freya",
-      "barats",
-      "hylos"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "13:24",
-    "winner": [
-      "esmeralda",
-      "saber",
-      "zhuxin",
-      "claude",
-      "kalea"
-    ],
-    "loser": [
-      "atlas",
-      "nolan",
-      "zetian",
-      "kimmy",
-      "belerick"
-    ],
-    "t1_bans": [
-      "freya",
-      "masha",
-      "hirara",
-      "dyrroth",
-      "barats"
-    ],
-    "t2_bans": [
-      "paquito",
-      "chou",
-      "marcel",
-      "cici",
-      "harith"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "20:41",
-    "winner": [
-      "hylos",
-      "hirara",
-      "pharsa",
-      "cici",
-      "marcel"
-    ],
-    "loser": [
-      "barats",
-      "suyou",
-      "zhuxin",
-      "chou",
-      "atlas"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "kalea",
-      "nolan",
-      "harith",
-      "kimmy"
-    ],
-    "t2_bans": [
-      "masha",
-      "paquito",
-      "freya",
-      "lylia",
-      "zetian"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "10:23",
-    "winner": [
-      "barats",
-      "suyou",
-      "estes",
-      "kimmy",
-      "masha"
-    ],
-    "loser": [
-      "cici",
-      "hirara",
-      "rafaela",
-      "claude",
-      "kalea"
-    ],
-    "t1_bans": [
-      "freya",
-      "zhuxin",
-      "nolan",
-      "lylia",
-      "zetian"
-    ],
-    "t2_bans": [
-      "paquito",
-      "esmeralda",
-      "atlas",
-      "chou",
-      "carmilla"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "12:42",
-    "winner": [
-      "atlas",
-      "hirara",
-      "yve",
-      "chou",
-      "estes"
-    ],
-    "loser": [
-      "hylos",
-      "aulus",
-      "zhuxin",
-      "paquito",
-      "mathilda"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "kimmy",
-      "barats",
-      "yuzhong",
-      "cici"
-    ],
-    "t2_bans": [
-      "masha",
-      "freya",
-      "marcel",
-      "kalea",
-      "saber"
-    ]
-  },
-  {
-    "region": "PH",
-    "length": "11:41",
-    "winner": [
-      "barats",
-      "suyou",
-      "zhuxin",
-      "clint",
-      "atlas"
-    ],
-    "loser": [
-      "kalea",
-      "hirara",
-      "kimmy",
-      "miya",
-      "marcel"
-    ],
-    "t1_bans": [
-      "freya",
-      "masha",
-      "estes",
-      "arlott",
-      "mathilda"
-    ],
-    "t2_bans": [
-      "esmeralda",
-      "paquito",
-      "chou",
-      "cici",
-      "harith"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "11:50",
-    "winner": [
-      "benedetta",
-      "alice",
-      "valir",
-      "obsidia",
-      "kalea"
-    ],
-    "loser": [
-      "cici",
-      "aulus",
-      "valentina",
-      "moskov",
-      "masha"
-    ],
-    "t1_bans": [
-      "freya",
-      "nolan",
-      "atlas",
-      "zetian",
-      "lylia"
-    ],
-    "t2_bans": [
-      "paquito",
-      "esmeralda",
-      "zhuxin",
-      "kimmy",
-      "arlott"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "13:46",
-    "winner": [
-      "uranus",
-      "nolan",
-      "zhuxin",
-      "obsidia",
-      "gloo"
-    ],
-    "loser": [
-      "barats",
-      "paquito",
-      "selena",
-      "brody",
-      "marcel"
-    ],
-    "t1_bans": [
-      "freya",
-      "rafaela",
-      "kalea",
-      "alice",
-      "yz"
-    ],
-    "t2_bans": [
-      "fanny",
-      "esmeralda",
-      "masha",
-      "eudora",
-      "arlott"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "11:36",
-    "winner": [
-      "dyrroth",
-      "nolan",
-      "valir",
-      "claude",
-      "kalea"
-    ],
-    "loser": [
-      "esmeralda",
-      "saber",
-      "zetian",
-      "obsidia",
-      "hylos"
-    ],
-    "t1_bans": [
-      "freya",
-      "marcel",
-      "rafaela",
-      "brody",
-      "lylia"
-    ],
-    "t2_bans": [
-      "fanny",
-      "masha",
-      "atlas",
-      "gatot",
-      "belerick"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "12:48",
-    "winner": [
-      "uranus",
-      "hirara",
-      "valir",
-      "paquito",
-      "masha"
-    ],
-    "loser": [
-      "dyrroth",
-      "nolan",
-      "lylia",
-      "bruno",
-      "atlas"
-    ],
-    "t1_bans": [
-      "marcel",
-      "obsidia",
-      "rafaela",
-      "esmeralda",
-      "brody"
-    ],
-    "t2_bans": [
-      "fanny",
-      "freya",
-      "kalea",
-      "arlott",
-      "aulus"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "17:40",
-    "winner": [
-      "atlas",
-      "suyou",
-      "kimmy",
-      "aulus",
-      "marcel"
-    ],
-    "loser": [
-      "uranus",
-      "nolan",
-      "cecilion",
-      "sora",
-      "carmilla"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "paquito",
-      "kalea",
-      "barats",
-      "cici"
-    ],
-    "t2_bans": [
-      "freya",
-      "alice",
-      "masha",
-      "yu",
-      "chou"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "18:37",
-    "winner": [
-      "uranus",
-      "aulus",
-      "yve",
-      "kimmy",
-      "atlas"
-    ],
-    "loser": [
-      "belerick",
-      "nolan",
-      "zhuxin",
-      "bruno",
-      "marcel"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "paquito",
-      "kalea",
-      "barats",
-      "estes"
-    ],
-    "t2_bans": [
-      "freya",
-      "alice",
-      "masha",
-      "obsidia",
-      "minotaur"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "11:26",
-    "winner": [
-      "uranus",
-      "aulus",
-      "zhuxin",
-      "kimmy",
-      "atlas"
-    ],
-    "loser": [
-      "barats",
-      "nolan",
-      "selena",
-      "moskov",
-      "marcel"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "paquito",
-      "kalea",
-      "estes",
-      "yz"
-    ],
-    "t2_bans": [
-      "freya",
-      "alice",
-      "masha",
-      "obsidia",
-      "harith"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "24:19",
-    "winner": [
-      "carmilla",
-      "paquito",
-      "yve",
-      "obsidia",
-      "atlas"
-    ],
-    "loser": [
-      "uranus",
-      "suyou",
-      "kimmy",
-      "moskov",
-      "marcel"
-    ],
-    "t1_bans": [
-      "esmeralda",
-      "kalea",
-      "aulus",
-      "dyrroth",
-      "brody"
-    ],
-    "t2_bans": [
-      "freya",
-      "alice",
-      "masha",
-      "estes",
-      "mathilda"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "22:10",
-    "winner": [
-      "aulus",
-      "alice",
-      "zhuxin",
-      "bruno",
-      "gloo"
-    ],
-    "loser": [
-      "cici",
-      "hirara",
-      "valir",
-      "kimmy",
-      "atlas"
-    ],
-    "t1_bans": [
-      "obsidia",
-      "nolan",
-      "masha",
-      "yve",
-      "lylia"
-    ],
-    "t2_bans": [
-      "freya",
-      "marcel",
-      "kalea",
-      "mathilda",
-      "paquito"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "13:42",
-    "winner": [
-      "phoveus",
-      "nolan",
-      "zetian",
-      "claude",
-      "marcel"
-    ],
-    "loser": [
-      "freya",
-      "suyou",
-      "zhuxin",
-      "obsidia",
-      "hylos"
-    ],
-    "t1_bans": [
-      "gloo",
-      "fanny",
-      "kalea",
-      "masha",
-      "belerick"
-    ],
-    "t2_bans": [
-      "bruno",
-      "atlas",
-      "selena",
-      "esmeralda",
-      "brody"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "11:01",
-    "winner": [
-      "aulus",
-      "alice",
-      "kimmy",
-      "chou",
-      "rafaela"
-    ],
-    "loser": [
-      "yu",
-      "harley",
-      "zhuxin",
-      "paquito",
-      "atlas"
-    ],
-    "t1_bans": [
-      "masha",
-      "kalea",
-      "freya",
-      "fanny",
-      "yi"
-    ],
-    "t2_bans": [
-      "esmeralda",
-      "marcel",
-      "nolan",
-      "gloo",
-      "obsidia"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "18:01",
-    "winner": [
-      "thamuz",
-      "suyou",
-      "zetian",
-      "obsidia",
-      "marcel"
-    ],
-    "loser": [
-      "alice",
-      "paquito",
-      "zhuxin",
-      "moskov",
-      "atlas"
-    ],
-    "t1_bans": [
-      "aulus",
-      "kimmy",
-      "kalea",
-      "carmilla",
-      "claude"
-    ],
-    "t2_bans": [
-      "freya",
-      "nolan",
-      "masha",
-      "esmeralda",
-      "uranus"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "11:40",
-    "winner": [
-      "esmeralda",
-      "nolan",
-      "lylia",
-      "moskov",
-      "marcel"
-    ],
-    "loser": [
-      "barats",
-      "suyou",
-      "zhuxin",
-      "paquito",
-      "atlas"
-    ],
-    "t1_bans": [
-      "aulus",
-      "kimmy",
-      "kalea",
-      "carmilla",
-      "claude"
-    ],
-    "t2_bans": [
-      "freya",
-      "obsidia",
-      "masha",
-      "zetian",
-      "valir"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "12:53",
-    "winner": [
-      "alice",
-      "nolan",
-      "selena",
-      "moskov",
-      "marcel"
-    ],
-    "loser": [
-      "esmeralda",
-      "paquito",
-      "lylia",
-      "claude",
-      "atlas"
-    ],
-    "t1_bans": [
-      "aulus",
-      "kimmy",
-      "kalea",
-      "carmilla",
-      "zhuxin"
-    ],
-    "t2_bans": [
-      "freya",
-      "obsidia",
-      "masha",
-      "barats",
-      "dyrroth"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "13:27",
-    "winner": [
-      "arlott",
-      "nolan",
-      "valir",
-      "obsidia",
-      "minotaur"
-    ],
-    "loser": [
-      "masha",
-      "hirara",
-      "zetian",
-      "bruno",
-      "kalea"
-    ],
-    "t1_bans": [
-      "aulus",
-      "kimmy",
-      "paquito",
-      "rafaela",
-      "lylia"
-    ],
-    "t2_bans": [
-      "freya",
-      "marcel",
-      "atlas",
-      "carmilla",
-      "esmeralda"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "10:59",
-    "winner": [
-      "arlott",
-      "nolan",
-      "valir",
-      "harith",
-      "masha"
-    ],
-    "loser": [
-      "alice",
-      "hirara",
-      "kimmy",
-      "cici",
-      "kalea"
-    ],
-    "t1_bans": [
-      "freya",
-      "paquito",
-      "aulus",
-      "rafaela",
-      "estes"
-    ],
-    "t2_bans": [
-      "atlas",
-      "marcel",
-      "fanny",
-      "obsidia",
-      "bruno"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "13:45",
-    "winner": [
-      "masha",
-      "suyou",
-      "yve",
-      "bruno",
-      "kalea"
-    ],
-    "loser": [
-      "uranus",
-      "nolan",
-      "valir",
-      "obsidia",
-      "minotaur"
-    ],
-    "t1_bans": [
-      "aulus",
-      "paquito",
-      "kimmy",
-      "lylia",
-      "rafaela"
-    ],
-    "t2_bans": [
-      "freya",
-      "marcel",
-      "atlas",
-      "arlott",
-      "esmeralda"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "14:46",
-    "winner": [
-      "arlott",
-      "nolan",
-      "selena",
-      "claude",
-      "marcel"
-    ],
-    "loser": [
-      "uranus",
-      "aulus",
-      "zhuxin",
-      "obsidia",
-      "gloo"
-    ],
-    "t1_bans": [
-      "freya",
-      "paquito",
-      "masha",
-      "phoveus",
-      "yz"
-    ],
-    "t2_bans": [
-      "fanny",
-      "atlas",
-      "kalea",
-      "lylia",
-      "zetian"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "14:08",
-    "winner": [
-      "alice",
-      "harley",
-      "zetian",
-      "freya",
-      "atlas"
-    ],
-    "loser": [
-      "esmeralda",
-      "suyou",
-      "valentina",
-      "cici",
-      "gatotkaca"
-    ],
-    "t1_bans": [
-      "masha",
-      "kalea",
-      "nolan",
-      "eudora",
-      "zhuxin"
-    ],
-    "t2_bans": [
-      "kimmy",
-      "aulus",
-      "marcel",
-      "chou",
-      "obsidia"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "10:49",
-    "winner": [
-      "uranus",
-      "suyou",
-      "lylia",
-      "kimmy",
-      "atlas"
-    ],
-    "loser": [
-      "freya",
-      "alice",
-      "zetian",
-      "wanwan",
-      "minotaur"
-    ],
-    "t1_bans": [
-      "nolan",
-      "obsidia",
-      "masha",
-      "esmeralda",
-      "phoveus"
-    ],
-    "t2_bans": [
-      "aulus",
-      "marcel",
-      "kalea",
-      "gatotkaca",
-      "harley"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "13:21",
-    "winner": [
-      "freya",
-      "suyou",
-      "zetian",
-      "claude",
-      "gloo"
-    ],
-    "loser": [
-      "alice",
-      "nolan",
-      "zhuxin",
-      "obsidia",
-      "gatotkaca"
-    ],
-    "t1_bans": [
-      "masha",
-      "kalea",
-      "atlas",
-      "thamuz",
-      "dyrroth"
-    ],
-    "t2_bans": [
-      "kimmy",
-      "aulus",
-      "marcel",
-      "esmeralda",
-      "phoveus"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "21:33",
-    "winner": [
-      "masha",
-      "hirara",
-      "lylia",
-      "esmeralda",
-      "kalea"
-    ],
-    "loser": [
-      "uranus",
-      "suyou",
-      "kimmy",
-      "freya",
-      "hylos"
-    ],
-    "t1_bans": [
-      "nolan",
-      "atlas",
-      "valir",
-      "fanny",
-      "yss"
-    ],
-    "t2_bans": [
-      "aulus",
-      "marcel",
-      "alice",
-      "valentina",
-      "zetian"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "13:20",
-    "winner": [
-      "uranus",
-      "suyou",
-      "zhuxin",
-      "claude",
-      "kalea"
-    ],
-    "loser": [
-      "masha",
-      "hirara",
-      "zetian",
-      "obsidia",
-      "atlas"
-    ],
-    "t1_bans": [
-      "freya",
-      "nolan",
-      "valir",
-      "arlott",
-      "dyrroth"
-    ],
-    "t2_bans": [
-      "aulus",
-      "marcel",
-      "alice",
-      "fanny",
-      "paquito"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "19:29",
-    "winner": [
-      "alice",
-      "fanny",
-      "zetian",
-      "obsidia",
-      "chou"
-    ],
-    "loser": [
-      "arlott",
-      "guin",
-      "lylia",
-      "claude",
-      "atlas"
-    ],
-    "t1_bans": [
-      "freya",
-      "nolan",
-      "masha",
-      "barats",
-      "hirara"
-    ],
-    "t2_bans": [
-      "aulus",
-      "marcel",
-      "kalea",
-      "valentina",
-      "selena"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "14:06",
-    "winner": [
-      "paquito",
-      "leomord",
-      "zetian",
-      "harith",
-      "masha"
-    ],
-    "loser": [
-      "uranus",
-      "suyou",
-      "lylia",
-      "cici",
-      "kalea"
-    ],
-    "t1_bans": [
-      "nolan",
-      "valir",
-      "freya",
-      "fanny",
-      "arlott"
-    ],
-    "t2_bans": [
-      "aulus",
-      "marcel",
-      "alice",
-      "zhuxin",
-      "kimmy"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "14:12",
-    "winner": [
-      "barats",
-      "suyou",
-      "zhuxin",
-      "claude",
-      "kalea"
-    ],
-    "loser": [
-      "benedetta",
-      "alice",
-      "lylia",
-      "harith",
-      "masha"
-    ],
-    "t1_bans": [
-      "nolan",
-      "freya",
-      "valir",
-      "paquito",
-      "hirara"
-    ],
-    "t2_bans": [
-      "aulus",
-      "marcel",
-      "fanny",
-      "obsidia",
-      "esmeralda"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "10:41",
-    "winner": [
-      "carmilla",
-      "suyou",
-      "valentina",
-      "claude",
-      "kalea"
-    ],
-    "loser": [
-      "barats",
-      "paquito",
-      "zetian",
-      "freya",
-      "mathilda"
-    ],
-    "t1_bans": [
-      "nolan",
-      "valir",
-      "masha",
-      "gloo",
-      "minotaur"
-    ],
-    "t2_bans": [
-      "aulus",
-      "marcel",
-      "zhuxin",
-      "esmeralda",
-      "phoveus"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "11:04",
-    "winner": [
-      "alice",
-      "nolan",
-      "selena",
-      "miya",
-      "masha"
-    ],
-    "loser": [
-      "minotaur",
-      "suyou",
-      "valentina",
-      "claude",
-      "kalea"
-    ],
-    "t1_bans": [
-      "aulus",
-      "marcel",
-      "zhuxin",
-      "carmilla",
-      "atlas"
-    ],
-    "t2_bans": [
-      "kimmy",
-      "freya",
-      "zetian",
-      "uranus",
-      "esmeralda"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "15:00",
-    "winner": [
-      "cici",
-      "alice",
-      "zhuxin",
-      "bruno",
-      "masha"
-    ],
-    "loser": [
-      "esmeralda",
-      "paquito",
-      "valentina",
-      "moskov",
-      "kalea"
-    ],
-    "t1_bans": [
-      "aulus",
-      "kimmy",
-      "marcel",
-      "barats",
-      "carmilla"
-    ],
-    "t2_bans": [
-      "freya",
-      "nolan",
-      "zetian",
-      "lylia",
-      "valir"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "17:14",
-    "winner": [
-      "esmeralda",
-      "suyou",
-      "lylia",
-      "obsidia",
-      "kalea"
-    ],
-    "loser": [
-      "alice",
-      "yss",
-      "zetian",
-      "paquito",
-      "masha"
-    ],
-    "t1_bans": [
-      "aulus",
-      "marcel",
-      "zhuxin",
-      "fanny",
-      "claude"
-    ],
-    "t2_bans": [
-      "kimmy",
-      "freya",
-      "nolan",
-      "uranus",
-      "thamuz"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "14:09",
-    "winner": [
-      "barats",
-      "alpha",
-      "zhuxin",
-      "obsidia",
-      "kalea"
-    ],
-    "loser": [
-      "alice",
-      "suyou",
-      "yve",
-      "bruno",
-      "masha"
-    ],
-    "t1_bans": [
-      "aulus",
-      "kimmy",
-      "fanny",
-      "paquito",
-      "claude"
-    ],
-    "t2_bans": [
-      "freya",
-      "nolan",
-      "selena",
-      "zetian",
-      "lylia"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "14:32",
-    "winner": [
-      "lapu",
-      "suyou",
-      "zhuxin",
-      "claude",
-      "marcel"
-    ],
-    "loser": [
-      "barats",
-      "alice",
-      "zetian",
-      "obsidia",
-      "rafaela"
-    ],
-    "t1_bans": [
-      "aulus",
-      "kimmy",
-      "kalea",
-      "harley",
-      "carmilla"
-    ],
-    "t2_bans": [
-      "freya",
-      "nolan",
-      "masha",
-      "uranus",
-      "esmeralda"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "14:07",
-    "winner": [
-      "cici",
-      "alice",
-      "valentina",
-      "bruno",
-      "masha"
-    ],
-    "loser": [
-      "thamuz",
-      "suyou",
-      "zetian",
-      "miya",
-      "kalea"
-    ],
-    "t1_bans": [
-      "aulus",
-      "marcel",
-      "zhuxin",
-      "claude",
-      "fanny"
-    ],
-    "t2_bans": [
-      "kimmy",
-      "freya",
-      "nolan",
-      "uranus",
-      "esmeralda"
-    ]
-  },
-  {
-    "region": "MY",
-    "length": "13:48",
-    "winner": [
-      "carmilla",
-      "suyou",
-      "zhuxin",
-      "claude",
-      "hilda"
-    ],
-    "loser": [
-      "barats",
-      "nolan",
-      "zetian",
-      "bruno",
-      "chou"
-    ],
-    "t1_bans": [
-      "masha",
-      "kalea",
-      "marcel",
-      "rafaela",
-      "valentina"
-    ],
-    "t2_bans": [
-      "kimmy",
-      "freya",
-      "atlas",
-      "uranus",
-      "alice"
-    ]
-  }
-]
+{
+  "source": "Liquipedia (CC-BY-SA 3.0): MPL ID/PH/MY Season 18 playoffs",
+  "note": "pick/ban lists are per team; their order is not guaranteed to be draft order",
+  "games": [
+    {
+      "region": "ID",
+      "date": "November 4, 2026 - 14:30",
+      "length": "24:23",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "cici",
+          "nolan",
+          "valir",
+          "obsidia",
+          "kalea"
+        ],
+        "bans": [
+          "fanny",
+          "valentina",
+          "harley",
+          "uranus",
+          "arlott"
+        ]
+      },
+      "red": {
+        "picks": [
+          "alice",
+          "aulus",
+          "yve",
+          "kimmy",
+          "atlas"
+        ],
+        "bans": [
+          "freya",
+          "paquito",
+          "masha",
+          "lylia",
+          "zetian"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 4, 2026 - 14:30",
+      "length": "14:45",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "sora",
+          "aulus",
+          "zhuxin",
+          "clint",
+          "kalea"
+        ],
+        "bans": [
+          "fanny",
+          "alice",
+          "atlas",
+          "marcel",
+          "valentina"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "nolan",
+          "kimmy",
+          "chou",
+          "belerick"
+        ],
+        "bans": [
+          "freya",
+          "paquito",
+          "masha",
+          "esmeralda",
+          "hirara"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 4, 2026 - 14:30",
+      "length": "18:41",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "carmilla",
+          "hirara",
+          "eudora",
+          "claude",
+          "kalea"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "alice",
+          "zetian",
+          "lylia"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "aulus",
+          "zhuxin",
+          "kimmy",
+          "atlas"
+        ],
+        "bans": [
+          "masha",
+          "freya",
+          "paquito",
+          "clint",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 4, 2026 - 14:30",
+      "length": "11:40",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "carmilla",
+          "hirara",
+          "valir",
+          "moskov",
+          "kalea"
+        ],
+        "bans": [
+          "fanny",
+          "alice",
+          "esmeralda",
+          "harley",
+          "zetian"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "kimmy",
+          "obsidia",
+          "atlas"
+        ],
+        "bans": [
+          "masha",
+          "paquito",
+          "freya",
+          "clint",
+          "lylia"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 4, 2026 - 19:15",
+      "length": "19:39",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "yu-zhong",
+          "nolan",
+          "kimmy",
+          "esmeralda",
+          "masha"
+        ],
+        "bans": [
+          "carmilla",
+          "zhuxin",
+          "alice",
+          "aulus",
+          "cici"
+        ]
+      },
+      "red": {
+        "picks": [
+          "dyrroth",
+          "suyou",
+          "lylia",
+          "paquito",
+          "kalea"
+        ],
+        "bans": [
+          "marcel",
+          "freya",
+          "chou",
+          "valentina",
+          "valir"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 4, 2026 - 19:15",
+      "length": "26:01",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "phoveus",
+          "nolan",
+          "valir",
+          "cici",
+          "mathilda"
+        ],
+        "bans": [
+          "carmilla",
+          "zhuxin",
+          "kalea",
+          "estes",
+          "paquito"
+        ]
+      },
+      "red": {
+        "picks": [
+          "alice",
+          "aulus",
+          "kimmy",
+          "lesley",
+          "gloo"
+        ],
+        "bans": [
+          "marcel",
+          "freya",
+          "masha",
+          "faramis",
+          "lylia"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 4, 2026 - 19:15",
+      "length": "14:11",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "freya",
+          "aulus",
+          "zhuxin",
+          "moskov",
+          "kalea"
+        ],
+        "bans": [
+          "carmilla",
+          "kimmy",
+          "nolan",
+          "hirara",
+          "phoveus"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "cici",
+          "alice",
+          "lylia",
+          "paquito",
+          "masha"
+        ],
+        "bans": [
+          "marcel",
+          "esmeralda",
+          "fanny",
+          "alpha",
+          "chou"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 4, 2026 - 19:15",
+      "length": "16:36",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "yu-zhong",
+          "fanny",
+          "selena",
+          "cici",
+          "kalea"
+        ],
+        "bans": [
+          "carmilla",
+          "alice",
+          "lylia",
+          "obsidia",
+          "paquito"
+        ]
+      },
+      "red": {
+        "picks": [
+          "esmeralda",
+          "suyou",
+          "kagura",
+          "kimmy",
+          "badang"
+        ],
+        "bans": [
+          "marcel",
+          "freya",
+          "masha",
+          "dyrroth",
+          "chou"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 4, 2026 - 19:15",
+      "length": "14:57",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "esmeralda",
+          "nolan",
+          "novaria",
+          "cici",
+          "gloo"
+        ],
+        "bans": [
+          "masha",
+          "kalea",
+          "alice",
+          "dyrroth",
+          "lesley"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "sora",
+          "aulus",
+          "lylia",
+          "paquito",
+          "atlas"
+        ],
+        "bans": [
+          "marcel",
+          "fanny",
+          "selena",
+          "valir",
+          "valentina"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 5, 2026 - 14:30",
+      "length": "13:16",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "sora",
+          "hirara",
+          "valentina",
+          "paquito",
+          "carmilla"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "esmeralda",
+          "phoveus",
+          "obsidia"
+        ]
+      },
+      "red": {
+        "picks": [
+          "atlas",
+          "suyou",
+          "kimmy",
+          "cici",
+          "gloo"
+        ],
+        "bans": [
+          "aulus",
+          "masha",
+          "freya",
+          "alice",
+          "arlott"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 5, 2026 - 14:30",
+      "length": "13:44",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "masha",
+          "paquito",
+          "valir",
+          "chou",
+          "atlas"
+        ],
+        "bans": [
+          "esmeralda",
+          "kalea",
+          "kimmy",
+          "hirara",
+          "carmilla"
+        ]
+      },
+      "red": {
+        "picks": [
+          "alice",
+          "suyou",
+          "zhuxin",
+          "freya",
+          "rafaela"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "valentina",
+          "estes",
+          "lylia"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 5, 2026 - 14:30",
+      "length": "21:26",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "freya",
+          "paquito",
+          "zhuxin",
+          "chou",
+          "belerick"
+        ],
+        "bans": [
+          "marcel",
+          "kalea",
+          "atlas",
+          "phoveus",
+          "obsidia"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "sora",
+          "hirara",
+          "valir",
+          "clint",
+          "masha"
+        ],
+        "bans": [
+          "aulus",
+          "esmeralda",
+          "nolan",
+          "khaleed",
+          "valentina"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 5, 2026 - 14:30",
+      "length": "14:01",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "uranus",
+          "nolan",
+          "zhuxin",
+          "obsidia",
+          "hilda"
+        ],
+        "bans": [
+          "kalea",
+          "masha",
+          "freya",
+          "cici",
+          "sora"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "hirara",
+          "kimmy",
+          "claude",
+          "marcel"
+        ],
+        "bans": [
+          "aulus",
+          "paquito",
+          "esmeralda",
+          "gloo",
+          "atlas"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 5, 2026 - 19:15",
+      "length": "13:23",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "freya",
+          "hirara",
+          "lylia",
+          "harith",
+          "masha"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "eudora",
+          "kalea",
+          "aulus"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "alice",
+          "kimmy",
+          "cici",
+          "gatotkaca"
+        ],
+        "bans": [
+          "zhuxin",
+          "nolan",
+          "paquito",
+          "zetian",
+          "valir"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 5, 2026 - 19:15",
+      "length": "14:20",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "kalea",
+          "aulus",
+          "zhuxin",
+          "bruno",
+          "marcel"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "eudora",
+          "chou",
+          "alice"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "carmilla",
+          "nolan",
+          "selena",
+          "claude",
+          "masha"
+        ],
+        "bans": [
+          "paquito",
+          "lylia",
+          "freya",
+          "cici",
+          "atlas"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 5, 2026 - 19:15",
+      "length": "16:59",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "yu-zhong",
+          "hirara",
+          "zhuxin",
+          "cici",
+          "atlas"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "masha",
+          "lylia",
+          "selena"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "nolan",
+          "valir",
+          "paquito",
+          "gloo"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "marcel",
+          "valentina",
+          "moskov"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 5, 2026 - 19:15",
+      "length": "22:51",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "atlas",
+          "nolan",
+          "zetian",
+          "harith",
+          "marcel"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "paquito",
+          "alice",
+          "harley"
+        ]
+      },
+      "red": {
+        "picks": [
+          "yu-zhong",
+          "yi-sun-shin",
+          "novaria",
+          "cici",
+          "gloo"
+        ],
+        "bans": [
+          "masha",
+          "kalea",
+          "freya",
+          "lylia",
+          "zhuxin"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 6, 2026 - 14:30",
+      "length": "21:28",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "barats",
+          "suyou",
+          "eudora",
+          "freya",
+          "khaleed"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "zhuxin",
+          "selena",
+          "alice"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "nolan",
+          "valir",
+          "paquito",
+          "marcel"
+        ],
+        "bans": [
+          "masha",
+          "kalea",
+          "atlas",
+          "gloo",
+          "hilda"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 6, 2026 - 14:30",
+      "length": "09:04",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "yu-zhong",
+          "aulus",
+          "zhuxin",
+          "paquito",
+          "khaleed"
+        ],
+        "bans": [
+          "masha",
+          "marcel",
+          "selena",
+          "obsidia",
+          "valir"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "freya",
+          "nolan",
+          "yve",
+          "chou",
+          "gloo"
+        ],
+        "bans": [
+          "atlas",
+          "kalea",
+          "esmeralda",
+          "suyou",
+          "hirara"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 6, 2026 - 14:30",
+      "length": "11:34",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "carmilla",
+          "aulus",
+          "kimmy",
+          "paquito",
+          "hylos"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "marcel",
+          "valentina",
+          "alice"
+        ]
+      },
+      "red": {
+        "picks": [
+          "yu-zhong",
+          "nolan",
+          "zhuxin",
+          "chou",
+          "atlas"
+        ],
+        "bans": [
+          "masha",
+          "freya",
+          "kalea",
+          "estes",
+          "valir"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 6, 2026 - 14:30",
+      "length": "13:30",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "phoveus",
+          "nolan",
+          "zhuxin",
+          "obsidia",
+          "badang"
+        ],
+        "bans": [
+          "fanny",
+          "masha",
+          "yve",
+          "uranus",
+          "sora"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "freya",
+          "suyou",
+          "zetian",
+          "paquito",
+          "atlas"
+        ],
+        "bans": [
+          "kalea",
+          "esmeralda",
+          "eudora",
+          "gloo",
+          "marcel"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 6, 2026 - 14:30",
+      "length": "17:39",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "esmeralda",
+          "suyou",
+          "valir",
+          "harith",
+          "khaleed"
+        ],
+        "bans": [
+          "chou",
+          "fanny",
+          "masha",
+          "selena",
+          "claude"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "nolan",
+          "yve",
+          "cici",
+          "gloo"
+        ],
+        "bans": [
+          "kalea",
+          "zhuxin",
+          "freya",
+          "badang",
+          "atlas"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 6, 2026 - 20:00",
+      "length": "19:06",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "freya",
+          "suyou",
+          "valir",
+          "chou",
+          "atlas"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "nolan",
+          "lylia",
+          "valentina"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "belerick",
+          "aulus",
+          "zetian",
+          "cici",
+          "masha"
+        ],
+        "bans": [
+          "paquito",
+          "esmeralda",
+          "zhuxin",
+          "alice",
+          "hirara"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 6, 2026 - 20:00",
+      "length": "17:57",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "kimmy",
+          "freya",
+          "gatotkaca"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "nolan",
+          "zetian",
+          "lylia"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "yu-zhong",
+          "alice",
+          "valir",
+          "cici",
+          "masha"
+        ],
+        "bans": [
+          "paquito",
+          "esmeralda",
+          "zhuxin",
+          "atlas",
+          "belerick"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 6, 2026 - 20:00",
+      "length": "14:13",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "freya",
+          "nolan",
+          "selena",
+          "claude",
+          "atlas"
+        ],
+        "bans": [
+          "kalea",
+          "aulus",
+          "marcel",
+          "phoveus",
+          "gloo"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "belerick",
+          "hirara",
+          "estes",
+          "kimmy",
+          "masha"
+        ],
+        "bans": [
+          "paquito",
+          "esmeralda",
+          "zhuxin",
+          "chou",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 6, 2026 - 20:00",
+      "length": "14:05",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "masha",
+          "suyou",
+          "kimmy",
+          "bruno",
+          "marcel"
+        ],
+        "bans": [
+          "esmeralda",
+          "kalea",
+          "aulus",
+          "gloo",
+          "hilda"
+        ]
+      },
+      "red": {
+        "picks": [
+          "freya",
+          "hirara",
+          "zhuxin",
+          "claude",
+          "atlas"
+        ],
+        "bans": [
+          "paquito",
+          "cici",
+          "lylia",
+          "nolan",
+          "obsidia"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 6, 2026 - 20:00",
+      "length": "27:08",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "freya",
+          "nolan",
+          "lylia",
+          "bruno",
+          "gatotkaca"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "aulus",
+          "belerick",
+          "atlas"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "carmilla",
+          "hirara",
+          "kimmy",
+          "cici",
+          "masha"
+        ],
+        "bans": [
+          "paquito",
+          "esmeralda",
+          "zhuxin",
+          "chou",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 7, 2026 - 17:30",
+      "length": "14:57",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "alice",
+          "hirara",
+          "zhuxin",
+          "cici",
+          "masha"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "nolan",
+          "paquito",
+          "bruno"
+        ]
+      },
+      "red": {
+        "picks": [
+          "freya",
+          "aulus",
+          "lylia",
+          "obsidia",
+          "belerick"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "atlas",
+          "phoveus",
+          "estes"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 7, 2026 - 17:30",
+      "length": "15:05",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "freya",
+          "aulus",
+          "kimmy",
+          "gatotkaca",
+          "x-borg"
+        ],
+        "bans": [
+          "fanny",
+          "nolan",
+          "esmeralda",
+          "paquito",
+          "chou"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "phoveus",
+          "hirara",
+          "yve",
+          "cici",
+          "masha"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "zhuxin",
+          "estes",
+          "atlas"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 7, 2026 - 17:30",
+      "length": "20:13",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "freya",
+          "aulus",
+          "lylia",
+          "obsidia",
+          "gatotkaca"
+        ],
+        "bans": [
+          "fanny",
+          "nolan",
+          "esmeralda",
+          "cici",
+          "paquito"
+        ]
+      },
+      "red": {
+        "picks": [
+          "phoveus",
+          "hirara",
+          "zhuxin",
+          "lesley",
+          "gloo"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "masha",
+          "bruno",
+          "atlas"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 7, 2026 - 17:30",
+      "length": "17:01",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "alice",
+          "hirara",
+          "lylia",
+          "kimmy",
+          "atlas"
+        ],
+        "bans": [
+          "fanny",
+          "nolan",
+          "freya",
+          "suyou",
+          "lesley"
+        ]
+      },
+      "red": {
+        "picks": [
+          "esmeralda",
+          "aulus",
+          "zhuxin",
+          "chou",
+          "gloo"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "masha",
+          "cici",
+          "bruno"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 7, 2026 - 17:30",
+      "length": "14:35",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "esmeralda",
+          "aulus",
+          "zhuxin",
+          "obsidia",
+          "minotaur"
+        ],
+        "bans": [
+          "fanny",
+          "nolan",
+          "masha",
+          "suyou",
+          "alice"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "yu-zhong",
+          "harley",
+          "yve",
+          "freya",
+          "atlas"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "hirara",
+          "cici",
+          "gloo"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 7, 2026 - 17:30",
+      "length": "11:38",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "belerick",
+          "suyou",
+          "estes",
+          "kimmy",
+          "kalea"
+        ],
+        "bans": [
+          "fanny",
+          "nolan",
+          "freya",
+          "yu-zhong",
+          "harley"
+        ]
+      },
+      "red": {
+        "picks": [
+          "benedetta",
+          "alice",
+          "lylia",
+          "cici",
+          "atlas"
+        ],
+        "bans": [
+          "marcel",
+          "masha",
+          "hirara",
+          "aulus",
+          "zhuxin"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 7, 2026 - 17:30",
+      "length": "17:40",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "barats",
+          "hirara",
+          "rafaela",
+          "kimmy",
+          "atlas"
+        ],
+        "bans": [
+          "fanny",
+          "nolan",
+          "freya",
+          "yve",
+          "lylia"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "yu-zhong",
+          "harley",
+          "novaria",
+          "clint",
+          "masha"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "estes",
+          "belerick",
+          "alice"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 8, 2026 - 17:30",
+      "length": "14:40",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "phoveus",
+          "lancelot",
+          "kimmy",
+          "paquito",
+          "atlas"
+        ],
+        "bans": [
+          "masha",
+          "fanny",
+          "esmeralda",
+          "alice",
+          "yu-zhong"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "sora",
+          "nolan",
+          "selena",
+          "freya",
+          "gloo"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "zhuxin",
+          "hirara",
+          "valir"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 8, 2026 - 17:30",
+      "length": "20:12",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "belerick",
+          "paquito",
+          "lylia",
+          "freya",
+          "carmilla"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "nolan",
+          "chou",
+          "cici"
+        ]
+      },
+      "red": {
+        "picks": [
+          "phoveus",
+          "hirara",
+          "zhuxin",
+          "brody",
+          "atlas"
+        ],
+        "bans": [
+          "marcel",
+          "kalea",
+          "masha",
+          "alice",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 8, 2026 - 17:30",
+      "length": "20:11",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "sora",
+          "hirara",
+          "zhuxin",
+          "esmeralda",
+          "gatotkaca"
+        ],
+        "bans": [
+          "masha",
+          "fanny",
+          "nolan",
+          "harley",
+          "lesley"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "yu-zhong",
+          "aulus",
+          "yve",
+          "freya",
+          "atlas"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "paquito",
+          "phoveus",
+          "alice"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 8, 2026 - 17:30",
+      "length": "29:28",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "alice",
+          "hirara",
+          "zhuxin",
+          "freya",
+          "gloo"
+        ],
+        "bans": [
+          "fanny",
+          "yu-zhong",
+          "esmeralda",
+          "zetian",
+          "paquito"
+        ]
+      },
+      "red": {
+        "picks": [
+          "phoveus",
+          "nolan",
+          "selena",
+          "cici",
+          "atlas"
+        ],
+        "bans": [
+          "marcel",
+          "kalea",
+          "masha",
+          "belerick",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 8, 2026 - 17:30",
+      "length": "14:43",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "atlas",
+          "paquito",
+          "zhuxin",
+          "bruno",
+          "carmilla"
+        ],
+        "bans": [
+          "masha",
+          "yu-zhong",
+          "freya",
+          "chou",
+          "lesley"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "nolan",
+          "selena",
+          "clint",
+          "gloo"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "esmeralda",
+          "belerick",
+          "barats"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 8, 2026 - 17:30",
+      "length": "13:58",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "uranus",
+          "nolan",
+          "zhuxin",
+          "moskov",
+          "hilda"
+        ],
+        "bans": [
+          "masha",
+          "yu-zhong",
+          "freya",
+          "lesley",
+          "bruno"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "sora",
+          "fanny",
+          "yve",
+          "brody",
+          "marcel"
+        ],
+        "bans": [
+          "kalea",
+          "paquito",
+          "atlas",
+          "badang",
+          "khufra"
+        ]
+      }
+    },
+    {
+      "region": "ID",
+      "date": "November 8, 2026 - 17:30",
+      "length": "22:59",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "atlas",
+          "paquito",
+          "lylia",
+          "obsidia",
+          "carmilla"
+        ],
+        "bans": [
+          "fanny",
+          "yu-zhong",
+          "freya",
+          "lesley",
+          "clint"
+        ]
+      },
+      "red": {
+        "picks": [
+          "sora",
+          "hirara",
+          "zhuxin",
+          "chou",
+          "gloo"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "masha",
+          "belerick",
+          "bruno"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 21,2026 - 15:00",
+      "length": "16:48",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "kalea",
+          "nolan",
+          "pharsa",
+          "cici",
+          "masha"
+        ],
+        "bans": [
+          "zhuxin",
+          "esmeralda",
+          "atlas",
+          "marcel",
+          "badang"
+        ]
+      },
+      "red": {
+        "picks": [
+          "freya",
+          "aulus",
+          "kimmy",
+          "obsidia",
+          "hylos"
+        ],
+        "bans": [
+          "carmilla",
+          "lukas",
+          "valentina",
+          "selena",
+          "lylia"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 21,2026 - 15:00",
+      "length": "16:05",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "alice",
+          "aulus",
+          "zhuxin",
+          "claude",
+          "marcel"
+        ],
+        "bans": [
+          "masha",
+          "atlas",
+          "valentina",
+          "nolan",
+          "harley"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "suyou",
+          "kimmy",
+          "obsidia",
+          "kalea"
+        ],
+        "bans": [
+          "carmilla",
+          "esmeralda",
+          "freya",
+          "barats",
+          "lukas"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 21,2026 - 15:00",
+      "length": "14:08",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "freya",
+          "nolan",
+          "lylia",
+          "claude",
+          "atlas"
+        ],
+        "bans": [
+          "zhuxin",
+          "aulus",
+          "esmeralda",
+          "fanny",
+          "harley"
+        ]
+      },
+      "red": {
+        "picks": [
+          "phoveus",
+          "suyou",
+          "valentina",
+          "obsidia",
+          "kalea"
+        ],
+        "bans": [
+          "carmilla",
+          "masha",
+          "marcel",
+          "alice",
+          "barats"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 21,2026 - 15:00",
+      "length": "17:00",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "lukas",
+          "nolan",
+          "zhuxin",
+          "claude",
+          "kalea"
+        ],
+        "bans": [
+          "masha",
+          "aulus",
+          "marcel",
+          "obsidia",
+          "hirara"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "freya",
+          "paquito",
+          "lylia",
+          "miya",
+          "atlas"
+        ],
+        "bans": [
+          "carmilla",
+          "esmeralda",
+          "valentina",
+          "cici",
+          "alice"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 21,2026 - 15:00",
+      "length": "20:52",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "belerick",
+          "hirara",
+          "lylia",
+          "cici",
+          "masha"
+        ],
+        "bans": [
+          "zhuxin",
+          "atlas",
+          "valentina",
+          "obsidia",
+          "uranus"
+        ]
+      },
+      "red": {
+        "picks": [
+          "esmeralda",
+          "aulus",
+          "kimmy",
+          "ruby",
+          "kalea"
+        ],
+        "bans": [
+          "carmilla",
+          "freya",
+          "marcel",
+          "alice",
+          "dyrroth"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 21,2026 - 20:00",
+      "length": "24:24",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "barats",
+          "hirara",
+          "zhuxin",
+          "freya",
+          "gatotkaca"
+        ],
+        "bans": [
+          "esmeralda",
+          "atlas",
+          "marcel",
+          "cici",
+          "uranus"
+        ]
+      },
+      "red": {
+        "picks": [
+          "carmilla",
+          "harley",
+          "yve",
+          "paquito",
+          "kalea"
+        ],
+        "bans": [
+          "rafaela",
+          "masha",
+          "nolan",
+          "alice",
+          "dyrroth"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 21,2026 - 20:00",
+      "length": "13:49",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "alice",
+          "paquito",
+          "lylia",
+          "miya",
+          "marcel"
+        ],
+        "bans": [
+          "masha",
+          "carmilla",
+          "freya",
+          "eudora",
+          "selena"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "aulus",
+          "kimmy",
+          "obsidia",
+          "kalea"
+        ],
+        "bans": [
+          "rafaela",
+          "atlas",
+          "esmeralda",
+          "uranus",
+          "zetian"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 21,2026 - 20:00",
+      "length": "20:20",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "esmeralda",
+          "nolan",
+          "zhuxin",
+          "obsidia",
+          "gloo"
+        ],
+        "bans": [
+          "kalea",
+          "aulus",
+          "freya",
+          "brody",
+          "hirara"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "paquito",
+          "yve",
+          "bruno",
+          "marcel"
+        ],
+        "bans": [
+          "masha",
+          "rafaela",
+          "atlas",
+          "fanny",
+          "dyrroth"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 21,2026 - 20:00",
+      "length": "18:55",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "minotaur",
+          "hirara",
+          "zetian",
+          "obsidia",
+          "gatotkaca"
+        ],
+        "bans": [
+          "masha",
+          "freya",
+          "aulus",
+          "lylia",
+          "uranus"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "carmilla",
+          "paquito",
+          "kimmy",
+          "bruno",
+          "kalea"
+        ],
+        "bans": [
+          "rafaela",
+          "atlas",
+          "fanny",
+          "alice",
+          "barats"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 21,2026 - 20:00",
+      "length": "22:26",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "barats",
+          "hirara",
+          "zetian",
+          "claude",
+          "belerick"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "freya",
+          "uranus",
+          "selena"
+        ]
+      },
+      "red": {
+        "picks": [
+          "hylos",
+          "fanny",
+          "yve",
+          "obsidia",
+          "kalea"
+        ],
+        "bans": [
+          "rafaela",
+          "atlas",
+          "masha",
+          "badang",
+          "gatotkaca"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 22,2026 - 15:00",
+      "length": "19:51",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "hylos",
+          "hirara",
+          "zhuxin",
+          "paquito",
+          "mathilda"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "kalea",
+          "lylia",
+          "selena"
+        ]
+      },
+      "red": {
+        "picks": [
+          "atlas",
+          "nolan",
+          "yve",
+          "cici",
+          "marcel"
+        ],
+        "bans": [
+          "masha",
+          "freya",
+          "aulus",
+          "harley",
+          "saber"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 22,2026 - 15:00",
+      "length": "14:26",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "barats",
+          "hirara",
+          "rafaela",
+          "paquito",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "atlas",
+          "lylia",
+          "harley",
+          "alice"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "lapu-lapu",
+          "fanny",
+          "valentina",
+          "cici",
+          "masha"
+        ],
+        "bans": [
+          "zhuxin",
+          "nolan",
+          "aulus",
+          "hylos",
+          "kimmy"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 22,2026 - 15:00",
+      "length": "18:04",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "cici",
+          "alice",
+          "pharsa",
+          "paquito",
+          "kalea"
+        ],
+        "bans": [
+          "atlas",
+          "lylia",
+          "zhuxin",
+          "obsidia",
+          "esmeralda"
+        ]
+      },
+      "red": {
+        "picks": [
+          "gatotkaca",
+          "aulus",
+          "cecilion",
+          "chou",
+          "carmilla"
+        ],
+        "bans": [
+          "masha",
+          "freya",
+          "marcel",
+          "valentina",
+          "kimmy"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 22,2026 - 19:00",
+      "length": "19:49",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "aulus",
+          "nolan",
+          "aurora",
+          "paquito",
+          "minotaur"
+        ],
+        "bans": [
+          "marcel",
+          "valentina",
+          "obsidia",
+          "gloo",
+          "brody"
+        ]
+      },
+      "red": {
+        "picks": [
+          "alice",
+          "hirara",
+          "zhuxin",
+          "harith",
+          "khaleed"
+        ],
+        "bans": [
+          "masha",
+          "atlas",
+          "freya",
+          "lylia",
+          "eudora"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 22,2026 - 19:00",
+      "length": "20:55",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "alice",
+          "nolan",
+          "zetian",
+          "aulus",
+          "kalea"
+        ],
+        "bans": [
+          "marcel",
+          "freya",
+          "zhuxin",
+          "obsidia",
+          "fanny"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "hirara",
+          "kimmy",
+          "esmeralda",
+          "masha"
+        ],
+        "bans": [
+          "paquito",
+          "atlas",
+          "cici",
+          "uranus",
+          "lylia"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 22,2026 - 19:00",
+      "length": "13:30",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "alice",
+          "nolan",
+          "zhuxin",
+          "freya",
+          "minotaur"
+        ],
+        "bans": [
+          "marcel",
+          "valentina",
+          "obsidia",
+          "gatotkaca",
+          "barats"
+        ]
+      },
+      "red": {
+        "picks": [
+          "cici",
+          "hirara",
+          "kimmy",
+          "esmeralda",
+          "belerick"
+        ],
+        "bans": [
+          "masha",
+          "atlas",
+          "paquito",
+          "arlott",
+          "kalea"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 22,2026 - 19:00",
+      "length": "21:10",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "arlott",
+          "harley",
+          "valentina",
+          "aulus",
+          "minotaur"
+        ],
+        "bans": [
+          "masha",
+          "kimmy",
+          "freya",
+          "obsidia",
+          "cici"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "hirara",
+          "eudora",
+          "clint",
+          "marcel"
+        ],
+        "bans": [
+          "paquito",
+          "atlas",
+          "esmeralda",
+          "lylia",
+          "pharsa"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 23,2026 - 20:00",
+      "length": "15:15",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "lukas",
+          "nolan",
+          "lylia",
+          "aulus",
+          "atlas"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "cici",
+          "obsidia",
+          "claude"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "hirara",
+          "selena",
+          "bruno",
+          "kalea"
+        ],
+        "bans": [
+          "masha",
+          "freya",
+          "paquito",
+          "marcel",
+          "alice"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 23,2026 - 20:00",
+      "length": "11:35",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "sora",
+          "hirara",
+          "valentina",
+          "aulus",
+          "marcel"
+        ],
+        "bans": [
+          "masha",
+          "freya",
+          "kalea",
+          "barats",
+          "alice"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "hylos",
+          "nolan",
+          "lylia",
+          "cici",
+          "gloo"
+        ],
+        "bans": [
+          "esmeralda",
+          "paquito",
+          "atlas",
+          "lukas",
+          "arlott"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 23,2026 - 20:00",
+      "length": "13:17",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "aulus",
+          "suyou",
+          "zhuxin",
+          "harith",
+          "masha"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "kalea",
+          "rafaela",
+          "marcel"
+        ]
+      },
+      "red": {
+        "picks": [
+          "phoveus",
+          "hirara",
+          "kimmy",
+          "cici",
+          "hylos"
+        ],
+        "bans": [
+          "paquito",
+          "freya",
+          "atlas",
+          "nolan",
+          "harley"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 23,2026 - 15:00",
+      "length": "19:47",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "carmilla",
+          "hirara",
+          "eudora",
+          "cici",
+          "rafaela"
+        ],
+        "bans": [
+          "esmeralda",
+          "nolan",
+          "kalea",
+          "saber",
+          "fanny"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "aulus",
+          "zetian",
+          "kimmy",
+          "marcel"
+        ],
+        "bans": [
+          "masha",
+          "paquito",
+          "freya",
+          "chou",
+          "mathilda"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 23,2026 - 15:00",
+      "length": "13:32",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "cici",
+          "aulus",
+          "rafaela",
+          "esmeralda",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "nolan",
+          "kimmy",
+          "x-borg",
+          "harith"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "hirara",
+          "zetian",
+          "claude",
+          "masha"
+        ],
+        "bans": [
+          "paquito",
+          "chou",
+          "atlas",
+          "alice",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 23,2026 - 15:00",
+      "length": "15:05",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "dyrroth",
+          "nolan",
+          "lylia",
+          "chou",
+          "kalea"
+        ],
+        "bans": [
+          "esmeralda",
+          "kimmy",
+          "atlas",
+          "zhuxin",
+          "zetian"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "hirara",
+          "yve",
+          "cici",
+          "gatotkaca"
+        ],
+        "bans": [
+          "masha",
+          "paquito",
+          "freya",
+          "eudora",
+          "rafaela"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 23,2026 - 15:00",
+      "length": "26:42",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "atlas",
+          "nolan",
+          "lylia",
+          "cici",
+          "marcel"
+        ],
+        "bans": [
+          "freya",
+          "kimmy",
+          "masha",
+          "mathilda",
+          "rafaela"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "hirara",
+          "eudora",
+          "esmeralda",
+          "gatotkaca"
+        ],
+        "bans": [
+          "paquito",
+          "kalea",
+          "chou",
+          "dyrroth",
+          "selena"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 23,2026 - 15:00",
+      "length": "11:52",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "hylos",
+          "hirara",
+          "pharsa",
+          "cici",
+          "kalea"
+        ],
+        "bans": [
+          "esmeralda",
+          "kimmy",
+          "nolan",
+          "obsidia",
+          "clint"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "zhuxin",
+          "claude",
+          "marcel"
+        ],
+        "bans": [
+          "masha",
+          "paquito",
+          "freya",
+          "eudora",
+          "rafaela"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 24,2026 - 17:00",
+      "length": "19:34",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "atlas",
+          "aulus",
+          "pharsa",
+          "harith",
+          "marcel"
+        ],
+        "bans": [
+          "esmeralda",
+          "hirara",
+          "kimmy",
+          "valentina",
+          "uranus"
+        ]
+      },
+      "red": {
+        "picks": [
+          "gatotkaca",
+          "nolan",
+          "zetian",
+          "cici",
+          "belerick"
+        ],
+        "bans": [
+          "masha",
+          "paquito",
+          "freya",
+          "eudora",
+          "lylia"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 24,2026 - 17:00",
+      "length": "10:38",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "sora",
+          "hirara",
+          "zhuxin",
+          "aulus",
+          "gatotkaca"
+        ],
+        "bans": [
+          "masha",
+          "kimmy",
+          "nolan",
+          "barats",
+          "uranus"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "yu-zhong",
+          "suyou",
+          "yve",
+          "freya",
+          "kalea"
+        ],
+        "bans": [
+          "paquito",
+          "atlas",
+          "esmeralda",
+          "cici",
+          "marcel"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 24,2026 - 17:00",
+      "length": "15:07",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "barats",
+          "aulus",
+          "valentina",
+          "freya",
+          "marcel"
+        ],
+        "bans": [
+          "hirara",
+          "esmeralda",
+          "kimmy",
+          "zhuxin",
+          "uranus"
+        ]
+      },
+      "red": {
+        "picks": [
+          "cici",
+          "nolan",
+          "lylia",
+          "thamuz",
+          "kalea"
+        ],
+        "bans": [
+          "masha",
+          "paquito",
+          "atlas",
+          "zetian",
+          "harith"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 24,2026 - 17:00",
+      "length": "20:45",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "lukas",
+          "aulus",
+          "lylia",
+          "obsidia",
+          "marcel"
+        ],
+        "bans": [
+          "masha",
+          "kimmy",
+          "freya",
+          "valentina",
+          "yve"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "hirara",
+          "zhuxin",
+          "cici",
+          "kalea"
+        ],
+        "bans": [
+          "paquito",
+          "atlas",
+          "esmeralda",
+          "harith",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 24,2026 - 17:00",
+      "length": "15:45",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "uranus",
+          "harley",
+          "valentina",
+          "cici",
+          "atlas"
+        ],
+        "bans": [
+          "kalea",
+          "hirara",
+          "kimmy",
+          "obsidia",
+          "harith"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "nolan",
+          "zetian",
+          "claude",
+          "marcel"
+        ],
+        "bans": [
+          "masha",
+          "paquito",
+          "freya",
+          "eudora",
+          "pharsa"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 24,2026 - 17:00",
+      "length": "16:52",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "aulus",
+          "nolan",
+          "zhuxin",
+          "harith",
+          "belerick"
+        ],
+        "bans": [
+          "masha",
+          "kalea",
+          "freya",
+          "marcel",
+          "gatotkaca"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "hirara",
+          "kimmy",
+          "cici",
+          "hylos"
+        ],
+        "bans": [
+          "paquito",
+          "atlas",
+          "esmeralda",
+          "uranus",
+          "carmilla"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 24,2026 - 17:00",
+      "length": "13:50",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "uranus",
+          "nolan",
+          "lylia",
+          "claude",
+          "minotaur"
+        ],
+        "bans": [
+          "valentina",
+          "esmeralda",
+          "kalea",
+          "hirara",
+          "aulus"
+        ]
+      },
+      "red": {
+        "picks": [
+          "yu-zhong",
+          "suyou",
+          "kimmy",
+          "harith",
+          "atlas"
+        ],
+        "bans": [
+          "masha",
+          "paquito",
+          "freya",
+          "marcel",
+          "cici"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 25,2026 - 17:00",
+      "length": "14:24",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "alice",
+          "hirara",
+          "eudora",
+          "cici",
+          "marcel"
+        ],
+        "bans": [
+          "esmeralda",
+          "kalea",
+          "kimmy",
+          "yu-zhong",
+          "obsidia"
+        ]
+      },
+      "red": {
+        "picks": [
+          "arlott",
+          "suyou",
+          "zhuxin",
+          "chou",
+          "atlas"
+        ],
+        "bans": [
+          "masha",
+          "paquito",
+          "freya",
+          "barats",
+          "hylos"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 25,2026 - 17:00",
+      "length": "13:24",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "esmeralda",
+          "saber",
+          "zhuxin",
+          "claude",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "masha",
+          "hirara",
+          "dyrroth",
+          "barats"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "atlas",
+          "nolan",
+          "zetian",
+          "kimmy",
+          "belerick"
+        ],
+        "bans": [
+          "paquito",
+          "chou",
+          "marcel",
+          "cici",
+          "harith"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 25,2026 - 17:00",
+      "length": "20:41",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "hylos",
+          "hirara",
+          "pharsa",
+          "cici",
+          "marcel"
+        ],
+        "bans": [
+          "esmeralda",
+          "kalea",
+          "nolan",
+          "harith",
+          "kimmy"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "suyou",
+          "zhuxin",
+          "chou",
+          "atlas"
+        ],
+        "bans": [
+          "masha",
+          "paquito",
+          "freya",
+          "lylia",
+          "zetian"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 25,2026 - 17:00",
+      "length": "10:23",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "cici",
+          "hirara",
+          "rafaela",
+          "claude",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "zhuxin",
+          "nolan",
+          "lylia",
+          "zetian"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "suyou",
+          "estes",
+          "kimmy",
+          "masha"
+        ],
+        "bans": [
+          "paquito",
+          "esmeralda",
+          "atlas",
+          "chou",
+          "carmilla"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 25,2026 - 17:00",
+      "length": "12:42",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "hylos",
+          "aulus",
+          "zhuxin",
+          "paquito",
+          "mathilda"
+        ],
+        "bans": [
+          "esmeralda",
+          "kimmy",
+          "barats",
+          "yu-zhong",
+          "cici"
+        ]
+      },
+      "red": {
+        "picks": [
+          "atlas",
+          "hirara",
+          "yve",
+          "chou",
+          "estes"
+        ],
+        "bans": [
+          "masha",
+          "freya",
+          "marcel",
+          "kalea",
+          "saber"
+        ]
+      }
+    },
+    {
+      "region": "PH",
+      "date": "October 25,2026 - 17:00",
+      "length": "11:41",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "kalea",
+          "hirara",
+          "kimmy",
+          "miya",
+          "marcel"
+        ],
+        "bans": [
+          "freya",
+          "masha",
+          "estes",
+          "arlott",
+          "mathilda"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "suyou",
+          "zhuxin",
+          "clint",
+          "atlas"
+        ],
+        "bans": [
+          "esmeralda",
+          "paquito",
+          "chou",
+          "cici",
+          "harith"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 28, 2026 - 15:00",
+      "length": "11:50",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "benedetta",
+          "alice",
+          "valir",
+          "obsidia",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "nolan",
+          "atlas",
+          "zetian",
+          "lylia"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "cici",
+          "aulus",
+          "valentina",
+          "moskov",
+          "masha"
+        ],
+        "bans": [
+          "paquito",
+          "esmeralda",
+          "zhuxin",
+          "kimmy",
+          "arlott"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 28, 2026 - 15:00",
+      "length": "13:46",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "uranus",
+          "nolan",
+          "zhuxin",
+          "obsidia",
+          "gloo"
+        ],
+        "bans": [
+          "freya",
+          "rafaela",
+          "kalea",
+          "alice",
+          "yu-zhong"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "paquito",
+          "selena",
+          "brody",
+          "marcel"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "masha",
+          "eudora",
+          "arlott"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 28, 2026 - 15:00",
+      "length": "11:36",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "esmeralda",
+          "saber",
+          "zetian",
+          "obsidia",
+          "hylos"
+        ],
+        "bans": [
+          "freya",
+          "marcel",
+          "rafaela",
+          "brody",
+          "lylia"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "dyrroth",
+          "nolan",
+          "valir",
+          "claude",
+          "kalea"
+        ],
+        "bans": [
+          "fanny",
+          "masha",
+          "atlas",
+          "gatotkaca",
+          "belerick"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 28, 2026 - 15:00",
+      "length": "12:48",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "uranus",
+          "hirara",
+          "valir",
+          "paquito",
+          "masha"
+        ],
+        "bans": [
+          "marcel",
+          "obsidia",
+          "rafaela",
+          "esmeralda",
+          "brody"
+        ]
+      },
+      "red": {
+        "picks": [
+          "dyrroth",
+          "nolan",
+          "lylia",
+          "bruno",
+          "atlas"
+        ],
+        "bans": [
+          "fanny",
+          "freya",
+          "kalea",
+          "arlott",
+          "aulus"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 28, 2026 - 19:00",
+      "length": "17:40",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "atlas",
+          "suyou",
+          "kimmy",
+          "aulus",
+          "marcel"
+        ],
+        "bans": [
+          "esmeralda",
+          "paquito",
+          "kalea",
+          "barats",
+          "cici"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "nolan",
+          "cecilion",
+          "sora",
+          "carmilla"
+        ],
+        "bans": [
+          "freya",
+          "alice",
+          "masha",
+          "yu-zhong",
+          "chou"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 28, 2026 - 19:00",
+      "length": "18:37",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "belerick",
+          "nolan",
+          "zhuxin",
+          "bruno",
+          "marcel"
+        ],
+        "bans": [
+          "esmeralda",
+          "paquito",
+          "kalea",
+          "barats",
+          "estes"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "yve",
+          "kimmy",
+          "atlas"
+        ],
+        "bans": [
+          "freya",
+          "alice",
+          "masha",
+          "obsidia",
+          "minotaur"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 28, 2026 - 19:00",
+      "length": "11:26",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "barats",
+          "nolan",
+          "selena",
+          "moskov",
+          "marcel"
+        ],
+        "bans": [
+          "esmeralda",
+          "paquito",
+          "kalea",
+          "estes",
+          "yu-zhong"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "zhuxin",
+          "kimmy",
+          "atlas"
+        ],
+        "bans": [
+          "freya",
+          "alice",
+          "masha",
+          "obsidia",
+          "harith"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 28, 2026 - 19:00",
+      "length": "24:19",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "uranus",
+          "suyou",
+          "kimmy",
+          "moskov",
+          "marcel"
+        ],
+        "bans": [
+          "esmeralda",
+          "kalea",
+          "aulus",
+          "dyrroth",
+          "brody"
+        ]
+      },
+      "red": {
+        "picks": [
+          "carmilla",
+          "paquito",
+          "yve",
+          "obsidia",
+          "atlas"
+        ],
+        "bans": [
+          "freya",
+          "alice",
+          "masha",
+          "estes",
+          "mathilda"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 29, 2026 - 15:00",
+      "length": "22:10",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "aulus",
+          "alice",
+          "zhuxin",
+          "bruno",
+          "gloo"
+        ],
+        "bans": [
+          "obsidia",
+          "nolan",
+          "masha",
+          "yve",
+          "lylia"
+        ]
+      },
+      "red": {
+        "picks": [
+          "cici",
+          "hirara",
+          "valir",
+          "kimmy",
+          "atlas"
+        ],
+        "bans": [
+          "freya",
+          "marcel",
+          "kalea",
+          "mathilda",
+          "paquito"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 29, 2026 - 15:00",
+      "length": "13:42",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "phoveus",
+          "nolan",
+          "zetian",
+          "claude",
+          "marcel"
+        ],
+        "bans": [
+          "gloo",
+          "fanny",
+          "kalea",
+          "masha",
+          "belerick"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "freya",
+          "suyou",
+          "zhuxin",
+          "obsidia",
+          "hylos"
+        ],
+        "bans": [
+          "bruno",
+          "atlas",
+          "selena",
+          "esmeralda",
+          "brody"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 29, 2026 - 15:00",
+      "length": "11:01",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "aulus",
+          "alice",
+          "kimmy",
+          "chou",
+          "rafaela"
+        ],
+        "bans": [
+          "masha",
+          "kalea",
+          "freya",
+          "fanny",
+          "yi-sun-shin"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "yu-zhong",
+          "harley",
+          "zhuxin",
+          "paquito",
+          "atlas"
+        ],
+        "bans": [
+          "esmeralda",
+          "marcel",
+          "nolan",
+          "gloo",
+          "obsidia"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 29, 2026 - 19:00",
+      "length": "18:01",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "thamuz",
+          "suyou",
+          "zetian",
+          "obsidia",
+          "marcel"
+        ],
+        "bans": [
+          "aulus",
+          "kimmy",
+          "kalea",
+          "carmilla",
+          "claude"
+        ]
+      },
+      "red": {
+        "picks": [
+          "alice",
+          "paquito",
+          "zhuxin",
+          "moskov",
+          "atlas"
+        ],
+        "bans": [
+          "freya",
+          "nolan",
+          "masha",
+          "esmeralda",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 29, 2026 - 19:00",
+      "length": "11:40",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "esmeralda",
+          "nolan",
+          "lylia",
+          "moskov",
+          "marcel"
+        ],
+        "bans": [
+          "aulus",
+          "kimmy",
+          "kalea",
+          "carmilla",
+          "claude"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "suyou",
+          "zhuxin",
+          "paquito",
+          "atlas"
+        ],
+        "bans": [
+          "freya",
+          "obsidia",
+          "masha",
+          "zetian",
+          "valir"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 29, 2026 - 19:00",
+      "length": "12:53",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "alice",
+          "nolan",
+          "selena",
+          "moskov",
+          "marcel"
+        ],
+        "bans": [
+          "aulus",
+          "kimmy",
+          "kalea",
+          "carmilla",
+          "zhuxin"
+        ]
+      },
+      "red": {
+        "picks": [
+          "esmeralda",
+          "paquito",
+          "lylia",
+          "claude",
+          "atlas"
+        ],
+        "bans": [
+          "freya",
+          "obsidia",
+          "masha",
+          "barats",
+          "dyrroth"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 30, 2026 - 15:00",
+      "length": "13:27",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "arlott",
+          "nolan",
+          "valir",
+          "obsidia",
+          "minotaur"
+        ],
+        "bans": [
+          "aulus",
+          "kimmy",
+          "paquito",
+          "rafaela",
+          "lylia"
+        ]
+      },
+      "red": {
+        "picks": [
+          "masha",
+          "hirara",
+          "zetian",
+          "bruno",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "marcel",
+          "atlas",
+          "carmilla",
+          "esmeralda"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 30, 2026 - 15:00",
+      "length": "10:59",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "arlott",
+          "nolan",
+          "valir",
+          "harith",
+          "masha"
+        ],
+        "bans": [
+          "freya",
+          "paquito",
+          "aulus",
+          "rafaela",
+          "estes"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "hirara",
+          "kimmy",
+          "cici",
+          "kalea"
+        ],
+        "bans": [
+          "atlas",
+          "marcel",
+          "fanny",
+          "obsidia",
+          "bruno"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 30, 2026 - 15:00",
+      "length": "13:45",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "uranus",
+          "nolan",
+          "valir",
+          "obsidia",
+          "minotaur"
+        ],
+        "bans": [
+          "aulus",
+          "paquito",
+          "kimmy",
+          "lylia",
+          "rafaela"
+        ]
+      },
+      "red": {
+        "picks": [
+          "masha",
+          "suyou",
+          "yve",
+          "bruno",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "marcel",
+          "atlas",
+          "arlott",
+          "esmeralda"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 30, 2026 - 15:00",
+      "length": "14:46",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "arlott",
+          "nolan",
+          "selena",
+          "claude",
+          "marcel"
+        ],
+        "bans": [
+          "freya",
+          "paquito",
+          "masha",
+          "phoveus",
+          "yu-zhong"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "zhuxin",
+          "obsidia",
+          "gloo"
+        ],
+        "bans": [
+          "fanny",
+          "atlas",
+          "kalea",
+          "lylia",
+          "zetian"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 30, 2026 - 20:40",
+      "length": "14:08",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "esmeralda",
+          "suyou",
+          "valentina",
+          "cici",
+          "gatotkaca"
+        ],
+        "bans": [
+          "masha",
+          "kalea",
+          "nolan",
+          "eudora",
+          "zhuxin"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "harley",
+          "zetian",
+          "freya",
+          "atlas"
+        ],
+        "bans": [
+          "kimmy",
+          "aulus",
+          "marcel",
+          "chou",
+          "obsidia"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 30, 2026 - 20:40",
+      "length": "10:49",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "freya",
+          "alice",
+          "zetian",
+          "wanwan",
+          "minotaur"
+        ],
+        "bans": [
+          "nolan",
+          "obsidia",
+          "masha",
+          "esmeralda",
+          "phoveus"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "suyou",
+          "lylia",
+          "kimmy",
+          "atlas"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "kalea",
+          "gatotkaca",
+          "harley"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 30, 2026 - 20:40",
+      "length": "13:21",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "alice",
+          "nolan",
+          "zhuxin",
+          "obsidia",
+          "gatotkaca"
+        ],
+        "bans": [
+          "masha",
+          "kalea",
+          "atlas",
+          "thamuz",
+          "dyrroth"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "freya",
+          "suyou",
+          "zetian",
+          "claude",
+          "gloo"
+        ],
+        "bans": [
+          "kimmy",
+          "aulus",
+          "marcel",
+          "esmeralda",
+          "phoveus"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 31, 2026 - 17:30",
+      "length": "21:33",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "uranus",
+          "suyou",
+          "kimmy",
+          "freya",
+          "hylos"
+        ],
+        "bans": [
+          "nolan",
+          "atlas",
+          "valir",
+          "fanny",
+          "yi-sun-shin"
+        ]
+      },
+      "red": {
+        "picks": [
+          "masha",
+          "hirara",
+          "lylia",
+          "esmeralda",
+          "kalea"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "alice",
+          "valentina",
+          "zetian"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 31, 2026 - 17:30",
+      "length": "13:20",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "uranus",
+          "suyou",
+          "zhuxin",
+          "claude",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "nolan",
+          "valir",
+          "arlott",
+          "dyrroth"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "masha",
+          "hirara",
+          "zetian",
+          "obsidia",
+          "atlas"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "alice",
+          "fanny",
+          "paquito"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 31, 2026 - 17:30",
+      "length": "19:29",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "alice",
+          "fanny",
+          "zetian",
+          "obsidia",
+          "chou"
+        ],
+        "bans": [
+          "freya",
+          "nolan",
+          "masha",
+          "barats",
+          "hirara"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "arlott",
+          "guinevere",
+          "lylia",
+          "claude",
+          "atlas"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "kalea",
+          "valentina",
+          "selena"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 31, 2026 - 17:30",
+      "length": "14:06",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "uranus",
+          "suyou",
+          "lylia",
+          "cici",
+          "kalea"
+        ],
+        "bans": [
+          "nolan",
+          "valir",
+          "freya",
+          "fanny",
+          "arlott"
+        ]
+      },
+      "red": {
+        "picks": [
+          "paquito",
+          "leomord",
+          "zetian",
+          "harith",
+          "masha"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "alice",
+          "zhuxin",
+          "kimmy"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 31, 2026 - 17:30",
+      "length": "14:12",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "barats",
+          "suyou",
+          "zhuxin",
+          "claude",
+          "kalea"
+        ],
+        "bans": [
+          "nolan",
+          "freya",
+          "valir",
+          "paquito",
+          "hirara"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "benedetta",
+          "alice",
+          "lylia",
+          "harith",
+          "masha"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "fanny",
+          "obsidia",
+          "esmeralda"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "October 31, 2026 - 17:30",
+      "length": "10:41",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "carmilla",
+          "suyou",
+          "valentina",
+          "claude",
+          "kalea"
+        ],
+        "bans": [
+          "nolan",
+          "valir",
+          "masha",
+          "gloo",
+          "minotaur"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "paquito",
+          "zetian",
+          "freya",
+          "mathilda"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "zhuxin",
+          "esmeralda",
+          "phoveus"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "November 1, 2026 - 17:30",
+      "length": "11:04",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "alice",
+          "nolan",
+          "selena",
+          "miya",
+          "masha"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "zhuxin",
+          "carmilla",
+          "atlas"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "minotaur",
+          "suyou",
+          "valentina",
+          "claude",
+          "kalea"
+        ],
+        "bans": [
+          "kimmy",
+          "freya",
+          "zetian",
+          "uranus",
+          "esmeralda"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "November 1, 2026 - 17:30",
+      "length": "15:00",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "esmeralda",
+          "paquito",
+          "valentina",
+          "moskov",
+          "kalea"
+        ],
+        "bans": [
+          "aulus",
+          "kimmy",
+          "marcel",
+          "barats",
+          "carmilla"
+        ]
+      },
+      "red": {
+        "picks": [
+          "cici",
+          "alice",
+          "zhuxin",
+          "bruno",
+          "masha"
+        ],
+        "bans": [
+          "freya",
+          "nolan",
+          "zetian",
+          "lylia",
+          "valir"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "November 1, 2026 - 17:30",
+      "length": "17:14",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "esmeralda",
+          "suyou",
+          "lylia",
+          "obsidia",
+          "kalea"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "zhuxin",
+          "fanny",
+          "claude"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "yi-sun-shin",
+          "zetian",
+          "paquito",
+          "masha"
+        ],
+        "bans": [
+          "kimmy",
+          "freya",
+          "nolan",
+          "uranus",
+          "thamuz"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "November 1, 2026 - 17:30",
+      "length": "14:09",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "alice",
+          "suyou",
+          "yve",
+          "bruno",
+          "masha"
+        ],
+        "bans": [
+          "aulus",
+          "kimmy",
+          "fanny",
+          "paquito",
+          "claude"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "alpha",
+          "zhuxin",
+          "obsidia",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "nolan",
+          "selena",
+          "zetian",
+          "lylia"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "November 1, 2026 - 17:30",
+      "length": "14:32",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "lapu-lapu",
+          "suyou",
+          "zhuxin",
+          "claude",
+          "marcel"
+        ],
+        "bans": [
+          "aulus",
+          "kimmy",
+          "kalea",
+          "harley",
+          "carmilla"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "alice",
+          "zetian",
+          "obsidia",
+          "rafaela"
+        ],
+        "bans": [
+          "freya",
+          "nolan",
+          "masha",
+          "uranus",
+          "esmeralda"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "November 1, 2026 - 17:30",
+      "length": "14:07",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "thamuz",
+          "suyou",
+          "zetian",
+          "miya",
+          "kalea"
+        ],
+        "bans": [
+          "aulus",
+          "marcel",
+          "zhuxin",
+          "claude",
+          "fanny"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "cici",
+          "alice",
+          "valentina",
+          "bruno",
+          "masha"
+        ],
+        "bans": [
+          "kimmy",
+          "freya",
+          "nolan",
+          "uranus",
+          "esmeralda"
+        ]
+      }
+    },
+    {
+      "region": "MY",
+      "date": "November 1, 2026 - 17:30",
+      "length": "13:48",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "carmilla",
+          "suyou",
+          "zhuxin",
+          "claude",
+          "hilda"
+        ],
+        "bans": [
+          "masha",
+          "kalea",
+          "marcel",
+          "rafaela",
+          "valentina"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "nolan",
+          "zetian",
+          "bruno",
+          "chou"
+        ],
+        "bans": [
+          "kimmy",
+          "freya",
+          "atlas",
+          "uranus",
+          "alice"
+        ]
+      }
+    }
+  ]
+}

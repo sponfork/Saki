@@ -7,6 +7,18 @@ PRO_MATCHES = HERE.parent / "data" / "pro_matches.json"
 with open(PRO_MATCHES, "r", encoding="utf-8") as f:
     matches = json.load(f)
 
+# pro_matches.json now stores blue/red sides; rebuild the winner/loser view this script uses.
+matches = [
+    {
+        "region": g["region"],
+        "winner": g[g["winner"]]["picks"],
+        "loser": g["red" if g["winner"] == "blue" else "blue"]["picks"],
+        "t1_bans": g["blue"]["bans"],
+        "t2_bans": g["red"]["bans"],
+    }
+    for g in matches["games"]
+]
+
 training_data = []
 
 for match in matches:

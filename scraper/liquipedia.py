@@ -1,73 +1,50 @@
-import re
-import json
+"""Download MPL playoff wikitext + Liquipedia's hero alias table into data/raw/liquipedia/.
+
+Liquipedia content is CC-BY-SA 3.0; credit Liquipedia wherever pro data is shown.
+Their API terms ask for an identifying User-Agent and at most one request every 2 seconds.
+
+Run from the repo root:
+    python -m scraper.liquipedia         # fetch
+    python -m scraper.liquipedia_parse   # turn it into data/pro_matches.json
+"""
+import time
+
 import requests
 
-from scraper.paths import PRO_MATCHES
+from scraper.paths import LIQUIPEDIA_RAW_DIR
 
-TARGET_URLS = [
-    {
-        "region": "ID",
-        "url": "https://liquipedia.net/mobilelegends/index.php?title=MPL/Indonesia/Season_18/Playoffs&action=raw&section=2"
-    },
-    {
-        "region": "PH",
-        "url": "https://liquipedia.net/mobilelegends/index.php?title=MPL/Philippines/Season_18/Playoffs&action=raw&section=2"
-    },
-    {
-        "region": "MY",
-        "url": "https://liquipedia.net/mobilelegends/index.php?title=MPL/Malaysia/Season_18/Playoffs&action=raw&section=2"
-    }
-]
+USER_AGENT = "SakiDraftCoach/1.0 (https://github.com/sponfork/Saki)"
+DELAY_SECONDS = 2.5
+WIKI = "https://liquipedia.net/mobilelegends/index.php"
 
-def parse_pro_matches():
-    headers = {"User-Agent": "SakiDraftCoach/1.0"}
-    all_matches = []
+# region code -> wiki page. section=2 is the playoff bracket.
+PAGES = {
+    "ID": "MPL/Indonesia/Season_18/Playoffs",
+    "PH": "MPL/Philippines/Season_18/Playoffs",
+    "MY": "MPL/Malaysia/Season_18/Playoffs",
+}
+HERO_ALIASES_PAGE = "Module:HeroNames"  # Lua table: ['alias'] = 'Display Name'
 
-    for target in TARGET_URLS:
-        print(f"[*] Parsing {target['region']}...")
-        res = requests.get(target["url"], headers=headers)
-        if res.status_code != 200:
-            continue
 
-        wikitext = res.text
-        
-        # Split blocks by map/match segments
-        blocks = re.findall(r'\|team1side=.*?(?=\n\s*\|team1side|\Z)', wikitext, re.DOTALL)
-        
-        for block in blocks:
-            # Match winner
-            winner_match = re.search(r'\|winner=(\d)', block)
-            winner = int(winner_match.group(1)) if winner_match else None
+def fetch_raw(title: str, section: int | None = None) -> str:
+    params = {"title": title, "action": "raw"}
+    if section is not None:
+        params["section"] = section
+    res = requests.get(WIKI, params=params, headers={"User-Agent": USER_AGENT}, timeout=30)
+    res.raise_for_status()
+    return res.text
 
-            # Match length
-            length_match = re.search(r'\|length=([0-9:]+)', block)
-            length = length_match.group(1) if length_match else "Unknown"
 
-            # Picks
-            t1_picks = re.findall(r'\|t1h\d=([a-zA-Z0-9\-_]+)', block)
-            t2_picks = re.findall(r'\|t2h\d=([a-zA-Z0-9\-_]+)', block)
+def main():
+    LIQUIPEDIA_RAW_DIR.mkdir(parents=True, exist_ok=True)
+    jobs = [("hero_names", HERO_ALIASES_PAGE, None)] + [(region, page, 2) for region, page in PAGES.items()]
+    for i, (name, title, section) in enumerate(jobs):
+        if i:
+            time.sleep(DELAY_SECONDS)
+        print(f"[*] {title}")
+        (LIQUIPEDIA_RAW_DIR / f"{name}.txt").write_text(fetch_raw(title, section), encoding="utf-8")
+    print(f"[+] Saved {len(jobs)} files to {LIQUIPEDIA_RAW_DIR}")
 
-            # Bans
-            t1_bans = re.findall(r'\|t1b\d=([a-zA-Z0-9\-_]+)', block)
-            t2_bans = re.findall(r'\|t2b\d=([a-zA-Z0-9\-_]+)', block)
-
-            if len(t1_picks) == 5 and len(t2_picks) == 5 and winner:
-                winning_team = t1_picks if winner == 1 else t2_picks
-                losing_team = t2_picks if winner == 1 else t1_picks
-
-                all_matches.append({
-                    "region": target["region"],
-                    "length": length,
-                    "winner": winning_team,
-                    "loser": losing_team,
-                    "t1_bans": t1_bans,
-                    "t2_bans": t2_bans
-                })
-
-    with open(PRO_MATCHES, "w", encoding="utf-8") as f:
-        json.dump(all_matches, f, indent=2)
-
-    print(f"[✔] Successfully parsed {len(all_matches)} games with picks and bans!")
 
 if __name__ == "__main__":
-    parse_pro_matches()
+    main()
