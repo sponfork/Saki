@@ -44,7 +44,7 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
 - Tests: `pytest`
-- Deploy: **Vercel** (Hobby). `app.py` is the entrypoint, and `vercel.json` has the build command and the function `excludeFiles`. `requirements.txt` = server deps only (Vercel installs it; keep Playwright/pytest in `requirements-dev.txt`). `Dockerfile` = fallback for Docker hosts. Guide: PROJECT_OVERVIEW.md → Deploy guide
+- Deploy: **Vercel** (Hobby), **services mode** (`vercel.json`): service `app` = FastAPI (root `.`, entrypoint `app.py`), public at `/api/*`; service `frontend` = Vite (root `frontend/`, builds portraits + site), public at `/*`. No bindings: no service calls another server-side, and the browser uses relative `/api` URLs. `requirements.txt` = server deps only (Vercel installs it; keep Playwright/pytest in `requirements-dev.txt`). `Dockerfile` = fallback for Docker hosts. Guide: PROJECT_OVERVIEW.md → Deploy guide
 - Backend: `uvicorn backend.main:app --reload`, with docs at http://127.0.0.1:8000/docs
 - Frontend dev: run the backend on :8000, then `cd frontend && npm run dev` (Vite proxies /api)
 - Frontend tests/build: `cd frontend && npm test && npm run build`. A built `frontend/dist` is served by FastAPI at `/`

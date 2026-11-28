@@ -119,12 +119,13 @@ Each phase ends with something runnable, and is committed to `main`.
 ## Deploy guide: Vercel
 
 Hugging Face only offers Static Spaces on the free plan (Docker/Gradio need a paid tier, checked 2026-11-29),
-so Saki runs on **Vercel's free Hobby plan** (non-commercial use; a fan project is fine). One project serves
-everything: `app.py` (FastAPI entrypoint) + `vercel.json` (build command: frontend + portraits).
+so Saki runs on **Vercel's free Hobby plan** (non-commercial use; a fan project is fine). One project, two
+**services** (`vercel.json`, Services are a Vercel beta): `app` (FastAPI) serves `/api/*`, and `frontend` (Vite +
+portraits) serves everything else.
 
 1. Sign up at https://vercel.com with **Continue with GitHub** (Hobby plan, free).
 2. **Add New → Project** → import `sponfork/Saki`. Leave Root Directory as the repo root.
-   Vercel reads `vercel.json` and `requirements.txt` and sets up a Python (FastAPI) project.
+   Vercel reads `vercel.json` and sets up both services (`app` and `frontend`).
 3. **Environment Variables** (on the same screen or later under Settings): add `GROQ_API_KEY` = your key.
    Optional: `GROQ_MODEL` = `qwen/qwen3.8-27b`. Never commit the key.
 4. Click **Deploy**. The build takes a few minutes (npm install, portraits, Vite build).

@@ -11,6 +11,8 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
+// Lives outside the frontend folder; on Vercel the frontend service build can still read it
+// because the whole repo is checked out. If it can't, we skip portraits (initials).
 const HEROES_JSON = join(HERE, '..', '..', 'data', 'heroes.json')
 const OUT_DIR = join(HERE, '..', 'public', 'portraits')
 const HERO_LIST_URL = 'https://api.gms.moontontech.com/api/gms/source/2669606/2756564'

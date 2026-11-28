@@ -38,8 +38,8 @@ For frontend work, use `npm run dev` (port 5173) while the backend runs.
 
 ## Deploy (Vercel, free Hobby plan)
 
-`app.py` is the entry point Vercel looks for, and `vercel.json` builds the React site and downloads
-portraits. FastAPI serves the site with `app.frontend()`, and Vercel puts those files on its CDN.
+`vercel.json` defines two Vercel services on one domain: **`app`** (FastAPI, entry point `app.py`) handles
+`/api/*`, and **`frontend`** (Vite) builds the React site and downloads portraits, serving everything else.
 Import the GitHub repo in Vercel and add `GROQ_API_KEY` as an environment variable.
 Step-by-step: `PROJECT_OVERVIEW.md` → Deploy guide. A `Dockerfile` is included for Docker hosts (e.g. Render).
 
