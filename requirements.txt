@@ -2,7 +2,11 @@
 playwright==1.64.1   # after install, run: playwright install chromium
 requests==2.34.2
 
-# LLM + config (research/rag_assistant.py now, backend/ later)
+# Backend API
+fastapi==0.165.0
+uvicorn==0.55.0
+
+# LLM + config
 groq==1.7.0
 python-dotenv==1.2.4
 

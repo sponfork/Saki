@@ -14,7 +14,8 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 - Every suggestion's `factors` must add up to its `score`, and each factor needs `evidence` behind it. That evidence is the only thing the LLM gets to explain.
 - Tune scoring through `WEIGHTS` in `scoring.py` (keep its docstring in sync) and per-format `pro_weight` in `formats.json`. Pro data is MPL-only, so Ranked uses a low `pro_weight`.
 - Engine functions are pure (draft state in, ranked suggestions + score breakdown out) and have unit tests.
-- Secrets live only in `.env` (`GROQ_API_KEY`, `GROQ_MODEL`), which is gitignored. Keep `.env.example` in sync.
+- Secrets live only in `.env` (`GROQ_API_KEY`, `GROQ_MODEL`, `ALLOWED_ORIGINS`). All `*.env` files are gitignored. Keep `.env.example` in sync. Never print the key.
+- `/draft/explain` re-runs the engine on the server and never trusts suggestions sent by the client. LLM tests use a fake explainer and must not call Groq.
 
 ## Layout
 ```
@@ -24,7 +25,8 @@ data/         committed clean JSON: heroes.json (from mlbbhub), pro_matches.json
 data/raw/     raw scrape dumps (gitignored; regenerate with the scrapers)
 research/     legacy fine-tune notebook, rag_assistant.py, training dataset — not used by the site
 backend/      engine/ (Phase 2 ✅): formats.json (turn orders), data.py, draft.py, scoring.py (WEIGHTS)
-              api/ + llm/ come in Phase 3
+              api/ (Phase 3 ✅): schemas.py, routes.py under /api; llm/saki.py: prompt, fact sheet, number guard
+              main.py: FastAPI app + CORS; config.py: settings from env/.env
 frontend/     (Phase 4) React + Vite + TypeScript draft board
 tests/        pytest; fixtures/ holds sample raw pages so tests run without data/raw/
 ```
@@ -38,7 +40,8 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
 - Tests: `pytest`
-- _Coming in later phases:_ `uvicorn backend.main:app --reload`, `cd frontend && npm run dev`
+- Backend: `uvicorn backend.main:app --reload`, with docs at http://127.0.0.1:8000/docs
+- _Coming in Phase 4:_ `cd frontend && npm run dev`
 
 ## Data sources
 - mlbbhub.com `/counter/<slug>` pages: counter edges in win-rate percentage points ("pp"). Keep the polite delay between requests, never hit `/api/`, and credit mlbbhub in the UI.

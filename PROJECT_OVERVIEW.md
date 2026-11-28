@@ -102,7 +102,7 @@ Each phase ends with something runnable, and is committed to `main`.
 - **Phase 0 — Repo cleanup** ✅ (2026-11-29): new folder layout, `requirements.txt`, `.env.example`, move the notebook and CLI to `research/`, bring the Liquipedia scripts and data in from `~/Projects`, delete the empty `mlbb_heroes.json`.
 - **Phase 1 — Fix the data** ✅ (2026-11-29): 133 heroes, 988 counter + 992 strong-against edges; 113 pro games with blue/red sides and names fixed via Liquipedia's alias table; 27 tests. Original plan: rewrite the parser on the existing raw scrape (no re-scrape needed), normalize names, parse strong-against, roles, lanes and win rate. Add tests that check parsed counts against the site's own "N measured counters" (target: 947 counters).
 - **Phase 2 — Engine** (✅ 2026-11-29 for MPL; Ranked format waiting for its turn order): draft state model, format configs, pick and ban scoring, unit tests.
-- **Phase 3 — API**: FastAPI endpoints, CORS, Groq `/explain` with a Saki system prompt, model ID from env.
+- **Phase 3 — API** ✅ (2026-11-29: /api/heroes, /formats, /draft/suggest, /draft/explain; number guard re-asks once if Saki uses a number that isn't in the fact sheet): FastAPI endpoints, CORS, Groq `/explain` with a Saki system prompt, model ID from env.
 - **Phase 4 — Frontend**: draft board UI that talks to the API.
 - **Phase 5 — Deploy**: Vercel + Render free tiers, plus a README rewrite with mlbbhub/Liquipedia credits.
 - **Later / stretch**: synergy from pro co-picks, more pro tournaments, a scheduled re-scrape, revisiting fine-tuning with real (non-templated) training data.
@@ -111,5 +111,5 @@ Each phase ends with something runnable, and is committed to `main`.
 - Check mlbbhub's ToS for public reuse.
 - ~~MPL draft sequence~~ confirmed by the owner (2026-11-29). **Ranked sequence still needed.**
 - ~~Mixed snapshot dates~~ fixed: full re-scrape 2026-11-29, all pages dated Nov 27, 2026.
-- Check that the Groq model ID `qwen/qwen3.8-27b` exists, or choose a current one.
+- ~~Groq model ID~~ `qwen/qwen3.8-27b` checked on Groq (2026-11-29).
 - `~/Projects/main` is an unknown compiled binary. What is it, and does it belong to Saki?
