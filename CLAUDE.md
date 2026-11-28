@@ -5,6 +5,7 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 ## Working with the owner
 - The owner is **learning**. Explain each change: what it does, why, and any concept that may be new. Work in small steps rather than big drops.
 - Commit directly to `main` (no PRs), with one logical change per commit. Ask before pushing.
+- **No `Co-Authored-By` (or other AI attribution) lines in commit messages.** The owner doesn't want Claude in the GitHub contributors list.
 - Ask before adding a new dependency, service, or paid resource. Hosting must stay on **free tiers**.
 
 ## Core rules
