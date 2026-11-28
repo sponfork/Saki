@@ -46,3 +46,12 @@ def test_expected_size(data):
     # 133 heroes on mlbbhub as of Nov 2026. Update when new heroes release.
     assert len(data["heroes"]) >= 133
     assert sum(len(h["countered_by"]) for h in data["heroes"]) >= 900
+
+
+def test_single_snapshot_and_lists_agree(data):
+    """A full re-scrape gives one date, and 'A counters B' (B's page) equals 'A strong against B' (A's page).
+    If this fails, pages from different scrapes were mixed: run `python -m scraper.mlbbhub --all`."""
+    assert len({h["data_updated"] for h in data["heroes"]}) == 1
+    countered = {(e["slug"], h["slug"]): e["edge_pp"] for h in data["heroes"] for e in h["countered_by"]}
+    strong = {(h["slug"], e["slug"]): e["edge_pp"] for h in data["heroes"] for e in h["strong_against"]}
+    assert all(countered[k] == strong[k] for k in countered.keys() & strong.keys())

@@ -110,6 +110,6 @@ Each phase ends with something runnable, and is committed to `main`.
 ## 6. Open questions
 - Check mlbbhub's ToS for public reuse.
 - ~~MPL draft sequence~~ confirmed by the owner (2026-11-29). **Ranked sequence still needed.**
-- Before launch: run `python -m scraper.mlbbhub --all` so all hero pages share one snapshot date (currently Nov 5 + Nov 27).
+- ~~Mixed snapshot dates~~ fixed: full re-scrape 2026-11-29, all pages dated Nov 27, 2026.
 - Check that the Groq model ID `qwen/qwen3.8-27b` exists, or choose a current one.
 - `~/Projects/main` is an unknown compiled binary. What is it, and does it belong to Saki?
