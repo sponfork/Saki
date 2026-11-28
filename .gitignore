@@ -225,3 +225,7 @@ data/raw/
 # Any env file holds secrets (GROQ.env etc.); only the template is tracked
 *.env
 !.env.example
+
+# Hero portraits are Moonton art: downloaded by `python -m scraper.portraits`, never committed
+frontend/public/portraits/*
+!frontend/public/portraits/README.md

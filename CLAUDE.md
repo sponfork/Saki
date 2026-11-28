@@ -30,7 +30,7 @@ backend/      engine/ (Phase 2 ✅): formats.json (turn orders), data.py, draft.
               main.py: FastAPI app + CORS; config.py: settings from env/.env
 frontend/     (Phase 4 ✅) React + Vite + TypeScript: src/api.ts (types mirror backend schemas), draft.ts,
               lanes.ts, evidence.ts (pure, tested in logic.test.ts), components/*, styles.css (theme variables)
-              public/portraits/<slug>.webp (optional; falls back to initials)
+              public/portraits/<slug>.jpg (optional; falls back to initials)
 tests/        pytest; fixtures/ holds sample raw pages so tests run without data/raw/
 ```
 File paths go through `scraper/paths.py`. Never use bare relative filenames.
@@ -40,6 +40,7 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Setup: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && playwright install chromium`
 - Parse data: `python -m scraper.parse`
 - Fill missing mlbbhub pages: `python -m scraper.mlbbhub` (full re-scrape after a patch: `--all`, then re-parse)
+- Hero portraits (Moonton art, gitignored, never commit): `python -m scraper.portraits` (`--force` after a patch)
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
 - Tests: `pytest`

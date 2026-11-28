@@ -25,7 +25,7 @@ Saki is a **live MLBB draft simulator with an AI coach**. A user runs through a 
 | Data freshness | Re-scrape manually each patch, commit the cleaned JSON **(decided)** |
 | Git | Commit directly to `main` on `sponfork/Saki` **(decided)** |
 | Visual design | "Coach's Board ideas in the Neon HUD look" **(decided 2026-11-29)**: near-black background, cut-corner panels, Chakra Petch + Inter fonts, blue side cyan `#22D3EE`, red side orange `#FB923C`, risk rose `#FB7185`. Key pieces: phase timeline, 5v5 hex face-off, Saki card, "why these picks" gain/risk bars, lane board, badged hero grid. Mockups: https://claude.ai/artifact/5Cg4LjE9X6kTdEGjy15nFm (desktop + phone) |
-| Hero portraits | Official MLBB art, downloaded once and served from our own site (no hotlinking), with the footer "Fan project. Not affiliated with Moonton." **(decided)** Source still to pick in Phase 4. |
+| Hero portraits | Official MLBB art, downloaded once and served from our own site (no hotlinking), with the footer "Fan project. Not affiliated with Moonton." **(decided)** Source: Moonton's official hero list behind mobilelegends.com/en/hero (`scraper/portraits.py`, 133/133 matched, 500×500 JPEGs). Files are gitignored; the Docker build downloads them. |
 
 ## 3. Current state (review, 2026-11-29)
 
@@ -107,7 +107,7 @@ Each phase ends with something runnable, and is committed to `main`.
 - **Phase 3 — API** ✅ (2026-11-29: /api/heroes, /formats, /draft/suggest, /draft/explain; number guard re-asks once if Saki uses a number that isn't in the fact sheet): FastAPI endpoints, CORS, Groq `/explain` with a Saki system prompt, model ID from env.
 - **Phase 4 — Frontend** ✅ (2026-11-29: built from the chosen design, desktop and phone; Saki commentary is on demand because of Groq's free-tier limit; portraits still to source): draft board UI that talks to the API.
 - **Phase 5 — Deploy**: Dockerfile and a Hugging Face Space, plus a README rewrite with mlbbhub/Liquipedia credits.
-- **Later / stretch**: synergy from pro co-picks, more pro tournaments, a scheduled re-scrape, revisiting fine-tuning with real (non-templated) training data.
+- **Later / stretch**: synergy from Moonton's official hero records (`relation.assist` = best teammates; also `strong`/`weak`), or from pro co-picks; more pro tournaments, a scheduled re-scrape, revisiting fine-tuning with real (non-templated) training data.
 
 ## 6. Open questions
 - Check mlbbhub's ToS for public reuse.

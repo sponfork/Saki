@@ -9,4 +9,4 @@ npm test         # vitest: draft/lane/evidence logic
 npm run build    # outputs dist/, which FastAPI serves at /
 ```
 
-Hero portraits: put `<slug>.webp` files in `public/portraits/`; missing ones fall back to initials.
+Hero portraits: `python -m scraper.portraits` (from the repo root) downloads `<slug>.jpg` files into `public/portraits/`; missing ones fall back to initials.

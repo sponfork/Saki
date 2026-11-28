@@ -26,7 +26,7 @@ export function Portrait({ slug, name, className = '' }: Props) {
   return (
     <img
       className={`portrait ${className}`}
-      src={`/portraits/${slug}.webp`}
+      src={`/portraits/${slug}.jpg`}
       alt=""
       loading="lazy"
       onError={() => setFailedSlug(slug)}
