@@ -44,6 +44,7 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
 - Tests: `pytest`
+- Deploy: `Dockerfile` (port 7860) → Hugging Face Docker Space; the README front matter configures the Space. Server-only deps live in `requirements-server.txt` (keep Playwright out of it). Guide: PROJECT_OVERVIEW.md → Deploy guide
 - Backend: `uvicorn backend.main:app --reload`, with docs at http://127.0.0.1:8000/docs
 - Frontend dev: run the backend on :8000, then `cd frontend && npm run dev` (Vite proxies /api)
 - Frontend tests/build: `cd frontend && npm test && npm run build`. A built `frontend/dist` is served by FastAPI at `/`

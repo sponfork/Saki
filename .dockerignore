@@ -1,0 +1,14 @@
+# Keep the build context small and secret-free.
+.git
+.venv
+.claude
+**/__pycache__
+**/node_modules
+frontend/dist
+frontend/public/portraits/*.jpg
+data/raw
+research
+tests
+*.env
+.env*
+!.env.example

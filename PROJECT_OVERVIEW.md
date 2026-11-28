@@ -106,7 +106,7 @@ Each phase ends with something runnable, and is committed to `main`.
 - **Phase 2 — Engine** (✅ 2026-11-29 for MPL; Ranked format waiting for its turn order): draft state model, format configs, pick and ban scoring, unit tests.
 - **Phase 3 — API** ✅ (2026-11-29: /api/heroes, /formats, /draft/suggest, /draft/explain; number guard re-asks once if Saki uses a number that isn't in the fact sheet): FastAPI endpoints, CORS, Groq `/explain` with a Saki system prompt, model ID from env.
 - **Phase 4 — Frontend** ✅ (2026-11-29: built from the chosen design, desktop and phone; Saki commentary is on demand because of Groq's free-tier limit; portraits still to source): draft board UI that talks to the API.
-- **Phase 5 — Deploy**: Dockerfile and a Hugging Face Space, plus a README rewrite with mlbbhub/Liquipedia credits.
+- **Phase 5 — Deploy** (Dockerfile ✅, tested with a hand-run copy of its steps since there's no Docker here; Space setup: see the Deploy guide below): plus a README rewrite with mlbbhub/Liquipedia credits.
 - **Later / stretch**: synergy from Moonton's official hero records (`relation.assist` = best teammates; also `strong`/`weak`), or from pro co-picks; more pro tournaments, a scheduled re-scrape, revisiting fine-tuning with real (non-templated) training data.
 
 ## 6. Open questions
@@ -115,3 +115,27 @@ Each phase ends with something runnable, and is committed to `main`.
 - ~~Mixed snapshot dates~~ fixed: full re-scrape 2026-11-29, all pages dated Nov 27, 2026.
 - ~~Groq model ID~~ `qwen/qwen3.8-27b` checked on Groq (2026-11-29).
 - `~/Projects/main` is an unknown compiled binary. What is it, and does it belong to Saki?
+
+## Deploy guide: Hugging Face Space
+
+One Docker Space serves the API and the site. Free hardware (CPU basic) is plenty. Free Spaces
+sleep after ~48 hours without visitors and wake (slowly) on the next visit.
+
+1. **Create the Space:** https://huggingface.co/new-space
+   - Name: e.g. `saki-draft`. SDK: **Docker** (Blank template). Hardware: **CPU basic (free)**. Visibility: Public.
+2. **Add the key:** Space → *Settings* → *Variables and secrets* → **New secret**
+   - `GROQ_API_KEY` = your Groq key. Optional **variable**: `GROQ_MODEL` = `qwen/qwen3.8-27b`.
+   - Never commit the key. The Space passes it to the app as an environment variable.
+3. **Get a token:** https://huggingface.co/settings/tokens → new token with **Write** access.
+4. **Push the code** (from the repo root):
+   ```bash
+   git remote add space https://huggingface.co/spaces/<your-hf-username>/saki-draft
+   git push --force space main   # username = HF username, password = the token
+   ```
+   `--force` is only needed the first time, to replace the starter commit Hugging Face creates.
+   After that use `git push space main` (and `git push origin main` for GitHub, as usual).
+5. **Watch it build:** the Space page shows *Building* (a few minutes; portraits download at 1/s),
+   then *Running*. Your site is at `https://<your-hf-username>-saki-draft.hf.space`.
+
+Troubleshooting: the *Logs* tab shows build and runtime output. "Saki's commentary is off" means
+the `GROQ_API_KEY` secret is missing; add it and click *Restart Space*.

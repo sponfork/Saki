@@ -11,6 +11,7 @@ import argparse
 import json
 import sys
 import time
+from pathlib import Path
 
 import requests
 
@@ -42,14 +43,16 @@ def fetch_official_heroes() -> list[dict]:
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--force", action="store_true", help="re-download portraits that already exist")
+    parser.add_argument("--out", type=Path, default=PORTRAITS_DIR, help="folder to save into (Docker uses frontend/dist/portraits)")
     args = parser.parse_args()
+    out_dir = args.out
 
     with open(HEROES, encoding="utf-8") as f:
         our_slugs = {normalize_name(h["name"]): h["slug"] for h in json.load(f)["heroes"]}
 
     official = fetch_official_heroes()
     print(f"[+] Official list: {len(official)} heroes")
-    PORTRAITS_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     unmatched, saved, skipped = [], 0, 0
     for hero in official:
@@ -57,7 +60,7 @@ def main():
         if slug is None or not hero["image"]:
             unmatched.append(hero["name"])
             continue
-        path = PORTRAITS_DIR / f"{slug}.jpg"
+        path = out_dir / f"{slug}.jpg"
         if path.exists() and not args.force:
             skipped += 1
             continue
@@ -71,8 +74,8 @@ def main():
         saved += 1
         time.sleep(DELAY_SECONDS)
 
-    missing = sorted(set(our_slugs.values()) - {p.stem for p in PORTRAITS_DIR.glob("*.jpg")})
-    print(f"[+] Saved {saved}, already had {skipped} -> {PORTRAITS_DIR}")
+    missing = sorted(set(our_slugs.values()) - {p.stem for p in out_dir.glob("*.jpg")})
+    print(f"[+] Saved {saved}, already had {skipped} -> {out_dir}")
     if unmatched:
         print(f"[!] Official heroes not in our data: {', '.join(unmatched)}")
     if missing:

@@ -1,0 +1,6 @@
+# What the running website needs (used by the Dockerfile). Keep this lean.
+fastapi==0.165.0
+uvicorn==0.55.0
+groq==1.7.0
+python-dotenv==1.2.4
+requests==2.34.2   # scraper/portraits.py, run during the Docker build
