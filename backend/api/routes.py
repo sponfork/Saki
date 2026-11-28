@@ -1,5 +1,6 @@
 """HTTP endpoints. Thin layer: validate input, call the engine, shape the output."""
 import logging
+from collections import OrderedDict
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -7,10 +8,14 @@ from backend.api.schemas import DraftIn, ExplainOut, FormatOut, HeroOut, StepOut
 from backend.config import get_settings
 from backend.engine import FORMATS, DraftError, GameData, apply, current_step, load_game_data, new_draft, suggest
 from backend.engine.draft import DraftState
-from backend.llm.saki import Explainer, GroqExplainer, build_messages, explain
+from backend.llm.saki import Explainer, GroqExplainer, LLMBusy, build_messages, explain
 
 log = logging.getLogger(__name__)
 router = APIRouter()
+
+# Same draft position -> same facts -> reuse Saki's answer. Saves the small free LLM quota.
+_EXPLAIN_CACHE: OrderedDict[tuple, str] = OrderedDict()
+_EXPLAIN_CACHE_SIZE = 512
 
 
 def get_data() -> GameData:
@@ -82,9 +87,18 @@ def draft_explain(body: DraftIn, data: GameData = Depends(get_data),
     out = _suggest_out(state, data, min(body.n, 5))  # Saki talks about the top few only
     # Rebuild Suggestion objects from the engine (never from the request) for the prompt.
     messages = build_messages(state, suggest(state, data, len(out.suggestions)), data)
+    key = (state.format_id, state.choices)
+    if key in _EXPLAIN_CACHE:
+        _EXPLAIN_CACHE.move_to_end(key)
+        return ExplainOut(**out.model_dump(), explanation=_EXPLAIN_CACHE[key], model=get_settings().groq_model)
     try:
         text = explain(explainer, messages)
+    except LLMBusy:
+        raise HTTPException(status_code=429, detail="Saki is busy right now (free API limit). Try again in a few seconds.")
     except Exception:
         log.exception("LLM call failed")
         raise HTTPException(status_code=502, detail="Saki couldn't reach the language model; try again.")
+    _EXPLAIN_CACHE[key] = text
+    if len(_EXPLAIN_CACHE) > _EXPLAIN_CACHE_SIZE:
+        _EXPLAIN_CACHE.popitem(last=False)  # drop the oldest
     return ExplainOut(**out.model_dump(), explanation=text, model=get_settings().groq_model)

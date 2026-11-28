@@ -26,6 +26,10 @@ Rules:
 """
 
 
+class LLMBusy(Exception):
+    """The LLM provider is rate-limiting us (Groq free tier: ~1000 output tokens/minute)."""
+
+
 class Explainer(Protocol):
     """Anything that turns chat messages into text. Tests use a fake one."""
     def complete(self, messages: list[dict]) -> str: ...
@@ -115,6 +119,10 @@ class GroqExplainer:
         self.model = model
 
     def complete(self, messages: list[dict]) -> str:
-        res = self.client.chat.completions.create(
-            model=self.model, messages=messages, max_tokens=400, temperature=0.3)
+        import groq
+        try:
+            res = self.client.chat.completions.create(
+                model=self.model, messages=messages, max_tokens=300, temperature=0.3)
+        except groq.RateLimitError as e:
+            raise LLMBusy() from e
         return (res.choices[0].message.content or "").strip()

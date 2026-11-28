@@ -15,6 +15,7 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 - Tune scoring through `WEIGHTS` in `scoring.py` (keep its docstring in sync) and per-format `pro_weight` in `formats.json`. Pro data is MPL-only, so Ranked uses a low `pro_weight`.
 - Engine functions are pure (draft state in, ranked suggestions + score breakdown out) and have unit tests.
 - Secrets live only in `.env` (`GROQ_API_KEY`, `GROQ_MODEL`, `ALLOWED_ORIGINS`). All `*.env` files are gitignored. Keep `.env.example` in sync. Never print the key.
+- Groq free tier allows about 1000 output tokens/min (~7 Saki answers/min for the whole site). Saki's LLM commentary is **on demand only** (ASK SAKI button), and answers are cached per draft position. Never auto-call `/draft/explain`. The headline on Saki's card comes from the engine, not the LLM.
 - `/draft/explain` re-runs the engine on the server and never trusts suggestions sent by the client. LLM tests use a fake explainer and must not call Groq.
 
 ## Layout
@@ -27,7 +28,9 @@ research/     legacy fine-tune notebook, rag_assistant.py, training dataset — 
 backend/      engine/ (Phase 2 ✅): formats.json (turn orders), data.py, draft.py, scoring.py (WEIGHTS)
               api/ (Phase 3 ✅): schemas.py, routes.py under /api; llm/saki.py: prompt, fact sheet, number guard
               main.py: FastAPI app + CORS; config.py: settings from env/.env
-frontend/     (Phase 4) React + Vite + TypeScript draft board
+frontend/     (Phase 4 ✅) React + Vite + TypeScript: src/api.ts (types mirror backend schemas), draft.ts,
+              lanes.ts, evidence.ts (pure, tested in logic.test.ts), components/*, styles.css (theme variables)
+              public/portraits/<slug>.webp (optional; falls back to initials)
 tests/        pytest; fixtures/ holds sample raw pages so tests run without data/raw/
 ```
 File paths go through `scraper/paths.py`. Never use bare relative filenames.
@@ -41,7 +44,8 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
 - Tests: `pytest`
 - Backend: `uvicorn backend.main:app --reload`, with docs at http://127.0.0.1:8000/docs
-- _Coming in Phase 4:_ `cd frontend && npm run dev`
+- Frontend dev: run the backend on :8000, then `cd frontend && npm run dev` (Vite proxies /api)
+- Frontend tests/build: `cd frontend && npm test && npm run build`. A built `frontend/dist` is served by FastAPI at `/`
 
 ## Data sources
 - mlbbhub.com `/counter/<slug>` pages: counter edges in win-rate percentage points ("pp"). Keep the polite delay between requests, never hit `/api/`, and credit mlbbhub in the UI.

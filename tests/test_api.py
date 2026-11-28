@@ -17,7 +17,9 @@ class FakeExplainer:
 
 @pytest.fixture
 def client():
+    from backend.api import routes
     app.dependency_overrides.clear()
+    routes._EXPLAIN_CACHE.clear()  # each test starts with an empty answer cache
     yield TestClient(app)
     app.dependency_overrides.clear()
 
@@ -123,3 +125,35 @@ def test_unknown_numbers():
     sheet = "Alice (score 4.75): counters Aulus (+2.7pp); ranked win rate 50.2%"
     assert unknown_numbers("Alice gives +2.7pp and 50.2%, top 2 picks", sheet) == []
     assert unknown_numbers("Alice gives +3.1pp", sheet) == ["3.1"]
+
+
+def test_serves_built_frontend(client):
+    from backend.main import FRONTEND_DIST
+    if not FRONTEND_DIST.is_dir():
+        pytest.skip("frontend not built (run npm run build in frontend/)")
+    r = client.get("/")
+    assert r.status_code == 200 and '<div id="root">' in r.text
+    assert client.get("/api/health").json()["ok"] is True  # API still wins over the static mount
+
+
+def test_explain_is_cached_per_position(client):
+    fake = FakeExplainer()
+    calls = []
+    fake.complete = lambda m: calls.append(m) or "Cached answer."
+    app.dependency_overrides[get_explainer] = lambda: fake
+    for _ in range(3):
+        assert client.post("/api/draft/explain", json={"choices": ["masha"]}).json()["explanation"] == "Cached answer."
+    assert len(calls) == 1
+    client.post("/api/draft/explain", json={"choices": ["masha", "freya"]})
+    assert len(calls) == 2  # a new position asks again
+
+
+def test_rate_limit_is_429(client):
+    from backend.llm.saki import LLMBusy
+
+    class Busy:
+        def complete(self, messages):
+            raise LLMBusy()
+    app.dependency_overrides[get_explainer] = lambda: Busy()
+    r = client.post("/api/draft/explain", json={})
+    assert r.status_code == 429 and "busy" in r.json()["detail"]

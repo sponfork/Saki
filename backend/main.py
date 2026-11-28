@@ -3,9 +3,11 @@ Interactive API docs: http://127.0.0.1:8000/docs
 """
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from backend.api.routes import router
 from backend.config import get_settings
+from scraper.paths import ROOT
 
 app = FastAPI(
     title="Saki API",
@@ -23,3 +25,9 @@ app.add_middleware(
 )
 
 app.include_router(router, prefix="/api")
+
+# In production the built React site (frontend/dist, from `npm run build`) is served from
+# the same server, so the whole app is one URL. Mounted last so /api routes win.
+FRONTEND_DIST = ROOT / "frontend" / "dist"
+if FRONTEND_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")

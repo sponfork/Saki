@@ -1,0 +1,98 @@
+// Types mirror backend/api/schemas.py. Keep them in sync when the API changes.
+
+export type Side = 'blue' | 'red'
+export type Action = 'ban' | 'pick'
+
+export interface Hero {
+  slug: string
+  name: string
+  roles: string[]
+  lanes: string[]
+  win_rate: number
+  peak_phase: string | null
+  weak_phase: string | null
+}
+
+export interface Step {
+  index: number
+  side: Side
+  action: Action
+  simultaneous: boolean
+}
+
+export interface DraftFormat {
+  id: string
+  name: string
+  description: string
+  steps: Step[]
+}
+
+export interface Evidence {
+  type: string
+  hero?: string
+  edge_pp?: number
+  lanes?: string[]
+  win_rate?: number
+  pro_presence?: number
+  pro_games?: number
+}
+
+export interface Suggestion {
+  slug: string
+  name: string
+  score: number
+  factors: Record<string, number>
+  evidence: Evidence[]
+}
+
+export interface SuggestOut {
+  format: string
+  done: boolean
+  step: Step | null
+  suggestions: Suggestion[]
+}
+
+export interface ExplainOut extends SuggestOut {
+  explanation: string
+  model: string
+}
+
+/** An error the API sent back on purpose, with a message we can show. */
+export class ApiError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`/api${path}`, init)
+  if (!res.ok) {
+    let detail = res.statusText
+    try {
+      const body = await res.json()
+      if (typeof body.detail === 'string') detail = body.detail
+    } catch {
+      /* not JSON: keep statusText */
+    }
+    throw new ApiError(res.status, detail)
+  }
+  return res.json() as Promise<T>
+}
+
+const post = (body: unknown, signal?: AbortSignal): RequestInit => ({
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+  signal,
+})
+
+export const getHeroes = () => call<Hero[]>('/heroes')
+export const getFormats = () => call<DraftFormat[]>('/formats')
+
+export const suggest = (format: string, choices: string[], n: number, signal?: AbortSignal) =>
+  call<SuggestOut>('/draft/suggest', post({ format, choices, n }, signal))
+
+export const explain = (format: string, choices: string[], signal?: AbortSignal) =>
+  call<ExplainOut>('/draft/explain', post({ format, choices, n: 3 }, signal))

@@ -21,7 +21,7 @@ Saki is a **live MLBB draft simulator with an AI coach**. A user runs through a 
 | LLM | Hosted API only (Groq) **(decided)**; the persona comes from the system prompt |
 | Fine-tuned 7B | Moved to `research/`, not used by the website **(decided)** |
 | Stack | FastAPI (Python) backend + React (Vite + TypeScript) frontend **(decided)** |
-| Hosting | Free tiers only: frontend on Vercel/Netlify, backend on Render/Fly free tier, Groq free tier **(decided)** |
+| Hosting | One **Hugging Face Docker Space** (free): FastAPI serves the API and the built React site at one URL. Groq key goes in the Space secrets. Free Spaces sleep after ~48h without visitors and wake on the next visit. **(decided 2026-11-29, replaces Vercel + Render)** |
 | Data freshness | Re-scrape manually each patch, commit the cleaned JSON **(decided)** |
 | Git | Commit directly to `main` on `sponfork/Saki` **(decided)** |
 | Visual design | "Coach's Board ideas in the Neon HUD look" **(decided 2026-11-29)**: near-black background, cut-corner panels, Chakra Petch + Inter fonts, blue side cyan `#22D3EE`, red side orange `#FB923C`, risk rose `#FB7185`. Key pieces: phase timeline, 5v5 hex face-off, Saki card, "why these picks" gain/risk bars, lane board, badged hero grid. Mockups: https://claude.ai/artifact/5Cg4LjE9X6kTdEGjy15nFm (desktop + phone) |
@@ -105,8 +105,8 @@ Each phase ends with something runnable, and is committed to `main`.
 - **Phase 1 — Fix the data** ✅ (2026-11-29): 133 heroes, 988 counter + 992 strong-against edges; 113 pro games with blue/red sides and names fixed via Liquipedia's alias table; 27 tests. Original plan: rewrite the parser on the existing raw scrape (no re-scrape needed), normalize names, parse strong-against, roles, lanes and win rate. Add tests that check parsed counts against the site's own "N measured counters" (target: 947 counters).
 - **Phase 2 — Engine** (✅ 2026-11-29 for MPL; Ranked format waiting for its turn order): draft state model, format configs, pick and ban scoring, unit tests.
 - **Phase 3 — API** ✅ (2026-11-29: /api/heroes, /formats, /draft/suggest, /draft/explain; number guard re-asks once if Saki uses a number that isn't in the fact sheet): FastAPI endpoints, CORS, Groq `/explain` with a Saki system prompt, model ID from env.
-- **Phase 4 — Frontend**: draft board UI that talks to the API.
-- **Phase 5 — Deploy**: Vercel + Render free tiers, plus a README rewrite with mlbbhub/Liquipedia credits.
+- **Phase 4 — Frontend** ✅ (2026-11-29: built from the chosen design, desktop and phone; Saki commentary is on demand because of Groq's free-tier limit; portraits still to source): draft board UI that talks to the API.
+- **Phase 5 — Deploy**: Dockerfile and a Hugging Face Space, plus a README rewrite with mlbbhub/Liquipedia credits.
 - **Later / stretch**: synergy from pro co-picks, more pro tournaments, a scheduled re-scrape, revisiting fine-tuning with real (non-templated) training data.
 
 ## 6. Open questions

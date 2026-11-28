@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest'
+import type { DraftFormat, Side, Suggestion } from './api'
+import { heroesFor, phases, pickRun, slotCount } from './draft'
+import { headline, splitFactors } from './evidence'
+import { assignLanes } from './lanes'
+
+const mpl: DraftFormat = {
+  id: 'mpl', name: 'Tournament (MPL)', description: '',
+  steps: 'bb rb bb rb bb rb bp rp rp bp bp rp rb bb rb bb rp bp bp rp'.split(' ').map((c, index) => ({
+    index, side: (c[0] === 'b' ? 'blue' : 'red') as Side, action: c[1] === 'b' ? 'ban' : 'pick', simultaneous: false,
+  })),
+}
+
+describe('draft helpers', () => {
+  it('derives picks and bans from choices', () => {
+    const choices = ['masha', 'freya', 'marcel', 'kalea', 'paquito', 'fanny', 'aulus']
+    expect(heroesFor(mpl, choices, 'blue', 'ban')).toEqual(['masha', 'marcel', 'paquito'])
+    expect(heroesFor(mpl, choices, 'blue', 'pick')).toEqual(['aulus'])
+    expect(heroesFor(mpl, choices, 'red', 'pick')).toEqual([])
+    expect(slotCount(mpl, 'red', 'ban')).toBe(5)
+  })
+
+  it('labels phases like the pasted MPL spec', () => {
+    expect(phases(mpl).map((p) => p.label)).toEqual(['BAN · 3 EACH', 'PICK · 1-2-2-1', 'BAN · 2 EACH', 'PICK · 1-2-1'])
+  })
+
+  it('knows when a side picks twice in a row', () => {
+    expect(pickRun(mpl, 7)).toEqual({ nth: 1, of: 2 }) // red's first of two
+    expect(pickRun(mpl, 8)).toEqual({ nth: 2, of: 2 })
+    expect(pickRun(mpl, 6)).toEqual({ nth: 1, of: 1 })
+  })
+})
+
+describe('lane assignment', () => {
+  it('moves a flex hero to the open lane', () => {
+    const lanes = assignLanes([
+      { slug: 'aulus', lanes: ['Jungle', 'EXP'] },
+      { slug: 'fanny', lanes: ['Jungle'] },
+    ])
+    expect(lanes).toEqual({ Jungle: 'fanny', EXP: 'aulus' })
+  })
+
+  it('prefers a hero\'s first lane when nothing forces a move', () => {
+    expect(assignLanes([{ slug: 'aulus', lanes: ['Jungle', 'EXP'] }])).toEqual({ Jungle: 'aulus' })
+  })
+
+  it('leaves the extra hero out when two share one lane', () => {
+    const lanes = assignLanes([{ slug: 'a', lanes: ['Mid'] }, { slug: 'b', lanes: ['Mid'] }])
+    expect(Object.keys(lanes)).toEqual(['Mid'])
+  })
+})
+
+describe('evidence', () => {
+  const alice: Suggestion = {
+    slug: 'alice', name: 'Alice', score: 4.75,
+    factors: { counters: 2.7, exposure: -2.3, lane: 3.0, meta: 1.35 },
+    evidence: [
+      { type: 'counters', hero: 'aulus', edge_pp: 2.7 },
+      { type: 'open_counter', hero: 'angela', edge_pp: 4.6 },
+      { type: 'fills_lane', lanes: ['EXP', 'Jungle'] },
+    ],
+  }
+  const nameOf = (s: string) => s[0].toUpperCase() + s.slice(1)
+
+  it('builds the headline only from engine facts', () => {
+    expect(headline(alice, 'pick', nameOf)).toEqual({ verb: 'Lock in', fact: 'counters Aulus by +2.7pp and takes EXP' })
+  })
+
+  it('splits factors into gains and risks', () => {
+    const { gains, risks } = splitFactors(alice)
+    expect(gains.map(([k]) => k)).toEqual(['counters', 'lane', 'meta'])
+    expect(risks).toEqual([['exposure', 2.3]])
+  })
+})
