@@ -1,6 +1,6 @@
 # Saki: Project Overview
 
-Live site: **https://saki.melodysoftware.workers.dev** (Cloudflare Workers, since December 2026) · old Vercel copy: https://saki-mocha.vercel.app
+Live site: **https://saki.melodysoftware.workers.dev** (Cloudflare Workers, since December 2026). The old address https://saki-mocha.vercel.app redirects there.
 
 This document explains what Saki is, how it is built, why it is built that way, and how to
 maintain it. For a quick start, see `README.md`. For contributor rules, see `CLAUDE.md`.
@@ -140,8 +140,9 @@ For Saki's commentary locally, put `GROQ_API_KEY=...` in `worker/.dev.vars` (git
 must allow commercial use of their counter data; Liquipedia data is CC-BY-SA (credit it and share the
 derived data under the same license).
 
-**Vercel (old host):** `vercel.json` still deploys the FastAPI + Vite version until Cloudflare is live;
-then disconnect the repo in Vercel. A `Dockerfile` is kept as a fallback for Docker hosts.
+**Vercel (old host):** the Vercel project now only serves a permanent (308) redirect from
+https://saki-mocha.vercel.app/* to the same path on the Cloudflare site, so old links and bookmarks keep
+working (`vercel.json`). It builds nothing. A `Dockerfile` is kept as a fallback for Docker hosts.
 
 ## 6. Project history
 
@@ -155,6 +156,9 @@ The project started as a CLI RAG assistant plus a Colab LoRA fine-tune, and was 
 3. **Frontend:** three visual directions were mocked up. The chosen one combines a coach's-board layout
    (lane board, gain/risk bars) with a neon HUD look.
 4. **Deployment:** Hugging Face Docker Spaces turned out to be paid-only, so the site moved to Vercel.
+5. **Cloudflare (December 2026):** Vercel's free plan forbids commercial use, so the engine and API were ported to a
+   TypeScript Cloudflare Worker, checked against the Python engine by a parity test. Hero pages, optional bans and a
+   polish pass (focus rings, phone bar, loading state, accessibility) shipped at the same time.
 
 ## 7. Ideas for later
 

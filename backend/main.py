@@ -27,8 +27,7 @@ app.include_router(router, prefix="/api")
 
 # Local runs and the Docker fallback: if the React site has been built (frontend/dist), serve it
 # from this app too, so the whole site is one URL. app.frontend() routes are low priority: /api
-# routes always win. On Vercel (services mode, see vercel.json) the "frontend" service serves the
-# site and this app only gets /api/* requests; frontend/dist doesn't exist there, so this is skipped.
+# routes always win. (The live site runs on Cloudflare: worker/ serves both, this file isn't used there.)
 FRONTEND_DIST = ROOT / "frontend" / "dist"
 if FRONTEND_DIST.is_dir():
     app.frontend("/", directory=FRONTEND_DIST)

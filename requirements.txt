@@ -1,4 +1,4 @@
-# What the running website needs. Vercel installs this file; keep it lean.
+# What the Python API needs to run (local runs and the Dockerfile). Keep it lean.
 fastapi==0.165.0
 uvicorn==0.55.0
 groq==1.7.0

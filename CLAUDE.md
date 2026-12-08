@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coach. Live at https://saki.melodysoftware.workers.dev (Cloudflare Workers; the old Vercel copy is https://saki-mocha.vercel.app). See `PROJECT_OVERVIEW.md` for architecture, decisions, data sources and maintenance, and keep it updated when decisions change.
+Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coach. Live at https://saki.melodysoftware.workers.dev (Cloudflare Workers). The old address https://saki-mocha.vercel.app permanently redirects there. See `PROJECT_OVERVIEW.md` for architecture, decisions, data sources and maintenance, and keep it updated when decisions change.
 
 ## Working with the owner
 - The owner is **learning**. Explain each change: what it does, why, and any concept that may be new. Work in small steps rather than big drops.
@@ -49,8 +49,8 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
 - Tests: `pytest`, `cd frontend && npm test` and `cd worker && npm test`. Run all three before pushing code changes.
-- Deploy (new): **Cloudflare Workers** free plan: `cd worker && npm run deploy` (secret: `npx wrangler secret put GROQ_API_KEY`; local secrets in `worker/.dev.vars`, gitignored). Guide: PROJECT_OVERVIEW.md → Deployment
-- Deploy (old, until Cloudflare is live): **Vercel** (Hobby), **services mode** (`vercel.json`): service `app` = FastAPI (root `.`, entrypoint `app.py`), public at `/api/*`; service `frontend` = Vite (root `frontend/`, builds portraits + site), public at `/*`. No bindings: no service calls another server-side, and the browser uses relative `/api` URLs. `requirements.txt` = server deps only (Vercel installs it; keep Playwright/pytest in `requirements-dev.txt`). `Dockerfile` = fallback for Docker hosts. Guide: PROJECT_OVERVIEW.md → Deployment
+- Deploy: **Cloudflare Workers** free plan: `cd worker && npm run deploy` (secret: `npx wrangler secret put GROQ_API_KEY`; local secrets in `worker/.dev.vars`, gitignored). Guide: PROJECT_OVERVIEW.md → Deployment
+- Old host: `vercel.json` only redirects https://saki-mocha.vercel.app to the Cloudflare site (keeps old links working). Don't add services back. `requirements.txt` = server deps for the Python API (Docker/local); keep Playwright/pytest in `requirements-dev.txt`. `Dockerfile` = fallback for Docker hosts.
 - Backend: `uvicorn backend.main:app --reload`, with docs at http://127.0.0.1:8000/docs
 - Frontend dev: run the backend on :8000, then `cd frontend && npm run dev` (Vite proxies /api)
 - Frontend tests/build: `cd frontend && npm test && npm run build`. A built `frontend/dist` is served by FastAPI at `/`

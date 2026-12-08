@@ -1,24 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "app": {
-      "root": ".",
-      "framework": "fastapi",
-      "entrypoint": "app:app",
-      "functions": {
-        "app.py": {
-          "excludeFiles": "{frontend/**,research/**,tests/**,data/raw/**,scraper/mlbbhub.py,scraper/liquipedia*.py,scraper/parse.py,*.md,Dockerfile}"
-        }
-      }
-    },
-    "frontend": {
-      "root": "frontend",
-      "framework": "vite",
-      "buildCommand": "npm run portraits && npm run build"
-    }
-  },
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": { "service": "app" } },
-    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  "framework": null,
+  "installCommand": "echo 'nothing to install: this project only redirects'",
+  "buildCommand": "mkdir -p vercel-redirect && echo 'Saki moved to https://saki.melodysoftware.workers.dev' > vercel-redirect/index.html",
+  "outputDirectory": "vercel-redirect",
+  "redirects": [
+    { "source": "/(.*)", "destination": "https://saki.melodysoftware.workers.dev/$1", "permanent": true }
   ]
 }

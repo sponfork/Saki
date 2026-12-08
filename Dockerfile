@@ -1,5 +1,5 @@
 # Saki: one container that serves the API and the React site.
-# The live site runs on Vercel (vercel.json); this Dockerfile is a fallback for Docker
+# The live site runs on Cloudflare Workers (worker/); this Dockerfile is a fallback for Docker
 # hosts such as Render or Fly.io. It listens on $PORT (default 7860).
 #
 # Stage 1 builds the frontend with Node; stage 2 is a slim Python image that runs FastAPI

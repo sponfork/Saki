@@ -1,7 +1,7 @@
 // Download official hero portraits from Moonton's hero list into public/portraits/<slug>.jpg.
 //
 // Source: the hero list behind https://www.mobilelegends.com/en/hero (Moonton's API + image CDN).
-// Art © Moonton: the files are gitignored and downloaded at build time (Vercel / Docker).
+// Art © Moonton: the files are gitignored and downloaded at build time (Cloudflare deploy / Docker).
 // Never fails the build: if anything goes wrong the site shows initials instead.
 //
 //   npm run portraits            # only missing files
@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-// Lives outside the frontend folder; on Vercel the frontend service build can still read it
+// Lives outside the frontend folder; the build can still read it
 // because the whole repo is checked out. If it can't, we skip portraits (initials).
 const HEROES_JSON = join(HERE, '..', '..', 'data', 'heroes.json')
 const OUT_DIR = join(HERE, '..', 'public', 'portraits')
