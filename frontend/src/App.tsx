@@ -141,6 +141,7 @@ export default function App() {
       {top && step && (
         <div className="mobile-bar">
           <button type="button" className="btn btn-ghost cut-sm" onClick={() => setChoices((c) => c.slice(0, -1))} disabled={!choices.length}>UNDO</button>
+          {banning && <button type="button" className="btn btn-ghost cut-sm" onClick={skipBans} title="Leave the rest of this ban phase empty and go to picks">SKIP</button>}
           <button type="button" className={`btn btn-primary cut-sm bg-${step.side}`} onClick={() => choose(top.slug)}>
             {step.action === 'pick' ? 'LOCK IN' : 'BAN'} {top.name.toUpperCase()}
           </button>
