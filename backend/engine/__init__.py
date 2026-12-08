@@ -9,11 +9,11 @@ Typical use:
         print(s.slug, s.score, s.factors)
 """
 from backend.engine.data import GameData, load_game_data
-from backend.engine.draft import DraftError, DraftState, apply, current_step, new_draft
+from backend.engine.draft import SKIP, DraftError, DraftState, apply, current_step, new_draft
 from backend.engine.formats import FORMATS, Step
 from backend.engine.scoring import Suggestion, suggest
 
 __all__ = [
-    "GameData", "load_game_data", "DraftError", "DraftState", "apply", "current_step",
+    "GameData", "load_game_data", "SKIP", "DraftError", "DraftState", "apply", "current_step",
     "new_draft", "FORMATS", "Step", "Suggestion", "suggest",
 ]

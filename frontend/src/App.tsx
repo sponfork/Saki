@@ -9,6 +9,7 @@ import { LaneBoard } from './components/LaneBoard'
 import { SakiCard, type Commentary } from './components/SakiCard'
 import { Timeline } from './components/Timeline'
 import { WhyPicks } from './components/WhyPicks'
+import { banPhaseEnd, SKIP } from './draft'
 
 const NO_COMMENTARY: Commentary = { text: null, loading: false, error: null }
 
@@ -80,13 +81,19 @@ export default function App() {
 
   const taken = useMemo(() => {
     const m = new Map<string, Taken>()
-    format?.steps.slice(0, choices.length).forEach((s, i) => m.set(choices[i], { side: s.side, action: s.action }))
+    format?.steps.slice(0, choices.length).forEach((s, i) => { if (choices[i] !== SKIP) m.set(choices[i], { side: s.side, action: s.action }) })
     return m
   }, [format, choices])
   const ranks = useMemo(() => new Map(suggestions.slice(0, 4).map((s, i) => [s.slug, i + 1])), [suggestions])
   const threat = top?.evidence.find((e) => e.type === 'open_counter')?.hero ?? null
 
   const choose = (slug: string) => { if (!result?.done) setChoices((c) => [...c, slug]) }
+  // Bans are optional: fill the rest of this ban phase with SKIP and go straight to picking.
+  const skipBans = () => {
+    if (!format || step?.action !== 'ban') return
+    setChoices((c) => [...c, ...Array(banPhaseEnd(format, c.length) - c.length).fill(SKIP)])
+  }
+  const banning = step?.action === 'ban' && step.index === choices.length
   const switchFormat = (id: string) => { setFormatId(id); setChoices([]); setResult(null) }
 
   return (
@@ -104,6 +111,8 @@ export default function App() {
           ))}
         </div>
         <div className="top-actions">
+          <button type="button" className="btn btn-ghost cut-sm" onClick={() => choose(SKIP)} disabled={!banning} title="Leave this ban empty">SKIP BAN</button>
+          <button type="button" className="btn btn-ghost cut-sm" onClick={skipBans} disabled={!banning} title="Leave the rest of this ban phase empty and go to picks">SKIP TO PICKS</button>
           <button type="button" className="btn btn-ghost cut-sm" onClick={() => setChoices((c) => c.slice(0, -1))} disabled={!choices.length}>UNDO</button>
           <button type="button" className="btn btn-ghost cut-sm" onClick={() => setChoices([])} disabled={!choices.length}>NEW DRAFT</button>
         </div>

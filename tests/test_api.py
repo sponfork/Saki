@@ -58,6 +58,12 @@ def test_suggest_rejects_illegal_draft(client):
     assert client.post("/api/draft/suggest", json={"choices": ["not-a-hero"]}).status_code == 422
 
 
+def test_suggest_after_skipped_bans(client):
+    body = client.post("/api/draft/suggest", json={"format": "ranked", "choices": ["skip"] * 10, "n": 3}).json()
+    assert body["step"] == {"index": 10, "side": "blue", "action": "pick", "simultaneous": False}
+    assert len(body["suggestions"]) == 3
+
+
 def test_suggest_complete_draft(client):
     choices = []
     while True:

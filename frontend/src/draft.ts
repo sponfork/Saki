@@ -2,6 +2,9 @@
 // plus the list of hero slugs chosen so far (same idea as backend/engine/draft.py).
 import type { Action, DraftFormat, Side, Step } from './api'
 
+/** Stands in for a ban nobody made (same value as SKIP in backend/engine/draft.py). */
+export const SKIP = 'skip'
+
 export function heroesFor(format: DraftFormat, choices: string[], side: Side, action: Action): string[] {
   return format.steps
     .slice(0, choices.length)
@@ -51,6 +54,13 @@ export function pickRun(format: DraftFormat, index: number): { nth: number; of: 
   let end = index
   while (end + 1 < format.steps.length && sameTurn(format.steps[end + 1], step)) end++
   return { nth: index - start + 1, of: end - start + 1 }
+}
+
+/** Index of the first step after the ban phase that `index` is in (where "skip all bans" lands). */
+export function banPhaseEnd(format: DraftFormat, index: number): number {
+  let end = index
+  while (end < format.steps.length && format.steps[end].action === 'ban') end++
+  return end
 }
 
 const sameTurn = (a: Step, b: Step) => a.side === b.side && a.action === b.action

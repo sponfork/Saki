@@ -1,7 +1,7 @@
 """Engine tests. Most use a tiny made-up dataset so expected results are easy to reason about."""
 import pytest
 
-from backend.engine import DraftError, FORMATS, apply, current_step, load_game_data, new_draft, suggest
+from backend.engine import SKIP, DraftError, FORMATS, apply, current_step, load_game_data, new_draft, suggest
 from backend.engine.data import build_game_data
 from backend.engine.draft import DraftState
 from backend.engine.scoring import lanes_covered, score_pick
@@ -57,6 +57,18 @@ def test_illegal_moves(toy):
         apply(s, "nobody", toy)          # unknown hero
     with pytest.raises(DraftError):
         new_draft("nonsense")
+
+
+def test_skip_bans(toy):
+    s = new_draft("mpl")
+    for _ in range(6):                   # skip the whole first ban phase
+        s = apply(s, SKIP, toy)
+    assert current_step(s).action == "pick"
+    assert s.heroes("blue", "ban") == [] and s.taken() == set()
+    with pytest.raises(DraftError):
+        apply(s, SKIP, toy)              # picks can't be skipped
+    s = apply(s, "target", toy)
+    assert s.heroes("blue", "pick") == ["target"]
 
 
 def test_apply_does_not_mutate(toy):

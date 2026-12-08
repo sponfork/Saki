@@ -14,6 +14,11 @@ class DraftError(ValueError):
     pass
 
 
+# Placeholder for a ban nobody made. Lets a user skip straight to the picks.
+# It only ever fills a ban step and is never treated as a hero.
+SKIP = "skip"
+
+
 @dataclass(frozen=True)
 class DraftState:
     format_id: str
@@ -28,12 +33,12 @@ class DraftState:
         return len(self.choices) >= len(self.format.steps)
 
     def taken(self) -> set[str]:
-        return set(self.choices)
+        return set(self.choices) - {SKIP}
 
     def heroes(self, side: str, action: str) -> list[str]:
         """e.g. heroes("blue", "pick") -> blue's picks so far, in order."""
         return [hero for step, hero in zip(self.format.steps, self.choices)
-                if step.side == side and step.action == action]
+                if step.side == side and step.action == action and hero != SKIP]
 
     def remaining(self, side: str, action: str) -> int:
         """How many more picks/bans `side` will make after the current step."""
@@ -55,6 +60,10 @@ def apply(state: DraftState, hero: str, data: GameData) -> DraftState:
     """Make the current step's pick/ban. Raises DraftError if it isn't legal."""
     if state.done:
         raise DraftError("draft is already complete")
+    if hero == SKIP:
+        if current_step(state).action != "ban":
+            raise DraftError("only a ban can be skipped")
+        return DraftState(state.format_id, state.choices + (SKIP,))
     if hero not in data.heroes:
         raise DraftError(f"unknown hero {hero!r}")
     if hero in state.taken():

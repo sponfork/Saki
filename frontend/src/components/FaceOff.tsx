@@ -1,5 +1,5 @@
 import type { DraftFormat, Hero, Side, Step } from '../api'
-import { heroesFor, slotCount } from '../draft'
+import { heroesFor, SKIP, slotCount } from '../draft'
 import { initials, Portrait } from './Portrait'
 
 interface Props {
@@ -40,10 +40,12 @@ function Team({ side, format, choices, step, heroes }: Props & { side: Side }) {
           {banSlots.map((slug, i) => {
             const hero = slug ? heroes.get(slug) : undefined
             const active = banning && i === bans.length
+            const skipped = slug === SKIP
+            const label = hero ? `${hero.name} banned` : skipped ? 'no ban' : 'open ban'
             return (
-              <li key={i} className={`cut-sm ban ${hero ? 'ban-filled' : ''} ${active ? 'active' : ''}`} title={hero?.name ?? 'open ban'}>
-                {hero ? initials(hero.name) : ''}
-                <span className="sr-only">{hero ? `${hero.name} banned` : 'open ban'}</span>
+              <li key={i} className={`cut-sm ban ${hero ? 'ban-filled' : ''} ${skipped ? 'ban-skipped' : ''} ${active ? 'active' : ''}`} title={label}>
+                {hero ? initials(hero.name) : skipped ? '—' : ''}
+                <span className="sr-only">{label}</span>
               </li>
             )
           })}

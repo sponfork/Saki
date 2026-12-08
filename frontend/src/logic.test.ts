@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { DraftFormat, Side, Suggestion } from './api'
-import { heroesFor, phases, pickRun, slotCount } from './draft'
+import { banPhaseEnd, heroesFor, phases, pickRun, SKIP, slotCount } from './draft'
 import { headline, splitFactors } from './evidence'
 import { assignLanes } from './lanes'
 
@@ -28,6 +28,17 @@ describe('draft helpers', () => {
     expect(pickRun(mpl, 7)).toEqual({ nth: 1, of: 2 }) // red's first of two
     expect(pickRun(mpl, 8)).toEqual({ nth: 2, of: 2 })
     expect(pickRun(mpl, 6)).toEqual({ nth: 1, of: 1 })
+  })
+
+  it('skips to the end of the current ban phase', () => {
+    expect(banPhaseEnd(mpl, 0)).toBe(6)  // first bans -> first pick
+    expect(banPhaseEnd(mpl, 4)).toBe(6)
+    expect(banPhaseEnd(mpl, 13)).toBe(16) // second ban phase
+    expect(banPhaseEnd(mpl, 6)).toBe(6)   // already picking: nothing to skip
+  })
+
+  it('keeps skipped bans in their slot', () => {
+    expect(heroesFor(mpl, [SKIP, 'fanny', 'masha'], 'blue', 'ban')).toEqual([SKIP, 'masha'])
   })
 })
 
