@@ -18,19 +18,29 @@ interface Props {
   onLock: () => void
   onAsk: () => void
   canAsk: boolean
+  done: boolean // the draft is finished
+  loading: boolean // waiting for the engine's answer to the latest move
 }
 
-export function SakiCard({ format, step, top, nameOf, commentary, onLock, onAsk, canAsk }: Props) {
-  if (!step || !top) {
+export function SakiCard({ format, step, top, nameOf, commentary, onLock, onAsk, canAsk, done, loading }: Props) {
+  if (done) {
     return (
       <article className="panel cut saki" aria-label="Saki's commentary">
-        <SakiHeader sub="Draft complete" />
+        <SakiHeader sub="DRAFT COMPLETE" />
         <p className="saki-big">Draft locked. Run it back with <b>New draft</b>, or undo a step to try another line.</p>
       </article>
     )
   }
+  if (loading || !step || !top) {
+    return (
+      <article className="panel cut saki" aria-label="Saki's commentary" aria-busy="true">
+        <SakiHeader sub="READING THE DRAFT…" />
+        <p className="saki-big muted">Saki is reading the draft…</p>
+      </article>
+    )
+  }
   const run = pickRun(format, step.index)
-  const sub = `${step.side} side · ${step.action}${run.of > 1 ? ` ${run.nth} of ${run.of}` : ''}${step.simultaneous ? ' · blind' : ''}`
+  const sub = `${step.side} side · ${step.action}${run.of > 1 ? ` ${run.nth} of ${run.of}` : ''}${step.simultaneous ? ' · blind' : ''}`.toUpperCase()
   const h = headline(top, step.action, nameOf)
 
   return (

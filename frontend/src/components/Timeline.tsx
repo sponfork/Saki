@@ -10,7 +10,7 @@ export function Timeline({ format, index }: Props) {
   const step = format.steps[index]
   return (
     <section className="timeline" aria-label="Draft progress">
-      <div className="timeline-now">
+      <div className="timeline-now" aria-live="polite">
         <div className="eyebrow">
           STEP <span className="num">{Math.min(index + 1, format.steps.length)}</span> OF {format.steps.length}
         </div>

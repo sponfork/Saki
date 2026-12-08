@@ -41,7 +41,12 @@ export function HeroPage() {
       <SiteHeader />
       <main className="hero-page">
         <Link to="/heroes" className="small">← All heroes</Link>
-        {current?.error && <div className="alert" role="alert">{current.error}</div>}
+        {current?.error && (
+          <>
+            <h1 className="page-title" tabIndex={-1}>{current.error.startsWith('No hero') ? 'HERO NOT FOUND' : 'COULD NOT LOAD'}</h1>
+            <div className="alert" role="alert">{current.error}</div>
+          </>
+        )}
         {!current && <p className="muted" aria-live="polite">Loading…</p>}
         {hero && (
           <>

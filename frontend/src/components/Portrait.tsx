@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export const initials = (name: string) => name.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase()
+const initials = (name: string) => name.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase()
 
 interface Props {
   slug?: string

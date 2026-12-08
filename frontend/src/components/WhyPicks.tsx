@@ -21,14 +21,15 @@ export function WhyPicks({ step, suggestions, nameOf, onPick }: Props) {
     <article className="panel cut why" aria-label="Why these picks">
       <div className="panel-head">
         <h2 className="panel-title">WHY THESE {step?.action === 'ban' ? 'BANS' : 'PICKS'}</h2>
-        <span className="muted small">points · ranked data</span>
+        <span className="muted small">tap a row to {step?.action === 'ban' ? 'ban' : 'pick'}</span>
       </div>
       {suggestions.slice(0, 3).map((s, i) => {
         const { gains, risks } = splitFactors(s)
         const lines = s.evidence.map((e) => evidenceLine(e, nameOf)).filter(Boolean)
         const meta = s.evidence.find((e) => e.type === 'meta')
         return (
-          <button key={s.slug} type="button" className={`why-row cut-sm ${i === 0 ? 'why-top' : ''}`} onClick={() => onPick(s.slug)}>
+          <button key={s.slug} type="button" className={`why-row cut-sm ${i === 0 ? 'why-top' : ''}`} onClick={() => onPick(s.slug)}
+            aria-label={`${step?.action === 'ban' ? 'Ban' : 'Pick'} ${s.name}, score ${s.score.toFixed(2)}`}>
             <span className="why-main">
               <Portrait slug={s.slug} name={s.name} className="why-portrait cut-sm" />
               <span className="why-name">

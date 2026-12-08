@@ -1,6 +1,6 @@
 import type { DraftFormat, Hero, Side, Step } from '../api'
 import { heroesFor, SKIP, slotCount } from '../draft'
-import { initials, Portrait } from './Portrait'
+import { Portrait } from './Portrait'
 
 interface Props {
   format: DraftFormat
@@ -44,7 +44,7 @@ function Team({ side, format, choices, step, heroes }: Props & { side: Side }) {
             const label = hero ? `${hero.name} banned` : skipped ? 'no ban' : 'open ban'
             return (
               <li key={i} className={`cut-sm ban ${hero ? 'ban-filled' : ''} ${skipped ? 'ban-skipped' : ''} ${active ? 'active' : ''}`} title={label}>
-                {hero ? initials(hero.name) : skipped ? '—' : ''}
+                {hero ? <Portrait slug={hero.slug} name={hero.name} className="ban-img" /> : skipped ? '—' : ''}
                 <span className="sr-only">{label}</span>
               </li>
             )

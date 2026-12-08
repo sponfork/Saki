@@ -26,14 +26,16 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const sakiOffline = useRef(false) // no API key on the server: stop offering
   const askCtrl = useRef<AbortController | null>(null)
+  const [loadTry, setLoadTry] = useState(0) // bump to retry loading heroes/formats
+  const [pendingFormat, setPendingFormat] = useState<string | null>(null) // asked to switch mid-draft
 
   useEffect(() => { document.title = 'Saki · MLBB draft coach' }, [])
 
   useEffect(() => {
     Promise.all([getHeroes(), getFormats()])
-      .then(([h, f]) => { setHeroes(h); setFormats(f) })
-      .catch(() => setError("Can't reach the Saki API. Is the backend running?"))
-  }, [])
+      .then(([h, f]) => { setHeroes(h); setFormats(f); setError(null) })
+      .catch(() => setError("Saki can't load right now. Check your connection and try again."))
+  }, [loadTry])
 
   // Every time the draft changes, ask the engine for suggestions (fast and free).
   // AbortController cancels the previous request if the user clicks again before it finishes.
@@ -52,7 +54,7 @@ export default function App() {
           setError(err.message)
           setChoices((c) => c.slice(0, -1)) // undo the illegal move
         } else {
-          setError("Can't reach the Saki API.")
+          setError("Saki can't reach the server. Check your connection and try again.")
         }
       })
     return () => ctrl.abort()
@@ -82,6 +84,8 @@ export default function App() {
   const step = result?.step ?? null
   const suggestions = result && result.step?.index === choices.length ? result.suggestions : []
   const top = suggestions[0]
+  // Waiting for the engine's answer to the latest move (the old answer is for another step).
+  const loading = !result || (!result.done && result.step?.index !== choices.length)
 
   const taken = useMemo(() => {
     const m = new Map<string, Taken>()
@@ -98,14 +102,23 @@ export default function App() {
     setChoices((c) => [...c, ...Array(banPhaseEnd(format, c.length) - c.length).fill(SKIP)])
   }
   const banning = step?.action === 'ban' && step.index === choices.length
-  const switchFormat = (id: string) => { setFormatId(id); setChoices([]); setResult(null) }
+  const switchFormat = (id: string) => { setFormatId(id); setChoices([]); setResult(null); setPendingFormat(null) }
+  // Switching format clears the draft, so ask first if there's anything to lose.
+  const requestFormat = (id: string) => {
+    if (id === formatId) return
+    if (choices.length) setPendingFormat(id)
+    else switchFormat(id)
+  }
+  const undo = () => setChoices((c) => c.slice(0, -1))
+  const newDraft = () => setChoices([])
+  const pendingName = formats.find((f) => f.id === pendingFormat)?.name
 
   return (
     <div className="app">
       <SiteHeader>
         <div className="formats" role="group" aria-label="Draft format">
           {formats.map((f) => (
-            <button key={f.id} type="button" aria-pressed={f.id === formatId} className={`chip cut-sm ${f.id === formatId ? 'chip-on' : ''}`} onClick={() => switchFormat(f.id)} title={f.description}>
+            <button key={f.id} type="button" aria-pressed={f.id === formatId} className={`chip cut-sm ${f.id === formatId ? 'chip-on' : ''}`} onClick={() => requestFormat(f.id)} title={f.description}>
               {f.id === 'mpl' ? 'TOURNAMENT' : f.id.toUpperCase()}
             </button>
           ))}
@@ -113,13 +126,30 @@ export default function App() {
         <div className="top-actions">
           <button type="button" className="btn btn-ghost cut-sm" onClick={() => choose(SKIP)} disabled={!banning} title="Leave this ban empty">SKIP BAN</button>
           <button type="button" className="btn btn-ghost cut-sm" onClick={skipBans} disabled={!banning} title="Leave the rest of this ban phase empty and go to picks">SKIP TO PICKS</button>
-          <button type="button" className="btn btn-ghost cut-sm" onClick={() => setChoices((c) => c.slice(0, -1))} disabled={!choices.length}>UNDO</button>
-          <button type="button" className="btn btn-ghost cut-sm" onClick={() => setChoices([])} disabled={!choices.length}>NEW DRAFT</button>
+          <button type="button" className="btn btn-ghost cut-sm" onClick={undo} disabled={!choices.length}>UNDO</button>
+          <button type="button" className="btn btn-ghost cut-sm" onClick={newDraft} disabled={!choices.length}>NEW DRAFT</button>
         </div>
       </SiteHeader>
 
-      {error && <div className="alert" role="alert">{error}</div>}
+      {pendingFormat && (
+        <div className="alert alert-confirm" role="alertdialog" aria-label="Switch format?">
+          <span>Switch to {pendingName}? This clears the current draft.</span>
+          <span className="alert-actions">
+            <button type="button" className="btn btn-ghost cut-sm" onClick={() => switchFormat(pendingFormat)} autoFocus>SWITCH</button>
+            <button type="button" className="btn btn-ghost cut-sm" onClick={() => setPendingFormat(null)}>KEEP DRAFT</button>
+          </span>
+        </div>
+      )}
 
+      {error && (
+        <div className="alert" role="alert">
+          <span>{error}</span>
+          {!format && <button type="button" className="btn btn-ghost cut-sm" onClick={() => setLoadTry((n) => n + 1)}>RETRY</button>}
+        </div>
+      )}
+
+      <main className="board">
+        <h1 className="sr-only" tabIndex={-1}>Draft board</h1>
       {format && (
         <>
           <Timeline format={format} index={choices.length} />
@@ -127,6 +157,7 @@ export default function App() {
           <section className="panels">
             <SakiCard
               format={format} step={step} top={top} nameOf={nameOf} commentary={commentary}
+              done={!!result?.done} loading={loading}
               onLock={() => top && choose(top.slug)}
               onAsk={askSaki}
               canAsk={!sakiOffline.current}
@@ -137,14 +168,20 @@ export default function App() {
           <HeroGrid heroes={heroes} taken={taken} ranks={ranks} threat={threat} disabled={!!result?.done} onPick={choose} />
         </>
       )}
+      </main>
 
-      {top && step && (
+      {/* Phone bottom bar: always there once the board loads, so it never jumps or vanishes. */}
+      {format && (
         <div className="mobile-bar">
-          <button type="button" className="btn btn-ghost cut-sm" onClick={() => setChoices((c) => c.slice(0, -1))} disabled={!choices.length}>UNDO</button>
+          <button type="button" className="btn btn-ghost cut-sm" onClick={undo} disabled={!choices.length}>UNDO</button>
           {banning && <button type="button" className="btn btn-ghost cut-sm" onClick={skipBans} title="Leave the rest of this ban phase empty and go to picks">SKIP</button>}
-          <button type="button" className={`btn btn-primary cut-sm bg-${step.side}`} onClick={() => choose(top.slug)}>
-            {step.action === 'pick' ? 'LOCK IN' : 'BAN'} {top.name.toUpperCase()}
-          </button>
+          {result?.done ? (
+            <button type="button" className="btn btn-primary cut-sm bg-blue" onClick={newDraft}>NEW DRAFT</button>
+          ) : (
+            <button type="button" className={`btn btn-primary cut-sm bg-${step?.side ?? 'blue'}`} onClick={() => top && choose(top.slug)} disabled={loading || !top || !step}>
+              {loading || !top || !step ? 'THINKING…' : `${step.action === 'pick' ? 'LOCK IN' : 'BAN'} ${top.name.toUpperCase()}`}
+            </button>
+          )}
         </div>
       )}
 
