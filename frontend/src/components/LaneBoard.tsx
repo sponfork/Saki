@@ -1,4 +1,5 @@
 import type { DraftFormat, Hero, Side, Step, Suggestion } from '../api'
+import * as m from 'motion/react-m'
 import { heroesFor } from '../draft'
 import { assignLanes, LANES, type Lane } from '../lanes'
 
@@ -33,7 +34,15 @@ export function LaneBoard({ format, choices, step, top, heroes }: Props) {
     if (hint && hint.side === side && hint.lane === lane && !slug) {
       return <div className={`lane-cell cut-sm lane-hint side-${side}`}>{heroes.get(top!.slug)?.name}?</div>
     }
-    if (slug) return <div className={`lane-cell cut-sm lane-filled bg-${side}`}>{heroes.get(slug)?.name}</div>
+    if (slug) {
+      return (
+        <m.div key={slug} className={`lane-cell cut-sm lane-filled bg-${side}`}
+          initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 30 }}>
+          {heroes.get(slug)?.name}
+        </m.div>
+      )
+    }
     return <div className="lane-cell cut-sm lane-open">open</div>
   }
 

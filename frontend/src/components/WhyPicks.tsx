@@ -1,3 +1,5 @@
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import type { Step, Suggestion } from '../api'
 import { evidenceLine, splitFactors, type NameOf } from '../evidence'
 import { Portrait } from './Portrait'
@@ -8,49 +10,81 @@ const FACTOR_CLASS: Record<string, string> = {
   lane: 'seg-lane', enemy_lane: 'seg-lane',
   meta: 'seg-meta',
 }
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 interface Props {
   step: Step | null
   suggestions: Suggestion[]
   nameOf: NameOf
   onPick: (slug: string) => void
+  stale: boolean // these rows are for the previous move; the new ones are loading
 }
 
-export function WhyPicks({ step, suggestions, nameOf, onPick }: Props) {
+/** A score bar segment that grows from the zero line (scaleX, never width: no layout work). */
+function Seg({ className, width, delay }: { className: string; width: number; delay: number }) {
   return (
-    <article className="panel cut why" aria-label="Why these picks">
+    <m.span
+      className={`seg ${className}`}
+      style={{ width }}
+      initial={{ scaleX: 0 }}
+      animate={{ scaleX: 1 }}
+      transition={{ duration: 0.26, ease: EASE_OUT, delay }}
+    />
+  )
+}
+
+export function WhyPicks({ step, suggestions, nameOf, onPick, stale }: Props) {
+  const verb = step?.action === 'ban' ? 'ban' : 'pick'
+  return (
+    <article className={`panel cut why ${stale ? 'is-stale' : ''}`} aria-label="Why these picks" aria-busy={stale} data-side={step?.side}>
       <div className="panel-head">
         <h2 className="panel-title">WHY THESE {step?.action === 'ban' ? 'BANS' : 'PICKS'}</h2>
-        <span className="muted small">tap a row to {step?.action === 'ban' ? 'ban' : 'pick'}</span>
+        <span className="muted small">tap a row to {verb}</span>
       </div>
-      {suggestions.slice(0, 3).map((s, i) => {
-        const { gains, risks } = splitFactors(s)
-        const lines = s.evidence.map((e) => evidenceLine(e, nameOf)).filter(Boolean)
-        const meta = s.evidence.find((e) => e.type === 'meta')
-        return (
-          <button key={s.slug} type="button" className={`why-row cut-sm ${i === 0 ? 'why-top' : ''}`} onClick={() => onPick(s.slug)}
-            aria-label={`${step?.action === 'ban' ? 'Ban' : 'Pick'} ${s.name}, score ${s.score.toFixed(2)}`}>
-            <span className="why-main">
-              <Portrait slug={s.slug} name={s.name} className="why-portrait cut-sm" />
-              <span className="why-name">
-                <span className="why-title">{String(i + 1).padStart(2, '0')} {s.name.toUpperCase()}</span>
-                {meta && <span className="muted small">{meta.win_rate?.toFixed(1)}% ranked WR · {Math.round((meta.pro_presence ?? 0) * 100)}% MPL presence</span>}
+      <AnimatePresence initial={false} mode="popLayout">
+        {suggestions.slice(0, 3).map((s, i) => {
+          const { gains, risks } = splitFactors(s)
+          const lines = s.evidence.map((e) => evidenceLine(e, nameOf)).filter(Boolean)
+          const meta = s.evidence.find((e) => e.type === 'meta')
+          // Keyed by hero + step: a hero that stays in the list slides to its new rank
+          // (layout animation), and its bars regrow because its score changed.
+          return (
+            <m.button
+              key={s.slug}
+              layout
+              type="button"
+              className={`why-row cut-sm ${i === 0 ? 'why-top' : ''}`}
+              // aria-disabled, not disabled: a disabled button drops keyboard focus to <body>.
+              onClick={() => { if (!stale) onPick(s.slug) }}
+              aria-disabled={stale}
+              aria-label={`${verb === 'ban' ? 'Ban' : 'Pick'} ${s.name}, score ${s.score.toFixed(2)}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 35, opacity: { duration: 0.16, delay: i * 0.04 } }}
+            >
+              <span className="why-main">
+                <Portrait slug={s.slug} name={s.name} className="why-portrait cut-sm" />
+                <span className="why-name">
+                  <span className="why-title">{String(i + 1).padStart(2, '0')} {s.name.toUpperCase()}</span>
+                  {meta && <span className="muted small">{meta.win_rate?.toFixed(1)}% ranked WR · {Math.round((meta.pro_presence ?? 0) * 100)}% MPL presence</span>}
+                </span>
+                <span className="why-score num">{s.score.toFixed(2)}</span>
               </span>
-              <span className="why-score num">{s.score.toFixed(2)}</span>
-            </span>
-            <span className="bar" aria-hidden="true">
-              <span className="bar-neg">
-                {risks.map(([k, v]) => <span key={k} className="seg seg-risk" style={{ width: v * PX_PER_POINT }} />)}
+              <span className="bar" aria-hidden="true" key={`${s.slug}-${s.score}`}>
+                <span className="bar-neg">
+                  {risks.map(([k, v], j) => <Seg key={k} className="seg-risk" width={v * PX_PER_POINT} delay={j * 0.03} />)}
+                </span>
+                <span className="bar-zero" />
+                <span className="bar-pos">
+                  {gains.map(([k, v], j) => <Seg key={k} className={FACTOR_CLASS[k] ?? 'seg-meta'} width={v * PX_PER_POINT} delay={j * 0.03} />)}
+                </span>
               </span>
-              <span className="bar-zero" />
-              <span className="bar-pos">
-                {gains.map(([k, v]) => <span key={k} className={`seg ${FACTOR_CLASS[k] ?? 'seg-meta'}`} style={{ width: v * PX_PER_POINT }} />)}
-              </span>
-            </span>
-            <span className="why-lines small">{lines.join(' · ')}</span>
-          </button>
-        )
-      })}
+              <span className="why-lines small">{lines.join(' · ')}</span>
+            </m.button>
+          )
+        })}
+      </AnimatePresence>
       <div className="legend small">
         <span><i className="seg-counter" />{step?.action === 'ban' ? 'threat' : 'counters'}</span>
         <span><i className="seg-lane" />lane</span>

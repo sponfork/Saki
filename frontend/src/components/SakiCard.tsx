@@ -1,3 +1,6 @@
+import * as m from 'motion/react-m'
+import { useReducedMotion } from 'motion/react'
+import type { ReactNode } from 'react'
 import type { Step, Suggestion } from '../api'
 import { headline, type NameOf } from '../evidence'
 import { pickRun } from '../draft'
@@ -31,7 +34,8 @@ export function SakiCard({ format, step, top, nameOf, commentary, onLock, onAsk,
       </article>
     )
   }
-  if (loading || !step || !top) {
+  if (!step || !top) {
+    // First load only: afterwards the previous read stays on screen (dimmed) while the next loads.
     return (
       <article className="panel cut saki" aria-label="Saki's commentary" aria-busy="true">
         <SakiHeader sub="READING THE DRAFT…" />
@@ -44,12 +48,12 @@ export function SakiCard({ format, step, top, nameOf, commentary, onLock, onAsk,
   const h = headline(top, step.action, nameOf)
 
   return (
-    <article className="panel cut saki" aria-label="Saki's commentary">
+    <article className="panel cut saki" data-side={step.side} aria-label="Saki's commentary" aria-busy={loading}>
       <SakiHeader sub={sub} />
       {/* The headline comes straight from the engine: always exact. */}
-      <p className="saki-big">
-        {h.verb} <mark className={`hl side-${step.side}`}>{top.name}</mark>: {h.fact}.
-      </p>
+      <Headline key={`${step.index}-${top.slug}`} className={loading ? 'is-stale' : ''}>
+        {[`${h.verb} `, <mark key="hero" className={`hl side-${step.side}`}>{top.name}</mark>, ...`: ${h.fact}.`.split(/(?<= )/)]}
+      </Headline>
       {/* The commentary comes from the LLM, grounded in the engine's facts. */}
       <div className="saki-text" aria-live="polite">
         {commentary.loading && <p className="muted">Saki is thinking…</p>}
@@ -60,16 +64,36 @@ export function SakiCard({ format, step, top, nameOf, commentary, onLock, onAsk,
         )}
       </div>
       <div className="saki-actions">
-        <button type="button" className={`btn btn-primary cut-sm bg-${step.side}`} onClick={onLock}>
+        <button type="button" className={`btn btn-primary cut-sm bg-${step.side}`} onClick={onLock} aria-disabled={loading}>
           {step.action === 'pick' ? 'LOCK IN' : 'BAN'} {top.name.toUpperCase()}
         </button>
         {canAsk && !commentary.text && (
-          <button type="button" className="btn btn-ghost cut-sm" onClick={onAsk} disabled={commentary.loading}>
+          <button type="button" className="btn btn-ghost cut-sm" onClick={onAsk} disabled={commentary.loading || loading}>
             ASK SAKI
           </button>
         )}
       </div>
     </article>
+  )
+}
+
+/** Saki's headline arrives word by word (under 0.3 s in total). Plain fade with reduced motion. */
+function Headline({ children, className }: { children: ReactNode[]; className: string }) {
+  const reduce = useReducedMotion()
+  return (
+    <p className={`saki-big ${className}`}>
+      {children.map((part, i) => (
+        <m.span
+          key={i}
+          className="word"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.18, delay: reduce ? 0 : Math.min(i * 0.025, 0.12) }}
+        >
+          {part}
+        </m.span>
+      ))}
+    </p>
   )
 }
 

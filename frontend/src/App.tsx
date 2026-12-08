@@ -81,11 +81,14 @@ export default function App() {
   const heroMap = useMemo(() => new Map(heroes.map((h) => [h.slug, h])), [heroes])
   const nameOf = useCallback((slug: string) => heroMap.get(slug)?.name ?? slug, [heroMap])
 
-  const step = result?.step ?? null
-  const suggestions = result && result.step?.index === choices.length ? result.suggestions : []
-  const top = suggestions[0]
   // Waiting for the engine's answer to the latest move (the old answer is for another step).
   const loading = !result || (!result.done && result.step?.index !== choices.length)
+  // While loading, Saki's card and the why-rows keep showing the previous answer, dimmed and
+  // not clickable, instead of flashing empty. Anything that acts uses only fresh data.
+  const step = result?.step ?? null
+  const shown = result?.suggestions ?? []
+  const suggestions = loading ? [] : shown
+  const top = suggestions[0]
 
   const taken = useMemo(() => {
     const m = new Map<string, Taken>()
@@ -156,13 +159,13 @@ export default function App() {
           <FaceOff format={format} choices={choices} step={step} heroes={heroMap} />
           <section className="panels">
             <SakiCard
-              format={format} step={step} top={top} nameOf={nameOf} commentary={commentary}
+              format={format} step={step} top={shown[0]} nameOf={nameOf} commentary={commentary}
               done={!!result?.done} loading={loading}
-              onLock={() => top && choose(top.slug)}
+              onLock={() => top && !loading && choose(top.slug)}
               onAsk={askSaki}
               canAsk={!sakiOffline.current}
             />
-            <WhyPicks step={step} suggestions={suggestions} nameOf={nameOf} onPick={choose} />
+            <WhyPicks step={step} suggestions={shown} nameOf={nameOf} onPick={choose} stale={loading} />
             <LaneBoard format={format} choices={choices} step={step} top={top} heroes={heroMap} />
           </section>
           <HeroGrid heroes={heroes} taken={taken} ranks={ranks} threat={threat} disabled={!!result?.done} onPick={choose} />

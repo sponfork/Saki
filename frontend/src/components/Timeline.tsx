@@ -1,3 +1,5 @@
+import * as m from 'motion/react-m'
+import { useReducedMotion } from 'motion/react'
 import type { DraftFormat } from '../api'
 import { phases } from '../draft'
 
@@ -8,6 +10,7 @@ interface Props {
 
 export function Timeline({ format, index }: Props) {
   const step = format.steps[index]
+  const reduce = useReducedMotion()
   return (
     <section className="timeline" aria-label="Draft progress">
       <div className="timeline-now" aria-live="polite">
@@ -15,9 +18,16 @@ export function Timeline({ format, index }: Props) {
           STEP <span className="num">{Math.min(index + 1, format.steps.length)}</span> OF {format.steps.length}
         </div>
         {step ? (
-          <div className={`timeline-turn side-${step.side}`}>
+          // Keyed on the step: each new turn slides in from its own side of the board.
+          <m.div
+            key={index}
+            className={`timeline-turn side-${step.side}`}
+            initial={reduce ? false : { opacity: 0, x: step.side === 'blue' ? -12 : 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+          >
             {step.side.toUpperCase()} SIDE · {step.action.toUpperCase()}
-          </div>
+          </m.div>
         ) : (
           <div className="timeline-turn">DRAFT COMPLETE</div>
         )}

@@ -1,3 +1,4 @@
+import * as m from 'motion/react-m'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError, getHero, type HeroProfile } from '../api'
@@ -51,6 +52,7 @@ export function HeroPage() {
         {hero && (
           <>
             <section className="hero-head" aria-labelledby="hero-name">
+              <div className="hero-banner" aria-hidden="true" style={{ backgroundImage: `url(/portraits/${hero.slug}.jpg)` }} />
               <div className="hex hero-head-art"><Portrait slug={hero.slug} name={hero.name} className="hex-img" /></div>
               <div>
                 <h1 id="hero-name" className="page-title" tabIndex={-1}>{hero.name.toUpperCase()}</h1>
@@ -86,6 +88,10 @@ export function HeroPage() {
                       <li key={d.slug}>
                         <Link to={`/hero/${d.slug}`}>{d.name}</Link>
                         <span className="num">{d.wins}W {d.games - d.wins}L</span>
+                        <span className="mini-bar" aria-hidden="true">
+                          <Grow className="mini-good" width={`${(100 * d.wins) / d.games}%`} />
+                          <Grow className="mini-loss" width={`${(100 * (d.games - d.wins)) / d.games}%`} />
+                        </span>
                       </li>
                     ))}
                   </ol>
@@ -109,6 +115,7 @@ interface EdgeProps {
 }
 
 function EdgeList({ title, hint, rows, sign }: EdgeProps) {
+  const max = Math.max(...rows.map((r) => Math.abs(r.edge_pp)), 1)
   return (
     <div className="panel">
       <div className="panel-head"><h2 className="panel-title">{title}</h2></div>
@@ -119,10 +126,26 @@ function EdgeList({ title, hint, rows, sign }: EdgeProps) {
             <li key={r.slug}>
               <Link to={`/hero/${r.slug}`}>{r.name}</Link>
               <span className="num">{sign}{Math.abs(r.edge_pp).toFixed(1)} pp</span>
+              <span className="mini-bar" aria-hidden="true">
+                <Grow className={sign === '+' ? 'mini-good' : 'mini-bad'} width={`${(100 * Math.abs(r.edge_pp)) / max}%`} />
+              </span>
             </li>
           ))}
         </ol>
       ) : <p className="muted">No measured matchups.</p>}
     </div>
+  )
+}
+
+/** A bar that grows from the left when the list appears (scaleX: transform only). */
+function Grow({ className, width }: { className: string; width: number | string }) {
+  return (
+    <m.span
+      className={className}
+      style={{ width }}
+      initial={{ scaleX: 0 }}
+      animate={{ scaleX: 1 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+    />
   )
 }
