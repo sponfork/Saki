@@ -4,9 +4,9 @@ from collections import OrderedDict
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from backend.api.schemas import DraftIn, ExplainOut, FormatOut, HeroOut, StepOut, SuggestOut, SuggestionOut
+from backend.api.schemas import DraftIn, ExplainOut, FormatOut, HeroOut, HeroProfileOut, StepOut, SuggestOut, SuggestionOut
 from backend.config import get_settings
-from backend.engine import FORMATS, DraftError, GameData, apply, current_step, load_game_data, new_draft, suggest
+from backend.engine import FORMATS, DraftError, GameData, apply, current_step, hero_profile, load_game_data, new_draft, suggest
 from backend.engine.draft import DraftState
 from backend.llm.saki import Explainer, GroqExplainer, LLMBusy, build_messages, explain
 
@@ -61,6 +61,13 @@ def heroes(data: GameData = Depends(get_data)):
     return [HeroOut(slug=h.slug, name=h.name, roles=list(h.roles), lanes=list(h.lanes),
                     win_rate=h.win_rate, peak_phase=h.peak_phase, weak_phase=h.weak_phase)
             for h in sorted(data.heroes.values(), key=lambda h: h.name)]
+
+
+@router.get("/heroes/{slug}", response_model=HeroProfileOut)
+def hero(slug: str, data: GameData = Depends(get_data)):
+    if slug not in data.heroes:
+        raise HTTPException(status_code=404, detail=f"unknown hero {slug!r}")
+    return hero_profile(slug, data)
 
 
 @router.get("/formats", response_model=list[FormatOut])

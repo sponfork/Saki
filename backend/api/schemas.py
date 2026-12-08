@@ -52,3 +52,36 @@ class FormatOut(BaseModel):
     name: str
     description: str
     steps: list[StepOut]
+
+
+class Edge(BaseModel):
+    slug: str
+    name: str
+    edge_pp: float
+
+
+class Duo(BaseModel):
+    slug: str
+    name: str
+    games: int
+    wins: int
+
+
+class ProOut(BaseModel):
+    games: int   # total pro games in the data set
+    picks: int
+    bans: int
+    wins: int
+
+
+class HeroProfileOut(BaseModel):
+    slug: str
+    name: str
+    title: str
+    roles: list[str]
+    lanes: list[str]
+    win_rate: float
+    strong_against: list[Edge]
+    countered_by: list[Edge]
+    pro: ProOut
+    duos: list[Duo]

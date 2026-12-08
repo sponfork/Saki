@@ -9,6 +9,8 @@ import { LaneBoard } from './components/LaneBoard'
 import { SakiCard, type Commentary } from './components/SakiCard'
 import { Timeline } from './components/Timeline'
 import { WhyPicks } from './components/WhyPicks'
+import { SiteFooter } from './components/SiteFooter'
+import { SiteHeader } from './components/SiteHeader'
 import { banPhaseEnd, SKIP } from './draft'
 
 const NO_COMMENTARY: Commentary = { text: null, loading: false, error: null }
@@ -24,6 +26,8 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const sakiOffline = useRef(false) // no API key on the server: stop offering
   const askCtrl = useRef<AbortController | null>(null)
+
+  useEffect(() => { document.title = 'Saki · MLBB draft coach' }, [])
 
   useEffect(() => {
     Promise.all([getHeroes(), getFormats()])
@@ -98,11 +102,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="topbar">
-        <div className="brand">
-          <span className="wordmark">SAKI<span className="side-blue">//</span><span className="side-red">DRAFT</span></span>
-          <span className="muted small tagline">Your MLBB draft coach</span>
-        </div>
+      <SiteHeader>
         <div className="formats" role="group" aria-label="Draft format">
           {formats.map((f) => (
             <button key={f.id} type="button" aria-pressed={f.id === formatId} className={`chip cut-sm ${f.id === formatId ? 'chip-on' : ''}`} onClick={() => switchFormat(f.id)} title={f.description}>
@@ -116,7 +116,7 @@ export default function App() {
           <button type="button" className="btn btn-ghost cut-sm" onClick={() => setChoices((c) => c.slice(0, -1))} disabled={!choices.length}>UNDO</button>
           <button type="button" className="btn btn-ghost cut-sm" onClick={() => setChoices([])} disabled={!choices.length}>NEW DRAFT</button>
         </div>
-      </header>
+      </SiteHeader>
 
       {error && <div className="alert" role="alert">{error}</div>}
 
@@ -147,13 +147,7 @@ export default function App() {
         </div>
       )}
 
-      <footer className="footer small muted">
-        <span>
-          Counter data: <a href="https://mlbbhub.com">mlbbhub.com</a> (ranked) · Pro data:{' '}
-          <a href="https://liquipedia.net/mobilelegends">Liquipedia</a> (CC-BY-SA 3.0)
-        </span>
-        <span>Fan project. Not affiliated with Moonton. Mobile Legends: Bang Bang is a trademark of Moonton.</span>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

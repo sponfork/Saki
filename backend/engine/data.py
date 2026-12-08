@@ -16,6 +16,7 @@ class Hero:
     win_rate: float              # overall ranked win rate, %
     peak_phase: str | None = None
     weak_phase: str | None = None
+    title: str = ""
 
 
 @dataclass(frozen=True)
@@ -36,6 +37,8 @@ class GameData:
     beats: dict[tuple[str, str], float] = field(default_factory=dict)
     pro: dict[str, ProStats] = field(default_factory=dict)
     pro_games: int = 0
+    # duos[(a, b)] = [games, wins] for heroes a < b picked on the same team in pro games.
+    duos: dict[tuple[str, str], list[int]] = field(default_factory=dict)
 
     def edge(self, a: str, b: str) -> float:
         """How much a beats b, in pp. 0.0 when the pair was not measured."""
@@ -48,7 +51,7 @@ class GameData:
 def build_game_data(heroes_json: dict, pro_json: dict | None = None) -> GameData:
     heroes = {
         h["slug"]: Hero(h["slug"], h["name"], tuple(h["roles"]), tuple(h["lanes"]),
-                        h["win_rate"], h.get("peak_phase"), h.get("weak_phase"))
+                        h["win_rate"], h.get("peak_phase"), h.get("weak_phase"), h.get("title", ""))
         for h in heroes_json["heroes"]
     }
 
@@ -63,9 +66,16 @@ def build_game_data(heroes_json: dict, pro_json: dict | None = None) -> GameData
     beats = {pair: round(sum(v) / len(v), 2) for pair, v in seen.items()}
 
     counts: dict[str, dict[str, int]] = {}
+    duos: dict[tuple[str, str], list[int]] = {}
     games = (pro_json or {}).get("games", [])
     for g in games:
         for side in ("blue", "red"):
+            team = sorted(g[side]["picks"])
+            for i, a in enumerate(team):
+                for b in team[i + 1:]:
+                    d = duos.setdefault((a, b), [0, 0])
+                    d[0] += 1
+                    d[1] += g["winner"] == side
             for slug in g[side]["picks"]:
                 c = counts.setdefault(slug, {"picks": 0, "bans": 0, "wins": 0})
                 c["picks"] += 1
@@ -74,7 +84,7 @@ def build_game_data(heroes_json: dict, pro_json: dict | None = None) -> GameData
                 counts.setdefault(slug, {"picks": 0, "bans": 0, "wins": 0})["bans"] += 1
     pro = {slug: ProStats(**c) for slug, c in counts.items()}
 
-    return GameData(heroes=heroes, beats=beats, pro=pro, pro_games=len(games))
+    return GameData(heroes=heroes, beats=beats, pro=pro, pro_games=len(games), duos=duos)
 
 
 @lru_cache(maxsize=1)

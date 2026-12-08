@@ -34,6 +34,14 @@ def test_heroes(client):
     assert {"slug", "name", "roles", "lanes"} <= set(heroes[0])
 
 
+def test_hero_profile(client):
+    body = client.get("/api/heroes/aamon").json()
+    assert body["name"] == "Aamon" and body["title"]
+    assert body["countered_by"] and body["strong_against"]
+    assert all(d["games"] >= 2 for d in body["duos"])
+    assert client.get("/api/heroes/not-a-hero").status_code == 404
+
+
 def test_formats(client):
     formats = {f["id"]: f for f in client.get("/api/formats").json()}
     assert {"mpl", "ranked"} <= set(formats)

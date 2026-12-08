@@ -53,6 +53,7 @@ from Google Fonts, so both see a visitor's IP address.
 | **Pro data is weighted per format** | All pro data comes from MPL, so it counts fully in MPL (`pro_weight` 1.0) and much less in Ranked (0.25). |
 | **The server re-checks everything** | The browser only sends the list of choices. The server replays it, rejects illegal moves, and never accepts stats or suggestions from the client. |
 | **Bans are optional** | A ban step can be filled with `"skip"` (SKIP BAN / SKIP TO PICKS buttons), so users can enter picks without knowing the bans. `skip` is never a hero: it is left out of `taken()` and `heroes()`, and the server rejects it on a pick step. |
+| **Hero pages** | `/heroes` and `/hero/<slug>` (react-router) show each hero's ranked counters (top 10 each way, from mlbbhub edges) and "pro duos": heroes picked on the same MPL team in 2+ games, with that team's record. Duos are labelled as small samples, not proven synergy. Data comes from `GET /api/heroes/{slug}` (`engine/profile.py`, pure). Descriptions are limited to facts in the data files: no LLM text. |
 | **API-hosted LLM, not the fine-tuned 7B** | The fine-tune's training set was templated (every answer had the same two sentences), so it learned a format, not draft reasoning. A strong hosted model plus a strict prompt does better. The experiment is kept in `research/`. |
 
 ### Scoring (backend/engine/scoring.py)

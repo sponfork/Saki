@@ -11,9 +11,10 @@ Typical use:
 from backend.engine.data import GameData, load_game_data
 from backend.engine.draft import SKIP, DraftError, DraftState, apply, current_step, new_draft
 from backend.engine.formats import FORMATS, Step
+from backend.engine.profile import hero_profile
 from backend.engine.scoring import Suggestion, suggest
 
 __all__ = [
     "GameData", "load_game_data", "SKIP", "DraftError", "DraftState", "apply", "current_step",
-    "new_draft", "FORMATS", "Step", "Suggestion", "suggest",
+    "new_draft", "hero_profile", "FORMATS", "Step", "Suggestion", "suggest",
 ]

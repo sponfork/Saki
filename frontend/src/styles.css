@@ -212,5 +212,30 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
   .heroes-tools { width: 100%; }
   .hero-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .mobile-bar { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: var(--panel); box-shadow: 0 -1px 0 var(--line); z-index: 10; }
+  .page { padding-bottom: 28px; } /* pages without the fixed mobile bar */
   .mobile-bar .btn-primary { flex: 1; min-height: 48px; }
 }
+
+/* ---- site nav + hero pages ---- */
+.wordmark { color: var(--text); text-decoration: none; }
+.site-nav { display: flex; gap: 4px; }
+.nav-link { font: 600 13px var(--display); letter-spacing: 0.12em; color: var(--muted); text-decoration: none; padding: 10px 10px; }
+.nav-link:hover { color: var(--text); }
+.nav-link.active { color: var(--text); box-shadow: inset 0 -2px 0 var(--blue); }
+.page-title { margin: 0; font: 700 28px var(--display); letter-spacing: 0.12em; }
+.hero-links { list-style: none; margin: 0; padding: 0; }
+.hero-links a { text-decoration: none; color: inherit; }
+.hero-page { display: flex; flex-direction: column; gap: 20px; }
+.hero-head { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.hero-head-art { width: 140px; height: 122px; flex: none; background: var(--raised); }
+.hero-head-art .hex-img { width: 100%; height: 100%; }
+.hero-title { margin: 4px 0 14px; }
+.facts { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 0; }
+.facts dd { margin: 4px 0 0; font-size: 16px; }
+.hero-panels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.edge-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.edge-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+.edge-list a { text-decoration: none; }
+.draft-cta { align-self: flex-start; display: inline-flex; align-items: center; text-decoration: none; }
+@media (max-width: 900px) { .hero-panels { grid-template-columns: 1fr; } }
+.page-title:focus { outline: none; }

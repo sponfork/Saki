@@ -1,7 +1,7 @@
 """Engine tests. Most use a tiny made-up dataset so expected results are easy to reason about."""
 import pytest
 
-from backend.engine import SKIP, DraftError, FORMATS, apply, current_step, load_game_data, new_draft, suggest
+from backend.engine import SKIP, DraftError, hero_profile, FORMATS, apply, current_step, load_game_data, new_draft, suggest
 from backend.engine.data import build_game_data
 from backend.engine.draft import DraftState
 from backend.engine.scoring import lanes_covered, score_pick
@@ -158,3 +158,22 @@ def test_pro_weight_per_format():
     ranked = score_ban(new_draft("ranked"), "blue", hero, data).factors["meta"]
     assert FORMATS["mpl"].pro_weight > FORMATS["ranked"].pro_weight
     assert mpl > ranked
+
+
+# --- hero profile ----------------------------------------------------------
+
+def test_hero_profile_counters_and_duos():
+    data = build_game_data(
+        {"heroes": [hero("target", ["Mid"], countered_by=[("killer", 4.0)]),
+                    hero("killer", ["EXP"]), hero("gold", ["Gold"]), hero("roam", ["Roam"])]},
+        {"games": [
+            {"winner": "blue", "blue": {"picks": ["target", "gold", "roam"], "bans": []},
+             "red": {"picks": ["killer"], "bans": []}},
+            {"winner": "red", "blue": {"picks": ["killer"], "bans": ["roam"]},
+             "red": {"picks": ["gold", "target"], "bans": []}},
+        ]})
+    p = hero_profile("target", data)
+    assert p["countered_by"] == [{"slug": "killer", "name": "Killer", "edge_pp": 4.0}]
+    assert hero_profile("killer", data)["strong_against"] == [{"slug": "target", "name": "Target", "edge_pp": 4.0}]
+    assert p["duos"] == [{"slug": "gold", "name": "Gold", "games": 2, "wins": 2}]   # roam: 1 game, below the minimum
+    assert p["pro"] == {"games": 2, "picks": 2, "bans": 0, "wins": 2}

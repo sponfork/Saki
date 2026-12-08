@@ -57,6 +57,20 @@ export interface ExplainOut extends SuggestOut {
   model: string
 }
 
+/** GET /heroes/{slug}: one hero's page. Mirrors HeroProfileOut in backend/api/schemas.py. */
+export interface HeroProfile {
+  slug: string
+  name: string
+  title: string
+  roles: string[]
+  lanes: string[]
+  win_rate: number
+  strong_against: { slug: string; name: string; edge_pp: number }[]
+  countered_by: { slug: string; name: string; edge_pp: number }[]
+  pro: { games: number; picks: number; bans: number; wins: number }
+  duos: { slug: string; name: string; games: number; wins: number }[]
+}
+
 /** An error the API sent back on purpose, with a message we can show. */
 export class ApiError extends Error {
   status: number
@@ -89,6 +103,8 @@ const post = (body: unknown, signal?: AbortSignal): RequestInit => ({
 })
 
 export const getHeroes = () => call<Hero[]>('/heroes')
+export const getHero = (slug: string, signal?: AbortSignal) =>
+  call<HeroProfile>(`/heroes/${encodeURIComponent(slug)}`, { signal })
 export const getFormats = () => call<DraftFormat[]>('/formats')
 
 export const suggest = (format: string, choices: string[], n: number, signal?: AbortSignal) =>
