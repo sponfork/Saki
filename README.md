@@ -35,15 +35,22 @@ cd frontend && npm install && npm run portraits && npm run build && cd ..   # po
 uvicorn backend.main:app --reload   # open http://127.0.0.1:8000
 ```
 
-Tests: `pytest` (backend) and `cd frontend && npm test`.
+Tests: `pytest` (backend), `cd frontend && npm test`, and `cd worker && npm test`.
 For frontend work, use `npm run dev` (port 5173) while the backend runs.
 
-## Deploy (Vercel, free Hobby plan)
+## Deploy (Cloudflare Workers, free plan)
 
-`vercel.json` defines two Vercel services on one domain: **`app`** (FastAPI, entry point `app.py`) handles
-`/api/*`, and **`frontend`** (Vite) builds the React site and downloads portraits, serving everything else.
-Import the GitHub repo in Vercel and add `GROQ_API_KEY` as an environment variable.
-Step-by-step: `PROJECT_OVERVIEW.md` → Deployment. A `Dockerfile` is included for Docker hosts (e.g. Render).
+One Worker (`worker/`) serves the built React site and the `/api` (a TypeScript port of the engine,
+kept identical to the Python one by a parity test). Commercial use is allowed on the free plan.
+
+```bash
+cd worker && npm install
+npx wrangler login && npx wrangler secret put GROQ_API_KEY
+npm run deploy        # portraits + frontend build + upload
+```
+
+Local: `cd frontend && npm run build`, then `cd worker && npm run dev`. Tests: `cd worker && npm test`.
+Step-by-step: `PROJECT_OVERVIEW.md` → Deployment. `vercel.json` (old host) and a `Dockerfile` remain as fallbacks.
 
 ## Refreshing data after a game patch
 
@@ -52,6 +59,7 @@ python -m scraper.mlbbhub --all && python -m scraper.parse          # counters
 python -m scraper.liquipedia && python -m scraper.liquipedia_parse  # pro games
 (cd frontend && npm run portraits -- --force)                       # portraits
 pytest
+(cd worker && npm run parity && npm test)                         # TS engine still matches
 ```
 
 ## Project layout
@@ -61,7 +69,9 @@ pytest
 | `scraper/` | Scrapers and parsers that build `data/` |
 | `data/` | `heroes.json` (counters), `pro_matches.json` (MPL games) |
 | `backend/` | FastAPI app: `engine/` (scoring), `api/`, `llm/` (Saki's prompt) |
-| `frontend/` | React + Vite + TypeScript draft board |
+| `frontend/` | React + Vite + TypeScript site: draft board, hero pages |
+| `worker/` | Cloudflare Worker: TypeScript port of the engine + API, serves the site |
+| `scripts/` | `make_parity_fixtures.py`: records Python engine output for the Worker parity test |
 | `research/` | Earlier experiments: fine-tuned 7B notebook, RAG CLI (not used by the site) |
 
 ## Credits

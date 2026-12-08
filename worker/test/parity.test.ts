@@ -1,0 +1,39 @@
+// The TypeScript engine must agree with the Python one on every number.
+// Fixtures come from `npm run parity` (scripts/make_parity_fixtures.py).
+import { describe, expect, it } from 'vitest'
+import heroesJson from '../../data/heroes.json'
+import proJson from '../../data/pro_matches.json'
+import parity from './fixtures/parity.json'
+import { buildGameData } from '../src/engine/data'
+import { apply, currentStep, newDraft } from '../src/engine/draft'
+import { heroProfile } from '../src/engine/profile'
+import { suggest } from '../src/engine/scoring'
+import { buildMessages } from '../src/llm/saki'
+
+const data = buildGameData(heroesJson as never, proJson as never)
+
+type Position = { format: string; choices: string[]; suggestions: unknown[]; fact_sheet?: string }
+
+describe('parity with the Python engine', () => {
+  const positions = (parity as { positions: Position[] }).positions
+
+  it('has fixtures', () => expect(positions.length).toBeGreaterThan(100))
+
+  it.each(positions.map((p, i) => [i, p] as const))('position %i: same suggestions and fact sheet', (_, p) => {
+    let state = newDraft(p.format)
+    for (const c of p.choices) state = apply(state, c, data)
+    const sug = suggest(state, data, 15)
+    expect(sug).toEqual(p.suggestions)
+    // toEqual ignores key order; the factor order matters (it's how the UI and LLM list them).
+    const keyOrder = (xs: { factors: Record<string, number> }[]) => xs.map((s) => Object.keys(s.factors))
+    expect(keyOrder(sug)).toEqual(keyOrder(p.suggestions as { factors: Record<string, number> }[]))
+    if (currentStep(state)) {
+      expect(buildMessages(state, sug.slice(0, 8), data)[1].content).toBe(p.fact_sheet)
+    }
+  })
+
+  it('same hero profiles', () => {
+    const profiles = (parity as { profiles: Record<string, unknown> }).profiles
+    for (const [slug, expected] of Object.entries(profiles)) expect(heroProfile(slug, data)).toEqual(expected)
+  })
+})

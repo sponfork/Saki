@@ -73,7 +73,8 @@ def _fills_lane(team: list[str], candidate: str, data: GameData) -> bool:
 def _finish(c: str, factors: dict, evidence: list) -> Suggestion:
     """Drop zero factors (noise for the UI/LLM) and total the rest."""
     factors = {k: v + 0.0 for k, v in factors.items() if v}  # + 0.0 turns -0.0 into 0.0
-    return Suggestion(c, round(sum(factors.values()), 2), factors, evidence)
+    # + 0.0: with no factors, sum() is the int 0; keep the score a float (prints as 0.0).
+    return Suggestion(c, round(sum(factors.values()) + 0.0, 2), factors, evidence)
 
 
 def _meta(state: DraftState, c: str, data: GameData, presence_weight: float, factors: dict, evidence: list):

@@ -1,0 +1,86 @@
+/** heroes.json + pro_matches.json -> lookup tables the engine can query quickly (port of data.py). */
+import { round2 } from './pyround'
+
+export interface Hero {
+  slug: string
+  name: string
+  title: string
+  roles: string[]
+  lanes: string[]
+  win_rate: number // overall ranked win rate, %
+  peak_phase: string | null
+  weak_phase: string | null
+}
+
+export interface ProStats { picks: number; bans: number; wins: number }
+
+export interface GameData {
+  heroes: Map<string, Hero> // in heroes.json order (the engine relies on this order for ties)
+  beats: Map<string, number> // key `${a}|${b}`: pp hero a gains when facing hero b
+  pro: Map<string, ProStats>
+  proGames: number
+  duos: Map<string, [number, number]> // key `${a}|${b}` with a < b: [games, wins] on the same pro team
+}
+
+export const pairKey = (a: string, b: string) => `${a}|${b}`
+
+/** How much a beats b, in pp. 0 when the pair was not measured. */
+export const edge = (d: GameData, a: string, b: string) => d.beats.get(pairKey(a, b)) ?? 0
+
+/** Share of pro games where this hero was picked or banned (0..1). */
+export function presence(d: GameData, slug: string): number {
+  const p = d.pro.get(slug)
+  return p && d.proGames ? (p.picks + p.bans) / d.proGames : 0
+}
+
+type EdgeJson = { slug: string; edge_pp: number }
+type HeroJson = Omit<Hero, 'title' | 'peak_phase' | 'weak_phase'> & {
+  title?: string; peak_phase?: string | null; weak_phase?: string | null
+  countered_by: EdgeJson[]; strong_against: EdgeJson[]
+}
+type TeamJson = { picks: string[]; bans: string[] }
+type GameJson = { winner: string; blue: TeamJson; red: TeamJson }
+
+export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: { games: GameJson[] }): GameData {
+  const heroes = new Map<string, Hero>()
+  for (const h of heroesJson.heroes) {
+    heroes.set(h.slug, {
+      slug: h.slug, name: h.name, title: h.title ?? '', roles: h.roles, lanes: h.lanes,
+      win_rate: h.win_rate, peak_phase: h.peak_phase ?? null, weak_phase: h.weak_phase ?? null,
+    })
+  }
+
+  // A matchup can appear on both heroes' pages; average just in case (same as Python).
+  const seen = new Map<string, number[]>()
+  const add = (k: string, v: number) => { const l = seen.get(k); if (l) l.push(v); else seen.set(k, [v]) }
+  for (const h of heroesJson.heroes) {
+    for (const e of h.countered_by) add(pairKey(e.slug, h.slug), e.edge_pp)
+    for (const e of h.strong_against) add(pairKey(h.slug, e.slug), e.edge_pp)
+  }
+  const beats = new Map<string, number>()
+  for (const [k, v] of seen) beats.set(k, round2(v.reduce((a, b) => a + b, 0) / v.length))
+
+  const pro = new Map<string, ProStats>()
+  const duos = new Map<string, [number, number]>()
+  const games = proJson?.games ?? []
+  const stats = (slug: string) => {
+    let s = pro.get(slug)
+    if (!s) { s = { picks: 0, bans: 0, wins: 0 }; pro.set(slug, s) }
+    return s
+  }
+  for (const g of games) {
+    for (const side of ['blue', 'red'] as const) {
+      const won = g.winner === side ? 1 : 0
+      const team = [...g[side].picks].sort() // plain code-point sort, like Python's sorted()
+      team.forEach((a, i) => {
+        for (const b of team.slice(i + 1)) {
+          const d = duos.get(pairKey(a, b)) ?? [0, 0]
+          duos.set(pairKey(a, b), [d[0] + 1, d[1] + won])
+        }
+      })
+      for (const slug of g[side].picks) { const s = stats(slug); s.picks++; s.wins += won }
+      for (const slug of g[side].bans) stats(slug).bans++
+    }
+  }
+  return { heroes, beats, pro, proGames: games.length, duos }
+}

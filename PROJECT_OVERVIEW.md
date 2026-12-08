@@ -18,7 +18,7 @@ plays through a full pick/ban draft in **Tournament (MPL)** or **Ranked** format
    the engine's facts.
 
 Saki **stores no user data**: no accounts, cookies, analytics or database. The draft lives in the
-browser tab. As with any website, the host (Vercel) keeps standard request logs, and fonts load
+browser tab. As with any website, the host (Cloudflare; Vercel before) keeps standard request logs, and fonts load
 from Google Fonts, so both see a visitor's IP address.
 
 ## 2. Architecture
@@ -35,7 +35,9 @@ from Google Fonts, so both see a visitor's IP address.
              draft.py       draft state = the list of choices; legality checks
              scoring.py     pick/ban scores = sum of named factors + evidence
    llm/      saki.py        fact sheet → Groq LLM → commentary; number guard
-   api/      routes.py      GET /api/heroes, /api/formats · POST /api/draft/suggest, /api/draft/explain
+   api/      routes.py      GET /api/heroes, /api/heroes/{slug}, /api/formats · POST /api/draft/suggest, /api/draft/explain
+                                         │
+ worker/ (Cloudflare Worker, TypeScript): the same engine + API, ported; checked by a parity test
                                          │
  frontend/ (React + Vite + TypeScript)   ▼
    Phase timeline · 5v5 face-off · Saki card · "Why these picks" bars · Lane board · Hero grid
@@ -89,7 +91,8 @@ python -m scraper.mlbbhub --all && python -m scraper.parse          # counters (
 python -m scraper.liquipedia && python -m scraper.liquipedia_parse  # pro games, when a new season ends
 (cd frontend && npm run portraits -- --force)                       # local portraits
 pytest && (cd frontend && npm test)
-git add data && git commit -m "Refresh data for patch X" && git push   # Vercel redeploys
+(cd worker && npm run parity && npm test)                           # TS engine still matches
+git add data worker/test/fixtures && git commit -m "Refresh data for patch X" && git push
 ```
 
 The parser fails loudly if a page's count doesn't match what was parsed, and the data tests fail if
@@ -99,28 +102,46 @@ pages from different scrapes are mixed. To add a Liquipedia tournament, add its 
 **Tests:** run them before pushing code changes. Nothing needs to run on a schedule: the live site has
 no state to check.
 
-## 5. Deployment (Vercel)
+## 5. Deployment (Cloudflare Workers)
 
-Saki runs on **Vercel's free Hobby plan** (non-commercial use), as one project with two **services**
-(`vercel.json`; Services are a Vercel beta):
+Saki is moving from Vercel (whose free Hobby plan is **non-commercial only**) to **Cloudflare
+Workers' free plan**, which allows commercial use (100,000 requests/day). One Worker serves everything:
 
-| Service | Root | Public path | Job |
-|---|---|---|---|
-| `app` | `.` | `/api/*` | FastAPI (entry point `app.py`) |
-| `frontend` | `frontend/` | everything else | Vite build plus portrait download |
+| Path | Served by |
+|---|---|
+| `/api/*` | `worker/src` (TypeScript port of the engine, Saki's prompt and the API) |
+| everything else | `frontend/dist` as static assets; unknown paths like `/hero/aamon` get `index.html` (SPA fallback) |
 
-There are no service bindings, because the browser calls `/api` on the same domain.
+Config: `worker/wrangler.jsonc`. There is no CORS: the site and API share one origin.
 
-**Setting it up from scratch:**
-1. Sign in at https://vercel.com with GitHub. **Add New → Project** → import the repo, keeping the repo root.
-2. Add the environment variable `GROQ_API_KEY` (optionally `GROQ_MODEL`). Never commit keys: all `*.env` files are gitignored.
-3. **Deploy.** After that, every push to `main` redeploys automatically.
+**Two engines, one truth.** The Python engine (`backend/`) stays the reference: the scrapers and
+`pytest` use it, and `scripts/make_parity_fixtures.py` records its output for 168 draft positions
+(both formats, random and top picks, skipped bans) and every hero profile. `worker/test/parity.test.ts`
+checks the TypeScript engine gives the same suggestions, scores, evidence, fact sheets and profiles,
+number for number. `worker/src/engine/pyround.ts` copies Python's rounding and float printing.
+**After changing the engine, WEIGHTS, formats.json or the data: update both engines, run
+`cd worker && npm run parity && npm test`.**
 
-**Troubleshooting:** Project → *Deployments* → *Build Logs* / *Runtime Logs*. "Saki's commentary is off"
-means `GROQ_API_KEY` is missing: add it, then redeploy. "Saki is busy" means the Groq per-minute limit was hit.
+**Local run:** `cd frontend && npm run build`, then `cd worker && npm run dev` (http://localhost:8787).
+For Saki's commentary locally, put `GROQ_API_KEY=...` in `worker/.dev.vars` (gitignored).
 
-A `Dockerfile` is included as a fallback for Docker hosts (e.g. Render). It serves the site and API
-from one container on `$PORT`.
+**First deploy (needs your Cloudflare account):**
+1. `cd worker && npx wrangler login` (opens the browser).
+2. `npx wrangler secret put GROQ_API_KEY` (paste the key when asked; it is stored encrypted, never in git).
+3. `npm run deploy` (downloads portraits, builds the frontend, uploads the Worker). The site appears at
+   `https://saki.<your-subdomain>.workers.dev`. A custom domain can be added in the Cloudflare dashboard.
+4. Later deploys: `npm run deploy` again, or connect the GitHub repo in the dashboard (Workers Builds)
+   to deploy on every push.
+
+**Troubleshooting:** `npx wrangler tail` streams live logs. "Saki's commentary is off" means the
+`GROQ_API_KEY` secret is missing. "Saki is busy" means the Groq per-minute limit was hit.
+
+**Before going commercial, check the data rights:** hero portraits are Moonton's art; mlbbhub's terms
+must allow commercial use of their counter data; Liquipedia data is CC-BY-SA (credit it and share the
+derived data under the same license).
+
+**Vercel (old host):** `vercel.json` still deploys the FastAPI + Vite version until Cloudflare is live;
+then disconnect the repo in Vercel. A `Dockerfile` is kept as a fallback for Docker hosts.
 
 ## 6. Project history
 

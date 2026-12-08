@@ -1,0 +1,135 @@
+/**
+ * Rank candidate heroes for the current draft step. Port of backend/engine/scoring.py:
+ * same WEIGHTS, same factors, same evidence, same numbers (see test/parity.test.ts).
+ * Read the docstring in scoring.py for what each factor means.
+ */
+import { edge, presence, type GameData } from './data'
+import { currentStep, formatOf, heroes, other, remaining, taken, type DraftState } from './draft'
+import type { Side } from './formats'
+import { round2 } from './pyround'
+
+// Keep in sync with WEIGHTS in backend/engine/scoring.py (the parity test will fail if not).
+export const WEIGHTS = {
+  counters: 1.0,
+  countered: 1.0,
+  exposure: 0.5,
+  lane_fill: 3.0,
+  lane_duplicate: -4.0,
+  win_rate: 0.3,
+  pro_presence_pick: 2.0,
+  pro_presence_ban: 4.0,
+  threat: 1.0,
+  enemy_lane: 1.0,
+}
+
+export type Evidence = Record<string, string | number | string[]>
+
+export interface Suggestion {
+  slug: string
+  score: number
+  factors: Record<string, number>
+  evidence: Evidence[]
+}
+
+/** Most distinct lanes these heroes can cover at once (one lane per hero). */
+export function lanesCovered(laneOptions: string[][]): number {
+  const best = (i: number, used: Set<string>): number => {
+    if (i === laneOptions.length) return 0
+    let result = best(i + 1, used)
+    for (const lane of laneOptions[i]) {
+      if (!used.has(lane)) result = Math.max(result, 1 + best(i + 1, new Set([...used, lane])))
+    }
+    return result
+  }
+  return best(0, new Set())
+}
+
+function fillsLane(team: string[], candidate: string, data: GameData): boolean {
+  const options = team.map((h) => data.heroes.get(h)!.lanes)
+  return lanesCovered([...options, data.heroes.get(candidate)!.lanes]) > lanesCovered(options)
+}
+
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
+
+/** Drop zero factors and total the rest (in insertion order, like Python's sum over a dict). */
+function finish(c: string, factors: Record<string, number>, evidence: Evidence[]): Suggestion {
+  const kept: Record<string, number> = {}
+  for (const [k, v] of Object.entries(factors)) if (v) kept[k] = v + 0
+  return { slug: c, score: round2(sum(Object.values(kept))), factors: kept, evidence }
+}
+
+function meta(state: DraftState, c: string, data: GameData, presenceWeight: number, factors: Record<string, number>, evidence: Evidence[]) {
+  const hero = data.heroes.get(c)!
+  factors.meta = round2(WEIGHTS.win_rate * (hero.win_rate - 50) + presenceWeight * formatOf(state).pro_weight * presence(data, c))
+  evidence.push({ type: 'meta', win_rate: hero.win_rate, pro_presence: round2(presence(data, c)), pro_games: data.proGames })
+}
+
+export function scorePick(state: DraftState, side: Side, c: string, data: GameData): Suggestion {
+  const allies = heroes(state, side, 'pick')
+  const enemies = heroes(state, other(side), 'pick')
+  const factors: Record<string, number> = {}
+  const evidence: Evidence[] = []
+
+  let edges = enemies.filter((e) => edge(data, c, e)).map((e) => [e, edge(data, c, e)] as const)
+  factors.counters = round2(WEIGHTS.counters * sum(edges.map(([, x]) => x)))
+  for (const [e, x] of edges) evidence.push({ type: 'counters', hero: e, edge_pp: x })
+
+  edges = enemies.filter((e) => edge(data, e, c)).map((e) => [e, edge(data, e, c)] as const)
+  factors.countered = round2(-WEIGHTS.countered * sum(edges.map(([, x]) => x)))
+  for (const [e, x] of edges) evidence.push({ type: 'countered_by', hero: e, edge_pp: x })
+
+  if (remaining(state, other(side), 'pick') > 0) {
+    const gone = taken(state)
+    let best: string | null = null
+    for (const h of data.heroes.keys()) {
+      if (gone.has(h) || h === c) continue
+      if (best === null || edge(data, h, c) > edge(data, best, c)) best = h // first max wins, like Python's max()
+    }
+    if (best && edge(data, best, c)) {
+      factors.exposure = round2(-WEIGHTS.exposure * edge(data, best, c))
+      evidence.push({ type: 'open_counter', hero: best, edge_pp: edge(data, best, c) })
+    }
+  }
+
+  if (fillsLane(allies, c, data)) {
+    factors.lane = WEIGHTS.lane_fill
+    evidence.push({ type: 'fills_lane', lanes: [...data.heroes.get(c)!.lanes] })
+  } else {
+    factors.lane = WEIGHTS.lane_duplicate
+    evidence.push({ type: 'lane_taken', lanes: [...data.heroes.get(c)!.lanes] })
+  }
+
+  meta(state, c, data, WEIGHTS.pro_presence_pick, factors, evidence)
+  return finish(c, factors, evidence)
+}
+
+export function scoreBan(state: DraftState, side: Side, c: string, data: GameData): Suggestion {
+  const allies = heroes(state, side, 'pick')
+  const enemies = heroes(state, other(side), 'pick')
+  const factors: Record<string, number> = {}
+  const evidence: Evidence[] = []
+
+  const edges = allies.filter((a) => edge(data, c, a)).map((a) => [a, edge(data, c, a)] as const)
+  factors.threat = round2(WEIGHTS.threat * sum(edges.map(([, x]) => x)))
+  for (const [a, x] of edges) evidence.push({ type: 'threatens', hero: a, edge_pp: x })
+
+  if (enemies.length && fillsLane(enemies, c, data)) {
+    factors.enemy_lane = WEIGHTS.enemy_lane
+    evidence.push({ type: 'enemy_needs_lane', lanes: [...data.heroes.get(c)!.lanes] })
+  }
+
+  meta(state, c, data, WEIGHTS.pro_presence_ban, factors, evidence)
+  return finish(c, factors, evidence)
+}
+
+/** Top-n suggestions for whoever acts at the current step ([] if the draft is over). */
+export function suggest(state: DraftState, data: GameData, n = 5): Suggestion[] {
+  const step = currentStep(state)
+  if (!step) return []
+  const score = step.action === 'pick' ? scorePick : scoreBan
+  const gone = taken(state)
+  const ranked = [...data.heroes.keys()].filter((h) => !gone.has(h)).map((c) => score(state, step.side, c, data))
+  // Higher score first; slug breaks ties (code-point order, like Python) -> deterministic.
+  ranked.sort((a, b) => b.score - a.score || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0))
+  return ranked.slice(0, n)
+}

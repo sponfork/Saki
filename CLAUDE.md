@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coach. Live at https://saki-mocha.vercel.app. See `PROJECT_OVERVIEW.md` for architecture, decisions, data sources and maintenance, and keep it updated when decisions change.
+Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coach. Live at https://saki-mocha.vercel.app (moving to Cloudflare Workers). See `PROJECT_OVERVIEW.md` for architecture, decisions, data sources and maintenance, and keep it updated when decisions change.
 
 ## Working with the owner
 - The owner is **learning**. Explain each change: what it does, why, and any concept that may be new. Work in small steps rather than big drops.
@@ -15,6 +15,7 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 - Every suggestion's `factors` must add up to its `score`, and each factor needs `evidence` behind it. That evidence is the only thing the LLM gets to explain.
 - Tune scoring through `WEIGHTS` in `scoring.py` (keep its docstring in sync) and per-format `pro_weight` in `formats.json`. Pro data is MPL-only, so Ranked uses a low `pro_weight`.
 - Engine functions are pure (draft state in, ranked suggestions + score breakdown out) and have unit tests.
+- The engine exists twice: Python (`backend/`, the reference) and its TypeScript port (`worker/src/`, what Cloudflare runs). Change both together, then `cd worker && npm run parity && npm test` (the parity test compares every number).
 - Secrets live only in `.env` (`GROQ_API_KEY`, `GROQ_MODEL`, `ALLOWED_ORIGINS`). All `*.env` files are gitignored. Keep `.env.example` in sync. Never print the key.
 - Groq free tier allows about 1000 output tokens/min (~7 Saki answers/min for the whole site). Saki's LLM commentary is **on demand only** (ASK SAKI button), and answers are cached per draft position. Never auto-call `/draft/explain`. The headline on Saki's card comes from the engine, not the LLM.
 - `/draft/explain` re-runs the engine on the server and never trusts suggestions sent by the client. LLM tests use a fake explainer and must not call Groq.
@@ -33,6 +34,9 @@ frontend/     React + Vite + TypeScript: src/api.ts (types mirror backend schema
               lanes.ts, evidence.ts (pure, tested in logic.test.ts), components/*, styles.css (theme variables)
               public/portraits/<slug>.jpg (optional; falls back to initials), from scripts/fetch-portraits.mjs
 tests/        pytest; fixtures/ holds sample raw pages so tests run without data/raw/
+worker/       Cloudflare Worker (TypeScript): src/engine/* + src/llm/saki.ts + src/api.ts = port of backend/;
+              src/index.ts serves /api and frontend/dist; wrangler.jsonc; test/ (vitest, parity.test.ts)
+scripts/      make_parity_fixtures.py: records Python engine output to worker/test/fixtures/parity.json
 ```
 File paths go through `scraper/paths.py`. Never use bare relative filenames.
 
@@ -44,8 +48,9 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Hero portraits (Moonton art, gitignored, never commit): `cd frontend && npm run portraits` (`-- --force` after a patch)
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
-- Tests: `pytest` and `cd frontend && npm test`. Run both before pushing code changes.
-- Deploy: **Vercel** (Hobby), **services mode** (`vercel.json`): service `app` = FastAPI (root `.`, entrypoint `app.py`), public at `/api/*`; service `frontend` = Vite (root `frontend/`, builds portraits + site), public at `/*`. No bindings: no service calls another server-side, and the browser uses relative `/api` URLs. `requirements.txt` = server deps only (Vercel installs it; keep Playwright/pytest in `requirements-dev.txt`). `Dockerfile` = fallback for Docker hosts. Guide: PROJECT_OVERVIEW.md → Deployment
+- Tests: `pytest`, `cd frontend && npm test` and `cd worker && npm test`. Run all three before pushing code changes.
+- Deploy (new): **Cloudflare Workers** free plan: `cd worker && npm run deploy` (secret: `npx wrangler secret put GROQ_API_KEY`; local secrets in `worker/.dev.vars`, gitignored). Guide: PROJECT_OVERVIEW.md → Deployment
+- Deploy (old, until Cloudflare is live): **Vercel** (Hobby), **services mode** (`vercel.json`): service `app` = FastAPI (root `.`, entrypoint `app.py`), public at `/api/*`; service `frontend` = Vite (root `frontend/`, builds portraits + site), public at `/*`. No bindings: no service calls another server-side, and the browser uses relative `/api` URLs. `requirements.txt` = server deps only (Vercel installs it; keep Playwright/pytest in `requirements-dev.txt`). `Dockerfile` = fallback for Docker hosts. Guide: PROJECT_OVERVIEW.md → Deployment
 - Backend: `uvicorn backend.main:app --reload`, with docs at http://127.0.0.1:8000/docs
 - Frontend dev: run the backend on :8000, then `cd frontend && npm run dev` (Vite proxies /api)
 - Frontend tests/build: `cd frontend && npm test && npm run build`. A built `frontend/dist` is served by FastAPI at `/`
