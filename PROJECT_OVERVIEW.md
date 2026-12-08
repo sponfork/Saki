@@ -1,6 +1,6 @@
 # Saki: Project Overview
 
-Live site: **https://saki-mocha.vercel.app** · Status: **v2, deployed** (November 2026)
+Live site: **https://saki.melodysoftware.workers.dev** (Cloudflare Workers, since December 2026) · old Vercel copy: https://saki-mocha.vercel.app
 
 This document explains what Saki is, how it is built, why it is built that way, and how to
 maintain it. For a quick start, see `README.md`. For contributor rules, see `CLAUDE.md`.
@@ -104,7 +104,7 @@ no state to check.
 
 ## 5. Deployment (Cloudflare Workers)
 
-Saki is moving from Vercel (whose free Hobby plan is **non-commercial only**) to **Cloudflare
+Saki moved from Vercel (whose free Hobby plan is **non-commercial only**) to **Cloudflare
 Workers' free plan**, which allows commercial use (100,000 requests/day). One Worker serves everything:
 
 | Path | Served by |

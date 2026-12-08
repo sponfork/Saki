@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coach. Live at https://saki-mocha.vercel.app (moving to Cloudflare Workers). See `PROJECT_OVERVIEW.md` for architecture, decisions, data sources and maintenance, and keep it updated when decisions change.
+Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coach. Live at https://saki.melodysoftware.workers.dev (Cloudflare Workers; the old Vercel copy is https://saki-mocha.vercel.app). See `PROJECT_OVERVIEW.md` for architecture, decisions, data sources and maintenance, and keep it updated when decisions change.
 
 ## Working with the owner
 - The owner is **learning**. Explain each change: what it does, why, and any concept that may be new. Work in small steps rather than big drops.
