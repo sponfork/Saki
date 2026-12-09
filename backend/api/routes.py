@@ -38,7 +38,7 @@ def _replay(body: DraftIn, data: GameData) -> DraftState:
     return state
 
 
-def _suggest_out(state: DraftState, data: GameData, n: int) -> SuggestOut:
+def _suggest_out(state: DraftState, data: GameData, n: int, lane: str | None = None) -> SuggestOut:
     step = current_step(state)
     return SuggestOut(
         format=state.format_id,
@@ -47,7 +47,7 @@ def _suggest_out(state: DraftState, data: GameData, n: int) -> SuggestOut:
                      simultaneous=step.simultaneous) if step else None,
         suggestions=[SuggestionOut(slug=s.slug, name=data.heroes[s.slug].name, score=s.score,
                                    factors=s.factors, evidence=s.evidence)
-                     for s in suggest(state, data, n)],
+                     for s in suggest(state, data, n, lane)],
     )
 
 
@@ -80,7 +80,7 @@ def formats():
 
 @router.post("/draft/suggest", response_model=SuggestOut)
 def draft_suggest(body: DraftIn, data: GameData = Depends(get_data)):
-    return _suggest_out(_replay(body, data), data, body.n)
+    return _suggest_out(_replay(body, data), data, body.n, body.lane)
 
 
 @router.post("/draft/explain", response_model=ExplainOut)
@@ -91,10 +91,10 @@ def draft_explain(body: DraftIn, data: GameData = Depends(get_data),
     state = _replay(body, data)
     if state.done:
         raise HTTPException(status_code=422, detail="draft is complete; nothing to explain")
-    out = _suggest_out(state, data, min(body.n, 5))  # Saki talks about the top few only
+    out = _suggest_out(state, data, min(body.n, 5), body.lane)  # Saki talks about the top few only
     # Rebuild Suggestion objects from the engine (never from the request) for the prompt.
-    messages = build_messages(state, suggest(state, data, len(out.suggestions)), data)
-    key = (state.format_id, state.choices)
+    messages = build_messages(state, suggest(state, data, len(out.suggestions), body.lane), data, body.lane)
+    key = (state.format_id, state.choices, body.lane)  # each lane filter gets its own answer
     if key in _EXPLAIN_CACHE:
         _EXPLAIN_CACHE.move_to_end(key)
         return ExplainOut(**out.model_dump(), explanation=_EXPLAIN_CACHE[key], model=get_settings().groq_model)

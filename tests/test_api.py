@@ -58,6 +58,15 @@ def test_suggest_first_step(client):
     assert top["score"] == pytest.approx(sum(top["factors"].values()), abs=0.01)
 
 
+def test_suggest_by_lane(client):
+    heroes = {h["slug"]: h for h in client.get("/api/heroes").json()}
+    r = client.post("/api/draft/suggest", json={"choices": [], "n": 10, "lane": "Jungle"})
+    assert r.status_code == 200
+    assert all("Jungle" in heroes[s["slug"]]["lanes"] for s in r.json()["suggestions"])
+    assert client.post("/api/draft/suggest", json={"lane": None}).status_code == 200  # null = any lane
+    assert client.post("/api/draft/suggest", json={"lane": "Top"}).status_code == 422
+
+
 def test_suggest_rejects_illegal_draft(client):
     r = client.post("/api/draft/suggest", json={"format": "mpl", "choices": ["masha", "masha"]})
     assert r.status_code == 422
@@ -160,6 +169,9 @@ def test_explain_is_cached_per_position(client):
     assert len(calls) == 1
     client.post("/api/draft/explain", json={"choices": ["masha", "freya"]})
     assert len(calls) == 2  # a new position asks again
+    client.post("/api/draft/explain", json={"choices": ["masha", "freya"], "lane": "Gold"})
+    assert len(calls) == 3  # same position, different lane: a different answer
+    assert "Gold lane options only" in calls[-1][-1]["content"]
 
 
 def test_rate_limit_is_429(client):

@@ -12,7 +12,7 @@ import { buildMessages } from '../src/llm/saki'
 
 const data = buildGameData(heroesJson as never, proJson as never)
 
-type Position = { format: string; choices: string[]; suggestions: unknown[]; fact_sheet?: string }
+type Position = { format: string; choices: string[]; suggestions: unknown[]; fact_sheet?: string; lane?: string }
 
 describe('parity with the Python engine', () => {
   const positions = (parity as { positions: Position[] }).positions
@@ -22,13 +22,13 @@ describe('parity with the Python engine', () => {
   it.each(positions.map((p, i) => [i, p] as const))('position %i: same suggestions and fact sheet', (_, p) => {
     let state = newDraft(p.format)
     for (const c of p.choices) state = apply(state, c, data)
-    const sug = suggest(state, data, 15)
+    const sug = suggest(state, data, 15, p.lane ?? null)
     expect(sug).toEqual(p.suggestions)
     // toEqual ignores key order; the factor order matters (it's how the UI and LLM list them).
     const keyOrder = (xs: { factors: Record<string, number> }[]) => xs.map((s) => Object.keys(s.factors))
     expect(keyOrder(sug)).toEqual(keyOrder(p.suggestions as { factors: Record<string, number> }[]))
     if (currentStep(state)) {
-      expect(buildMessages(state, sug.slice(0, 8), data)[1].content).toBe(p.fact_sheet)
+      expect(buildMessages(state, sug.slice(0, 8), data, p.lane ?? null)[1].content).toBe(p.fact_sheet)
     }
   })
 

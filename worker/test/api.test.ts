@@ -50,6 +50,16 @@ describe('api', () => {
     expect((await post('/draft/suggest', { choices: 'x' })).status).toBe(422)
   })
 
+  it('suggest by lane', async () => {
+    const lanes = new Map(heroesJson.heroes.map((h) => [h.slug, h.lanes]))
+    const res = await post('/draft/suggest', { choices: [], n: 10, lane: 'Jungle' })
+    const body = (await res.json()) as { suggestions: { slug: string }[] }
+    for (const s of body.suggestions) expect(lanes.get(s.slug)).toContain('Jungle')
+    expect((await post('/draft/suggest', { lane: null })).status).toBe(200) // null = any lane
+    expect((await post('/draft/suggest', { lane: 'Top' })).status).toBe(422)
+    expect((await post('/draft/suggest', { lane: 3 })).status).toBe(422)
+  })
+
   it('rejects bodies FastAPI would reject, and odd requests', async () => {
     const raw = (body: string, type = 'application/json') =>
       handleApi(new Request('http://x/api/draft/suggest', { method: 'POST', body, headers: { 'Content-Type': type } }), deps())
@@ -78,6 +88,9 @@ describe('api', () => {
     for (const s of body.suggestions) expect(fake.calls[0][1].content).toContain(`${s.name} (score`)
     await post('/draft/explain', { format: 'mpl', choices: [] }, d)
     expect(fake.calls).toHaveLength(1) // second answer came from the cache
+    await post('/draft/explain', { format: 'mpl', choices: [], lane: 'Gold' }, d)
+    expect(fake.calls).toHaveLength(2) // same position, different lane: a different answer
+    expect(fake.calls[1][1].content).toContain('Gold lane options only')
   })
 
   it('explain hides enemy bans during blind ranked bans', async () => {

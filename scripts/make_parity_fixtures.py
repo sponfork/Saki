@@ -9,7 +9,7 @@ Re-run after changing the engine, WEIGHTS, formats.json or the data files, then 
 import json
 import random
 
-from backend.engine import SKIP, FORMATS, apply, current_step, hero_profile, load_game_data, new_draft, suggest
+from backend.engine import SKIP, FORMATS, LANES, apply, current_step, hero_profile, load_game_data, new_draft, suggest
 from backend.llm.saki import build_messages
 from scraper.paths import ROOT
 
@@ -61,6 +61,20 @@ def main():
             entry = {"format": fid, "choices": list(state.choices), "suggestions": [suggestion_dict(s) for s in sug]}
             if current_step(state) is not None:
                 entry["fact_sheet"] = build_messages(state, sug[:SHEET_N], data)[-1]["content"]
+            positions.append(entry)
+
+    # Lane filter: every lane, at a few points of each draft (start, mid, late).
+    lane_positions = [p for p in positions if p["choices"] and len(p["choices"]) % 7 == 0][:12]
+    for p in lane_positions + [{"format": fid, "choices": []} for fid in FORMATS]:
+        state = new_draft(p["format"])
+        for c in p["choices"]:
+            state = apply(state, c, data)
+        for lane in LANES:
+            sug = suggest(state, data, N, lane=lane)
+            entry = {"format": p["format"], "choices": list(state.choices), "lane": lane,
+                     "suggestions": [suggestion_dict(s) for s in sug]}
+            if current_step(state) is not None:
+                entry["fact_sheet"] = build_messages(state, sug[:SHEET_N], data, lane)[-1]["content"]
             positions.append(entry)
 
     profiles = {slug: hero_profile(slug, data) for slug in data.heroes}

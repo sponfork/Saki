@@ -51,7 +51,7 @@ function evidenceLine(e: Evidence, data: GameData): string | null {
   }
 }
 
-export function buildMessages(state: DraftState, suggestions: Suggestion[], data: GameData): Message[] {
+export function buildMessages(state: DraftState, suggestions: Suggestion[], data: GameData, lane: string | null = null): Message[] {
   const step = currentStep(state)
   if (!step) throw new Error('draft is complete; nothing to explain')
   const us = step.side
@@ -66,6 +66,7 @@ export function buildMessages(state: DraftState, suggestions: Suggestion[], data
   // Ranked bans are blind: don't let Saki talk about enemy bans we couldn't see yet.
   if (!step.simultaneous) lines.push(`Enemy bans: ${names(heroes(state, them, 'ban'), data)}`)
   lines.push('')
+  if (lane) lines.push(`The user asked for ${lane} lane options only.`)
   lines.push(`Engine's top ${step.action} options (higher score = better):`)
   suggestions.forEach((s, i) => {
     const facts = s.evidence.map((e) => evidenceLine(e, data)).filter((x): x is string => x !== null)

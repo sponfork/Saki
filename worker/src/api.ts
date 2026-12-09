@@ -7,7 +7,7 @@ import { type GameData } from './engine/data'
 import { apply, currentStep, DraftError, isDone, newDraft, type DraftState } from './engine/draft'
 import { FORMATS } from './engine/formats'
 import { heroProfile } from './engine/profile'
-import { suggest, type Suggestion } from './engine/scoring'
+import { LANES, suggest, type Suggestion } from './engine/scoring'
 import { buildMessages, explain, LLMBusy, type Explainer } from './llm/saki'
 
 export interface Deps {
@@ -30,18 +30,22 @@ class HttpError extends Error {
 const MAX_BODY_BYTES = 16 * 1024 // a full draft is well under 1 KB
 
 /** Same rules as DraftIn in backend/api/schemas.py. */
-function parseDraftIn(body: unknown): { format: string; choices: string[]; n: number } {
+function parseDraftIn(body: unknown): { format: string; choices: string[]; n: number; lane: string | null } {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new HttpError(422, 'body must be a JSON object')
   const b = body as Record<string, unknown>
   // A missing field gets its default; a field sent as null is an error (as in FastAPI).
   const format = 'format' in b ? b.format : 'mpl'
   const choices = 'choices' in b ? b.choices : []
   const n = 'n' in b ? b.n : 5
+  const lane = 'lane' in b ? b.lane : null // null is allowed here: it means any lane
   if (typeof format !== 'string') throw new HttpError(422, 'format must be a string')
   if (!Array.isArray(choices) || choices.some((c) => typeof c !== 'string')) throw new HttpError(422, 'choices must be a list of strings')
   if (choices.length > 40) throw new HttpError(422, 'choices can have at most 40 items')
   if (typeof n !== 'number' || !Number.isInteger(n) || n < 1 || n > 20) throw new HttpError(422, 'n must be a whole number from 1 to 20')
-  return { format, choices: choices as string[], n }
+  if (lane !== null && !(typeof lane === 'string' && (LANES as readonly string[]).includes(lane))) {
+    throw new HttpError(422, `lane must be one of ${LANES.join(', ')} (or null)`)
+  }
+  return { format, choices: choices as string[], n, lane: lane as string | null }
 }
 
 /** Rebuild the draft from the list of choices, checking every move is legal. */
@@ -129,7 +133,7 @@ async function route(request: Request, deps: Deps): Promise<Response> {
     if (method === 'POST' && path === '/draft/suggest') {
       const body = parseDraftIn(await readJson(request))
       const state = replay(body.format, body.choices, data)
-      return json(suggestOut(state, data, suggest(state, data, body.n)))
+      return json(suggestOut(state, data, suggest(state, data, body.n, body.lane)))
     }
 
     if (method === 'POST' && path === '/draft/explain') {
@@ -139,10 +143,10 @@ async function route(request: Request, deps: Deps): Promise<Response> {
       if (isDone(state)) return fail(422, 'draft is complete; nothing to explain')
       // Suggestions come from the engine (never from the request). Scored once: CPU time is
       // limited on Cloudflare's free plan. Saki talks about the top few only.
-      const suggestions = suggest(state, data, Math.min(body.n, 5))
+      const suggestions = suggest(state, data, Math.min(body.n, 5), body.lane)
       const out = suggestOut(state, data, suggestions)
-      const messages = buildMessages(state, suggestions, data)
-      const key = JSON.stringify([state.formatId, state.choices])
+      const messages = buildMessages(state, suggestions, data, body.lane)
+      const key = JSON.stringify([state.formatId, state.choices, body.lane]) // each lane filter gets its own answer
       let text = deps.cache.get(key)
       if (text === undefined) {
         try {

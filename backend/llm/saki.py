@@ -61,7 +61,8 @@ def _evidence_line(e: dict, data: GameData) -> str | None:
     return None
 
 
-def build_messages(state: DraftState, suggestions: list[Suggestion], data: GameData) -> list[dict]:
+def build_messages(state: DraftState, suggestions: list[Suggestion], data: GameData,
+                   lane: str | None = None) -> list[dict]:
     step = current_step(state)
     if step is None:
         raise ValueError("draft is complete; nothing to explain")
@@ -78,6 +79,8 @@ def build_messages(state: DraftState, suggestions: list[Suggestion], data: GameD
     if not step.simultaneous:
         lines.append(f"Enemy bans: {_names(state.heroes(them, 'ban'), data)}")
     lines.append("")
+    if lane:
+        lines.append(f"The user asked for {lane} lane options only.")
     lines.append(f"Engine's top {step.action} options (higher score = better):")
     for i, s in enumerate(suggestions, 1):
         facts = [x for e in s.evidence if (x := _evidence_line(e, data))]

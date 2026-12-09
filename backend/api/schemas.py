@@ -1,5 +1,7 @@
 """Request/response shapes. FastAPI validates incoming JSON against these and
 uses them to generate the interactive docs at /docs."""
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -8,6 +10,8 @@ class DraftIn(BaseModel):
     choices: list[str] = Field(default_factory=list, max_length=40,
                                description='hero slug chosen at each completed step, in order; "skip" for a skipped ban')
     n: int = Field(5, ge=1, le=20, description="how many suggestions to return")
+    lane: Literal["EXP", "Jungle", "Mid", "Gold", "Roam"] | None = Field(
+        None, description="only suggest heroes who can play this lane (null = any lane)")
 
 
 class StepOut(BaseModel):
