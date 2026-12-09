@@ -11,7 +11,7 @@ export function NotFound() {
       <main className="hero-page">
         <h1 className="page-title" tabIndex={-1}>PAGE NOT FOUND</h1>
         <p className="muted">There's nothing at this address.</p>
-        <p><Link to="/">Go to the draft board</Link> or <Link to="/heroes">browse heroes</Link>.</p>
+        <p><Link to="/draft">Go to the draft board</Link> or <Link to="/heroes">browse heroes</Link>.</p>
       </main>
       <SiteFooter />
     </div>

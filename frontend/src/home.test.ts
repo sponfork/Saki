@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest'
+import formats from '../../backend/engine/formats.json'
+import heroes from '../../data/heroes.json'
+import pro from '../../data/pro_matches.json'
+import { EXAMPLE, exampleScore, FORMAT_COUNT, HERO_COUNT, PRO_GAMES } from './home'
+
+describe('homepage facts', () => {
+  it('matches the committed pro data', () => {
+    expect(pro.games.length).toBe(PRO_GAMES)
+    expect(heroes.heroes.length).toBe(HERO_COUNT)
+    expect(Object.keys(formats).length).toBe(FORMAT_COUNT)
+  })
+
+  it('example draft uses real heroes and a real MPL turn order', () => {
+    const slugs = new Set(heroes.heroes.map((h) => h.slug))
+    for (const s of [...EXAMPLE.blue, ...EXAMPLE.red, EXAMPLE.pick]) expect(slugs.has(s)).toBe(true)
+    const mpl = formats.mpl
+    expect(mpl.steps.length).toBe(EXAMPLE.total)
+    expect(mpl.steps.slice(0, EXAMPLE.done.length).map((s) => s.side[0])).toEqual(EXAMPLE.done)
+    expect(mpl.steps[EXAMPLE.done.length].side).toBe('blue') // blue is on the clock
+  })
+
+  it('example factors add up to the score, with lane at its flat value', () => {
+    expect(exampleScore()).toBe(7.2)
+    expect(EXAMPLE.factors.lane).toBe(3.0)
+  })
+})

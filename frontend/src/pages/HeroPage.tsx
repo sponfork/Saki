@@ -98,7 +98,7 @@ export function HeroPage() {
                 ) : <p className="muted">Not picked together with any hero in 2+ MPL games yet.</p>}
               </div>
             </section>
-            <Link to="/" className="btn btn-ghost cut-sm draft-cta">OPEN THE DRAFT BOARD</Link>
+            <Link to="/draft" className="btn btn-ghost cut-sm draft-cta">OPEN THE DRAFT BOARD</Link>
           </>
         )}
       </main>
