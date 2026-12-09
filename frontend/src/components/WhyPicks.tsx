@@ -2,6 +2,7 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import type { Step, Suggestion } from '../api'
 import { evidenceLine, splitFactors, type NameOf } from '../evidence'
+import { LANES, type Lane } from '../lanes'
 import { Portrait } from './Portrait'
 
 const PX_PER_POINT = 16
@@ -18,6 +19,8 @@ interface Props {
   nameOf: NameOf
   onPick: (slug: string) => void
   stale: boolean // these rows are for the previous move; the new ones are loading
+  lane: Lane | null // only heroes who can play this lane (null = any)
+  onLane: (lane: Lane | null) => void
 }
 
 /** A score bar segment that grows from the zero line (scaleX, never width: no layout work). */
@@ -33,7 +36,7 @@ function Seg({ className, width, delay }: { className: string; width: number; de
   )
 }
 
-export function WhyPicks({ step, suggestions, nameOf, onPick, stale }: Props) {
+export function WhyPicks({ step, suggestions, nameOf, onPick, stale, lane, onLane }: Props) {
   const verb = step?.action === 'ban' ? 'ban' : 'pick'
   return (
     <article className={`panel cut why ${stale ? 'is-stale' : ''}`} aria-label="Why these picks" aria-busy={stale} data-side={step?.side}>
@@ -41,6 +44,17 @@ export function WhyPicks({ step, suggestions, nameOf, onPick, stale }: Props) {
         <h2 className="panel-title">WHY THESE {step?.action === 'ban' ? 'BANS' : 'PICKS'}</h2>
         <span className="muted small">tap a row to {verb}</span>
       </div>
+      {/* Lane filter: the engine ranks only heroes who can play the chosen lane. */}
+      <div className="lane-filter" role="group" aria-label="Suggest heroes for lane">
+        {([null, ...LANES] as (Lane | null)[]).map((l) => (
+          <button key={l ?? 'any'} type="button" aria-pressed={l === lane} className={`chip cut-sm ${l === lane ? 'chip-on' : ''}`} onClick={() => onLane(l)}>
+            {(l ?? 'Any').toUpperCase()}
+          </button>
+        ))}
+      </div>
+      {!stale && step && lane && suggestions.length === 0 && (
+        <p className="muted small">No {lane} heroes left to {verb}.</p>
+      )}
       <AnimatePresence initial={false} mode="popLayout">
         {suggestions.slice(0, 3).map((s, i) => {
           const { gains, risks } = splitFactors(s)

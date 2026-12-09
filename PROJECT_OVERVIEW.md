@@ -69,6 +69,9 @@ Edges are win-rate percentage points ("pp") gained in a matchup, typically 1.5 t
   dual-lane heroes count for either lane) · `meta` (+0.3 per % ranked win rate above 50, + pro presence).
 - **Ban**: `threat` (+Σ how much c beats S's picks) · `enemy_lane` (+1 if the enemy still needs c's
   lane) · `meta` (with pro presence weighted higher).
+- **Lane filter**: `suggest(..., lane="Jungle")` (API: `"lane"` in the request body; UI: the lane chips
+  in "Why these picks") ranks only heroes who can play that lane. It never changes a score, it only
+  narrows the list. ASK SAKI sends the lane too, and the server caches one answer per position + lane.
 
 The weights in `WEIGHTS` are a tuned first guess. Change them by playing drafts and comparing.
 

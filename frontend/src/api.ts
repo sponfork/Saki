@@ -107,8 +107,9 @@ export const getHero = (slug: string, signal?: AbortSignal) =>
   call<HeroProfile>(`/heroes/${encodeURIComponent(slug)}`, { signal })
 export const getFormats = () => call<DraftFormat[]>('/formats')
 
-export const suggest = (format: string, choices: string[], n: number, signal?: AbortSignal) =>
-  call<SuggestOut>('/draft/suggest', post({ format, choices, n }, signal))
+// lane: only suggest heroes who can play it (null = any lane). The server re-runs the engine.
+export const suggest = (format: string, choices: string[], n: number, lane: string | null, signal?: AbortSignal) =>
+  call<SuggestOut>('/draft/suggest', post({ format, choices, n, lane }, signal))
 
-export const explain = (format: string, choices: string[], signal?: AbortSignal) =>
-  call<ExplainOut>('/draft/explain', post({ format, choices, n: 3 }, signal))
+export const explain = (format: string, choices: string[], lane: string | null, signal?: AbortSignal) =>
+  call<ExplainOut>('/draft/explain', post({ format, choices, n: 3, lane }, signal))

@@ -12,6 +12,7 @@ import { WhyPicks } from './components/WhyPicks'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
 import { banPhaseEnd, SKIP } from './draft'
+import type { Lane } from './lanes'
 
 const NO_COMMENTARY: Commentary = { text: null, loading: false, error: null }
 
@@ -22,6 +23,8 @@ export default function App() {
   // The whole draft is this list: the hero chosen at each step, in order.
   const [choices, setChoices] = useState<string[]>([])
   const [result, setResult] = useState<SuggestOut | null>(null)
+  const [lane, setLane] = useState<Lane | null>(null) // lane filter for suggestions (null = any)
+  const [resultLane, setResultLane] = useState<Lane | null>(null) // the filter `result` was made with
   const [commentary, setCommentary] = useState<Commentary>(NO_COMMENTARY)
   const [error, setError] = useState<string | null>(null)
   const sakiOffline = useRef(false) // no API key on the server: stop offering
@@ -43,9 +46,10 @@ export default function App() {
     const ctrl = new AbortController()
     askCtrl.current?.abort()
     setCommentary(NO_COMMENTARY)
-    suggest(formatId, choices, 5, ctrl.signal)
+    suggest(formatId, choices, 5, lane, ctrl.signal)
       .then((r) => {
         setResult(r)
+        setResultLane(lane)
         setError(null)
       })
       .catch((err) => {
@@ -58,7 +62,7 @@ export default function App() {
         }
       })
     return () => ctrl.abort()
-  }, [formatId, choices])
+  }, [formatId, choices, lane])
 
   // Saki's LLM commentary is on demand: the free Groq tier allows only ~7 answers a minute
   // for the whole site, so we never call it automatically. The server caches answers too.
@@ -67,7 +71,7 @@ export default function App() {
     const ctrl = new AbortController()
     askCtrl.current = ctrl
     setCommentary({ text: null, loading: true, error: null })
-    explain(formatId, choices, ctrl.signal).then(
+    explain(formatId, choices, lane, ctrl.signal).then(
       (e) => setCommentary({ text: e.explanation, loading: false, error: null }),
       (err) => {
         if (ctrl.signal.aborted) return
@@ -81,8 +85,9 @@ export default function App() {
   const heroMap = useMemo(() => new Map(heroes.map((h) => [h.slug, h])), [heroes])
   const nameOf = useCallback((slug: string) => heroMap.get(slug)?.name ?? slug, [heroMap])
 
-  // Waiting for the engine's answer to the latest move (the old answer is for another step).
-  const loading = !result || (!result.done && result.step?.index !== choices.length)
+  // Waiting for the engine's answer to the latest move or lane filter (the old answer is for
+  // another step, or another lane).
+  const loading = !result || (!result.done && (result.step?.index !== choices.length || resultLane !== lane))
   // While loading, Saki's card and the why-rows keep showing the previous answer, dimmed and
   // not clickable, instead of flashing empty. Anything that acts uses only fresh data.
   const step = result?.step ?? null
@@ -165,7 +170,7 @@ export default function App() {
               onAsk={askSaki}
               canAsk={!sakiOffline.current}
             />
-            <WhyPicks step={step} suggestions={shown} nameOf={nameOf} onPick={choose} stale={loading} />
+            <WhyPicks step={step} suggestions={shown} nameOf={nameOf} onPick={choose} stale={loading} lane={lane} onLane={setLane} />
             <LaneBoard format={format} choices={choices} step={step} top={top} heroes={heroMap} />
           </section>
           <HeroGrid heroes={heroes} taken={taken} ranks={ranks} threat={threat} disabled={!!result?.done} onPick={choose} />
