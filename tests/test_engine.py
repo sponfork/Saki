@@ -106,6 +106,17 @@ def test_duplicate_lane_penalised(toy):
     assert score_pick(s, "red", "gold", toy).factors["lane"] > 0      # new lane
 
 
+def test_lane_filter(toy):
+    s = new_draft("mpl")
+    # Only heroes who can play EXP, and the two-lane "flex" counts.
+    assert {x.slug for x in suggest(s, toy, 10, lane="EXP")} == {"killer", "flex"}
+    # Filtering never changes a hero's score, it only narrows the list.
+    every = {x.slug: x.score for x in suggest(s, toy, 10)}
+    assert all(every[x.slug] == x.score for x in suggest(s, toy, 10, lane="Jungle"))
+    with pytest.raises(ValueError):
+        suggest(s, toy, 5, lane="Top")
+
+
 # --- real data smoke test --------------------------------------------------
 
 def test_full_auto_draft_on_real_data():

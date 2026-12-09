@@ -3,7 +3,7 @@ import { buildGameData } from '../src/engine/data'
 import { apply, currentStep, DraftError, heroes, newDraft, SKIP, taken } from '../src/engine/draft'
 import { FORMATS } from '../src/engine/formats'
 import { round2, roundHalfEven, pyFloat } from '../src/engine/pyround'
-import { lanesCovered, scorePick } from '../src/engine/scoring'
+import { lanesCovered, scorePick, suggest } from '../src/engine/scoring'
 import { unknownNumbers } from '../src/llm/saki'
 
 const hero = (slug: string, lanes: string[], counteredBy: [string, number][] = []) => ({
@@ -66,6 +66,14 @@ describe('scoring', () => {
     const killer = scorePick(s, 'red', 'killer', toy)
     expect(killer.factors.counters).toBe(4)
     expect(Object.values(killer.factors).reduce((a, b) => a + b, 0)).toBeCloseTo(killer.score, 5)
+  })
+
+  it('filters by lane without changing scores', () => {
+    const s = newDraft('mpl')
+    expect(new Set(suggest(s, toy, 10, 'EXP').map((x) => x.slug))).toEqual(new Set(['killer', 'flex']))
+    const every = new Map(suggest(s, toy, 10).map((x) => [x.slug, x.score]))
+    for (const x of suggest(s, toy, 10, 'Jungle')) expect(x.score).toBe(every.get(x.slug))
+    expect(() => suggest(s, toy, 5, 'Top')).toThrow()
   })
 })
 

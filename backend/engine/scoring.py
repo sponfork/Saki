@@ -17,6 +17,9 @@ BAN score for team S banning hero c:
   enemy_lane      + bonus if c would fill a lane the enemy still needs (only once they have picks)
   meta            + ranked win rate above 50%, + pro presence (weighted higher for bans)
 
+LANE FILTER: suggest(..., lane="Jungle") ranks only heroes who can play that lane.
+It doesn't change any score, it just narrows the list (so factors still add up).
+
 Edges are in win-rate percentage points (pp), typically 1.5-5. The weights below put
 the other factors on that same scale. They're a first guess: tune them by playing drafts.
 """
@@ -133,13 +136,19 @@ def score_ban(state: DraftState, side: str, c: str, data: GameData) -> Suggestio
     return _finish(c, factors, evidence)
 
 
-def suggest(state: DraftState, data: GameData, n: int = 5) -> list[Suggestion]:
-    """Top-n suggestions for whoever acts at the current step ([] if the draft is over)."""
+def suggest(state: DraftState, data: GameData, n: int = 5, lane: str | None = None) -> list[Suggestion]:
+    """Top-n suggestions for whoever acts at the current step ([] if the draft is over).
+
+    lane: one of LANES to rank only heroes who can play it, or None for every hero.
+    """
+    if lane is not None and lane not in LANES:
+        raise ValueError(f"unknown lane {lane!r}; expected one of {', '.join(LANES)}")
     step = current_step(state)
     if step is None:
         return []
     score = score_pick if step.action == "pick" else score_ban
-    candidates = [h for h in data.heroes if h not in state.taken()]
+    candidates = [h for h in data.heroes if h not in state.taken()
+                  and (lane is None or lane in data.heroes[h].lanes)]
     ranked = sorted((score(state, step.side, c, data) for c in candidates),
                     key=lambda s: (-s.score, s.slug))  # slug breaks ties -> deterministic
     return ranked[:n]

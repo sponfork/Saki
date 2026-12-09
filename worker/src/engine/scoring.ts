@@ -123,12 +123,23 @@ export function scoreBan(state: DraftState, side: Side, c: string, data: GameDat
 }
 
 /** Top-n suggestions for whoever acts at the current step ([] if the draft is over). */
-export function suggest(state: DraftState, data: GameData, n = 5): Suggestion[] {
+export const LANES = ['EXP', 'Jungle', 'Mid', 'Gold', 'Roam'] as const
+
+/**
+ * Top-n suggestions for whoever acts at the current step ([] if the draft is over).
+ * lane: one of LANES to rank only heroes who can play it, or null for every hero.
+ */
+export function suggest(state: DraftState, data: GameData, n = 5, lane: string | null = null): Suggestion[] {
+  if (lane !== null && !(LANES as readonly string[]).includes(lane)) {
+    throw new Error(`unknown lane '${lane}'; expected one of ${LANES.join(', ')}`)
+  }
   const step = currentStep(state)
   if (!step) return []
   const score = step.action === 'pick' ? scorePick : scoreBan
   const gone = taken(state)
-  const ranked = [...data.heroes.keys()].filter((h) => !gone.has(h)).map((c) => score(state, step.side, c, data))
+  const ranked = [...data.heroes.keys()]
+    .filter((h) => !gone.has(h) && (lane === null || data.heroes.get(h)!.lanes.includes(lane)))
+    .map((c) => score(state, step.side, c, data))
   // Higher score first; slug breaks ties (code-point order, like Python) -> deterministic.
   ranked.sort((a, b) => b.score - a.score || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0))
   return ranked.slice(0, n)
