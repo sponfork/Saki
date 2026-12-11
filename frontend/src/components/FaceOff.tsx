@@ -11,7 +11,7 @@ interface Props {
   heroes: Map<string, Hero>
 }
 
-const HEX = 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)'
+const HEX = 'inset(0 round 11px)' // rounded card (was a hexagon before the Arena look)
 
 /**
  * Signature moment #1: a hero locking into its hex. The portrait settles from slightly

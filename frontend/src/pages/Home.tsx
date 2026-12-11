@@ -6,6 +6,9 @@ import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
 import { EXAMPLE, exampleScore, FORMAT_COUNT, HERO_COUNT, PRO_GAMES, PRO_SOURCE } from '../home'
 
+// A few faces for the hero section's avatar stack (decorative).
+const ROSTER = ['ling', 'kagura', 'gusion', 'lunox', 'khufra']
+
 const STEPS = [
   ['01', 'PICK YOUR FORMAT', 'Tournament (MPL) or Ranked. Turn order, ban count and pick phases follow the real rules, so the board matches your lobby.'],
   ['02', 'DRAFT MOVE BY MOVE', 'Tap heroes as they are banned and picked. After every move Saki ranks the best options for the side on the clock.'],
@@ -59,15 +62,15 @@ export function Home() {
   return (
     <div className="app page home">
       <SiteHeader>
-        <Link to="/draft" className="btn btn-primary cut-sm bg-blue home-nav-cta">START A DRAFT</Link>
+        <Link to="/draft" className="btn btn-brand cut-sm home-nav-cta">START A DRAFT</Link>
       </SiteHeader>
 
       <main>
-        <section className="home-hero" aria-labelledby="home-title">
+        <section className="home-hero cut" aria-labelledby="home-title">
           <div className="home-copy">
             <p className="home-eyebrow"><i aria-hidden="true" />MLBB DRAFT COACH · FREE · NO SIGN-UP</p>
             <h1 id="home-title" className="home-title" tabIndex={-1}>
-              WIN THE DRAFT <span className="side-blue">BEFORE MINUTE ONE.</span>
+              WIN THE DRAFT <span className="grad-text">BEFORE MINUTE ONE.</span>
             </h1>
             <p className="home-lede">
               Saki follows every pick and ban as it happens and ranks your best next move, scored from ranked
@@ -75,10 +78,17 @@ export function Home() {
               just what to pick.
             </p>
             <div className="home-ctas">
-              <Link to="/draft" className="btn btn-primary cut-sm bg-blue home-btn">START A DRAFT</Link>
+              <Link to="/draft" className="btn btn-brand cut-sm home-btn">START A DRAFT</Link>
               <Link to="/heroes" className="btn btn-ghost cut-sm home-btn">BROWSE HEROES</Link>
             </div>
-            <p className="home-note">Tournament (MPL) and Ranked (Mythic, 10 bans) turn orders built in.</p>
+            <div className="home-proof">
+              <div className="avatar-stack" aria-hidden="true">
+                {ROSTER.map((slug) => <Portrait key={slug} slug={slug} name={names.get(slug) ?? slug} className="avatar" />)}
+              </div>
+              <p className="home-note">
+                {heroCount} heroes with ranked counter data. Tournament (MPL) and Ranked (Mythic, 10 bans) turn orders built in.
+              </p>
+            </div>
           </div>
 
           <figure className="ex-card cut" aria-label="Example draft: Saki's suggestion mid-draft">
@@ -124,20 +134,20 @@ export function Home() {
 
         <section className="home-stats" aria-label="Saki in numbers">
           {stats.map(([n, l], i) => (
-            <div key={l} className="home-stat">
-              <span className={`home-stat-num num ${i % 2 ? 'side-red' : 'side-blue'}`}>{n}</span>
+            <div key={l} className="home-stat cut">
+              <span className={`home-stat-num num ${['side-blue', 'side-red', 'brand-text', 'gold-text'][i]}`}>{n}</span>
               <span className="eyebrow">{l}</span>
             </div>
           ))}
         </section>
 
         <section className="home-section" aria-labelledby="how-title">
-          <p className="eyebrow side-blue">HOW IT WORKS</p>
+          <p className="eyebrow brand-text">HOW IT WORKS</p>
           <h2 id="how-title" className="home-h2">Three steps from lobby to lock-in.</h2>
           <ol className="home-steps">
             {STEPS.map(([n, t, b]) => (
               <li key={n} className="panel home-step">
-                <span className="home-step-num side-blue" aria-hidden="true">{n}</span>
+                <span className="home-step-num grad-text" aria-hidden="true">{n}</span>
                 <h3 className="home-step-title">{t}</h3>
                 <p>{b}</p>
               </li>
@@ -163,10 +173,10 @@ export function Home() {
           </div>
         </section>
 
-        <section className="home-final" aria-labelledby="final-title">
+        <section className="home-final cut" aria-labelledby="final-title">
           <h2 id="final-title" className="home-h2">YOUR NEXT DRAFT STARTS HERE.</h2>
-          <p className="muted">Free, in your browser, nothing to install.</p>
-          <Link to="/draft" className="btn btn-primary cut-sm bg-blue home-btn">START A DRAFT</Link>
+          <p>Free, in your browser, nothing to install.</p>
+          <Link to="/draft" className="btn btn-light cut-sm home-btn">START A DRAFT</Link>
         </section>
       </main>
 
