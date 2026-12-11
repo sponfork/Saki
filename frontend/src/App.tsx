@@ -6,6 +6,7 @@ import {
 import { FaceOff } from './components/FaceOff'
 import { HeroGrid, type Taken } from './components/HeroGrid'
 import { LaneBoard } from './components/LaneBoard'
+import { MatchupPanel } from './components/MatchupPanel'
 import { SakiCard, type Commentary } from './components/SakiCard'
 import { Timeline } from './components/Timeline'
 import { WhyPicks } from './components/WhyPicks'
@@ -119,6 +120,8 @@ export default function App() {
   }
   const undo = () => setChoices((c) => c.slice(0, -1))
   const newDraft = () => setChoices([])
+  // The matchup panel appears once anyone has picked a hero (each pick adds win-rate evidence).
+  const hasPicks = !!result && (result.matchup.blue.evidence.length > 0 || result.matchup.red.evidence.length > 0)
   const pendingName = formats.find((f) => f.id === pendingFormat)?.name
 
   return (
@@ -173,6 +176,7 @@ export default function App() {
             <WhyPicks step={step} suggestions={shown} nameOf={nameOf} onPick={choose} stale={loading} lane={lane} onLane={setLane} />
             <LaneBoard format={format} choices={choices} step={step} top={top} heroes={heroMap} />
           </section>
+          {result && hasPicks && <MatchupPanel matchup={result.matchup} nameOf={nameOf} stale={loading} />}
           <HeroGrid heroes={heroes} taken={taken} ranks={ranks} threat={threat} disabled={!!result?.done} onPick={choose} />
         </>
       )}

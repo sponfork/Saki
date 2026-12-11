@@ -45,11 +45,39 @@ export interface Suggestion {
   evidence: Evidence[]
 }
 
+/** A game-plan tip from the engine (see backend/engine/matchup.py for the types). */
+export interface Tip {
+  type: string
+  phase?: string
+  hero?: string
+  target?: string
+  edge_pp?: number
+  heroes?: string[]
+  enemies_weak?: string[]
+  guards?: string[]
+}
+
+export interface SideReport {
+  score: number
+  factors: Record<string, number>
+  evidence: Record<string, unknown>[]
+  plan: Tip[]
+}
+
+/** Whose draft is stronger, and how each side should play. Mirrors MatchupOut. */
+export interface Matchup {
+  blue: SideReport
+  red: SideReport
+  margin: number // blue's score minus red's
+  verdict: Side | 'even' | null // null until both sides have picked
+}
+
 export interface SuggestOut {
   format: string
   done: boolean
   step: Step | null
   suggestions: Suggestion[]
+  matchup: Matchup
 }
 
 export interface ExplainOut extends SuggestOut {

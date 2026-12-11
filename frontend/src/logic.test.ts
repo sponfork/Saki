@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { DraftFormat, Side, Suggestion } from './api'
 import { banPhaseEnd, heroesFor, phases, pickRun, SKIP, slotCount } from './draft'
 import { headline, splitFactors } from './evidence'
+import { tipLine, verdictLine } from './matchup'
 import { assignLanes } from './lanes'
 
 const mpl: DraftFormat = {
@@ -81,5 +82,26 @@ describe('evidence', () => {
     const { gains, risks } = splitFactors(alice)
     expect(gains.map(([k]) => k)).toEqual(['counters', 'lane', 'meta'])
     expect(risks).toEqual([['exposure', 2.3]])
+  })
+})
+
+describe('matchup wording', () => {
+  const nameOf = (s: string) => s[0].toUpperCase() + s.slice(1)
+  const side = { score: 0, factors: {}, evidence: [], plan: [] }
+
+  it('phrases tips from the engine facts only', () => {
+    expect(tipLine({ type: 'timing', phase: 'early', heroes: ['tank', 'mage'], enemies_weak: ['sin'] }, nameOf)).toEqual({
+      title: 'Play fast', text: 'Tank and Mage peak early, so force fights and objectives early. Sin is weak then.',
+    })
+    expect(tipLine({ type: 'key_matchup', hero: 'ling', target: 'x', edge_pp: 3.5 }, nameOf))
+      .toEqual({ title: 'Hunt X', text: 'Ling counters X (+3.5 pp).' })
+    expect(tipLine({ type: 'protect_carry', heroes: ['layla'], guards: ['a', 'b', 'c'] }, nameOf)?.text)
+      .toBe('Keep A, B and C close to your Marksman.')
+    expect(tipLine({ type: 'something_new' }, nameOf)).toBeNull()
+  })
+
+  it('states the verdict', () => {
+    expect(verdictLine({ blue: side, red: side, margin: 0, verdict: null })).toBe('Waiting for both sides to pick.')
+    expect(verdictLine({ blue: side, red: side, margin: -8.63, verdict: 'red' })).toBe('RED has the stronger draft (+8.6).')
   })
 })
