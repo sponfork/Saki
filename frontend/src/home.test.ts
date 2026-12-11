@@ -20,6 +20,15 @@ describe('homepage facts', () => {
     expect(mpl.steps[EXAMPLE.done.length].side).toBe('blue') // blue is on the clock
   })
 
+  it('example counter factor is Chou’s real edge into the red picks', () => {
+    const pick = heroes.heroes.find((h) => h.slug === EXAMPLE.pick)!
+    const edges = new Map(pick.strong_against.map((e) => [e.slug, e.edge_pp]))
+    const countered = new Map(pick.countered_by.map((e) => [e.slug, e.edge_pp]))
+    const sum = EXAMPLE.red.reduce((t, s) => t + (edges.get(s) ?? 0), 0)
+    expect(sum).toBeCloseTo(EXAMPLE.factors.counter, 5)
+    expect(EXAMPLE.red.every((s) => !countered.has(s))).toBe(true) // no hidden penalty
+  })
+
   it('example factors add up to the score, with lane at its flat value', () => {
     expect(exampleScore()).toBe(7.2)
     expect(EXAMPLE.factors.lane).toBe(3.0)

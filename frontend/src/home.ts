@@ -14,11 +14,11 @@ export const PRO_SOURCE = 'MPL S18 PLAYOFFS'
  * produce (lane fill is a flat +3.0 in scoring.py WEIGHTS), and they add up to the score.
  */
 export const EXAMPLE = {
-  blue: ['tigreal', 'mathilda'],
-  red: ['fanny', 'joy'],
+  blue: ['tigreal', 'ling'], // roam + jungle, so EXP is open for Chou
+  red: ['x-borg', 'joy'], // Chou's only edge here is +3.1 pp into X.Borg
   pick: 'chou',
   factors: { counter: 3.1, lane: 3.0, meta: 1.1 },
-  note: 'Counters Fanny’s dive and fills the open roam slot.',
+  note: 'Counters X.Borg (+3.1 pp) and fills blue’s open EXP lane.',
   // MPL order for the first 10 steps; b/r = side. The first 6 are bans.
   done: 'b r b r b r b r r b'.split(' '),
   total: 20,
