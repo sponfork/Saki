@@ -9,7 +9,7 @@ Re-run after changing the engine, WEIGHTS, formats.json or the data files, then 
 import json
 import random
 
-from backend.engine import SKIP, FORMATS, LANES, apply, current_step, hero_profile, load_game_data, new_draft, suggest
+from backend.engine import SKIP, FORMATS, LANES, apply, current_step, hero_profile, load_game_data, matchup, new_draft, suggest
 from backend.llm.saki import build_messages
 from scraper.paths import ROOT
 
@@ -76,6 +76,13 @@ def main():
             if current_step(state) is not None:
                 entry["fact_sheet"] = build_messages(state, sug[:SHEET_N], data, lane)[-1]["content"]
             positions.append(entry)
+
+    # Draft comparison at every position (positions repeat across lanes; that's fine).
+    for p in positions:
+        state = new_draft(p["format"])
+        for c in p["choices"]:
+            state = apply(state, c, data)
+        p["matchup"] = matchup(state, data)
 
     profiles = {slug: hero_profile(slug, data) for slug in data.heroes}
     OUT.write_text(json.dumps({"positions": positions, "profiles": profiles}, separators=(",", ":")), encoding="utf-8")

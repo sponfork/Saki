@@ -6,13 +6,14 @@ import proJson from '../../data/pro_matches.json'
 import parity from './fixtures/parity.json'
 import { buildGameData } from '../src/engine/data'
 import { apply, currentStep, newDraft } from '../src/engine/draft'
+import { matchup } from '../src/engine/matchup'
 import { heroProfile } from '../src/engine/profile'
 import { suggest } from '../src/engine/scoring'
 import { buildMessages } from '../src/llm/saki'
 
 const data = buildGameData(heroesJson as never, proJson as never)
 
-type Position = { format: string; choices: string[]; suggestions: unknown[]; fact_sheet?: string; lane?: string }
+type Position = { format: string; choices: string[]; suggestions: unknown[]; fact_sheet?: string; lane?: string; matchup: unknown }
 
 describe('parity with the Python engine', () => {
   const positions = (parity as { positions: Position[] }).positions
@@ -27,6 +28,7 @@ describe('parity with the Python engine', () => {
     // toEqual ignores key order; the factor order matters (it's how the UI and LLM list them).
     const keyOrder = (xs: { factors: Record<string, number> }[]) => xs.map((s) => Object.keys(s.factors))
     expect(keyOrder(sug)).toEqual(keyOrder(p.suggestions as { factors: Record<string, number> }[]))
+    expect(matchup(state, data)).toEqual(p.matchup)
     if (currentStep(state)) {
       expect(buildMessages(state, sug.slice(0, 8), data, p.lane ?? null)[1].content).toBe(p.fact_sheet)
     }
