@@ -67,6 +67,16 @@ def test_suggest_by_lane(client):
     assert client.post("/api/draft/suggest", json={"lane": "Top"}).status_code == 422
 
 
+def test_suggest_includes_matchup(client):
+    empty = client.post("/api/draft/suggest", json={"choices": []}).json()["matchup"]
+    assert empty["verdict"] is None
+    picks = ["skip"] * 6 + ["tigreal", "x-borg", "joy", "ling"]  # MPL: bp rp rp bp
+    m = client.post("/api/draft/suggest", json={"format": "mpl", "choices": picks}).json()["matchup"]
+    assert m["verdict"] in ("blue", "red", "even")
+    assert m["margin"] == pytest.approx(m["blue"]["score"] - m["red"]["score"], abs=0.01)
+    assert any(t["type"] == "key_matchup" for t in m["blue"]["plan"])  # Ling counters X.Borg
+
+
 def test_suggest_rejects_illegal_draft(client):
     r = client.post("/api/draft/suggest", json={"format": "mpl", "choices": ["masha", "masha"]})
     assert r.status_code == 422

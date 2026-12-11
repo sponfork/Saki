@@ -50,6 +50,15 @@ describe('api', () => {
     expect((await post('/draft/suggest', { choices: 'x' })).status).toBe(422)
   })
 
+  it('suggest includes the draft matchup', async () => {
+    const picks = [...Array(6).fill('skip'), 'tigreal', 'x-borg', 'joy', 'ling'] // MPL: bp rp rp bp
+    const body = (await (await post('/draft/suggest', { format: 'mpl', choices: picks })).json()) as {
+      matchup: { verdict: string | null; blue: { plan: { type: string }[] } }
+    }
+    expect(['blue', 'red', 'even']).toContain(body.matchup.verdict)
+    expect(body.matchup.blue.plan.some((t) => t.type === 'key_matchup')).toBe(true) // Ling counters X.Borg
+  })
+
   it('suggest by lane', async () => {
     const lanes = new Map(heroesJson.heroes.map((h) => [h.slug, h.lanes]))
     const res = await post('/draft/suggest', { choices: [], n: 10, lane: 'Jungle' })

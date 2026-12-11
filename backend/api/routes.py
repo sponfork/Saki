@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from backend.api.schemas import DraftIn, ExplainOut, FormatOut, HeroOut, HeroProfileOut, StepOut, SuggestOut, SuggestionOut
 from backend.config import get_settings
-from backend.engine import FORMATS, DraftError, GameData, apply, current_step, hero_profile, load_game_data, new_draft, suggest
+from backend.engine import FORMATS, DraftError, GameData, apply, current_step, hero_profile, load_game_data, matchup, new_draft, suggest
 from backend.engine.draft import DraftState
 from backend.llm.saki import Explainer, GroqExplainer, LLMBusy, build_messages, explain
 
@@ -48,6 +48,7 @@ def _suggest_out(state: DraftState, data: GameData, n: int, lane: str | None = N
         suggestions=[SuggestionOut(slug=s.slug, name=data.heroes[s.slug].name, score=s.score,
                                    factors=s.factors, evidence=s.evidence)
                      for s in suggest(state, data, n, lane)],
+        matchup=matchup(state, data),
     )
 
 

@@ -7,6 +7,7 @@ import { type GameData } from './engine/data'
 import { apply, currentStep, DraftError, isDone, newDraft, type DraftState } from './engine/draft'
 import { FORMATS } from './engine/formats'
 import { heroProfile } from './engine/profile'
+import { matchup } from './engine/matchup'
 import { LANES, suggest, type Suggestion } from './engine/scoring'
 import { buildMessages, explain, LLMBusy, type Explainer } from './llm/saki'
 
@@ -69,6 +70,7 @@ function suggestOut(state: DraftState, data: GameData, suggestions: Suggestion[]
     suggestions: suggestions.map((s) => ({
       slug: s.slug, name: data.heroes.get(s.slug)!.name, score: s.score, factors: s.factors, evidence: s.evidence,
     })),
+    matchup: matchup(state, data),
   }
 }
 

@@ -29,11 +29,26 @@ class SuggestionOut(BaseModel):
     evidence: list[dict]
 
 
+class SideReportOut(BaseModel):
+    score: float
+    factors: dict[str, float]
+    evidence: list[dict]
+    plan: list[dict]   # game-plan tips, see backend/engine/matchup.py
+
+
+class MatchupOut(BaseModel):
+    blue: SideReportOut
+    red: SideReportOut
+    margin: float                                        # blue's score minus red's
+    verdict: Literal["blue", "red", "even"] | None       # None until both sides have picked
+
+
 class SuggestOut(BaseModel):
     format: str
     done: bool
     step: StepOut | None
     suggestions: list[SuggestionOut]
+    matchup: MatchupOut
 
 
 class ExplainOut(SuggestOut):
