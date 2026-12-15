@@ -30,7 +30,7 @@ from Google Fonts, so both see a visitor's IP address.
             └────────────────────────────────────────────────────────┘
                                          │
  backend/ (FastAPI, Python)              ▼
-   engine/   formats.json   draft turn orders (MPL, Ranked) as data
+   engine/   formats.json   draft turn orders (MPL, Ranked, test mode Ranked 5-stack) as data
              data.py        hero lookup, edge(a, b) in win-rate points, MPL pick/ban stats
              draft.py       draft state = the list of choices; legality checks
              scoring.py     pick/ban scores = sum of named factors + evidence
@@ -53,6 +53,8 @@ from Google Fonts, so both see a visitor's IP address.
 | **Hero slug is the single ID** | Sources spell heroes differently (`X.Borg`, `x-borg`, `xb`). Everything is keyed by slug through `normalize_name()`. Liquipedia aliases resolve through Liquipedia's own `Module:HeroNames` table, never by guessing. |
 | **Draft formats are data** | MPL (ban 3 each, picks 1-2-2-1, ban 2 each, picks 1-2-1) and Ranked (10 blind bans, picks 1-2-2-2-2-1) live in `formats.json`. A new format needs no code. |
 | **Pro data is weighted per format** | All pro data comes from MPL, so it counts fully in MPL (`pro_weight` 1.0) and much less in Ranked (0.25). |
+| **Ranked 5-stack is a test mode** | For a pro team queuing ranked together to practise drafts. The game fixes the ranked order, so it uses Ranked's steps; only the scoring differs. Sides are fluid (no "your side" setting): whoever is on turn is the stack. **Picks** use `pro_weight` 1.0 (you draft by the pro meta), **bans** use `enemy_pro_weight` 0.25 (a ban denies the enemy, and a ranked enemy doesn't draft by the pro meta). Formats without `enemy_pro_weight` use `pro_weight` for both. `"test": true` in `formats.json` puts its button (5-STACK, dashed, TEST tag) after the main two and leaves it out of the homepage's format count. |
+| **Format labels are data** | Each format has a required `short` button label in `formats.json` (TOURNAMENT, RANKED, 5-STACK). The UI has no format ids hardcoded. |
 | **The server re-checks everything** | The browser only sends the list of choices. The server replays it, rejects illegal moves, and never accepts stats or suggestions from the client. |
 | **Bans are optional** | A ban step can be filled with `"skip"` (SKIP BAN / SKIP TO PICKS buttons), so users can enter picks without knowing the bans. `skip` is never a hero: it is left out of `taken()` and `heroes()`, and the server rejects it on a pick step. |
 | **Hero pages** | `/heroes` and `/hero/<slug>` (react-router) show each hero's ranked counters (top 10 each way, from mlbbhub edges) and "pro duos": heroes picked on the same MPL team in 2+ games, with that team's record. Duos are labelled as small samples, not proven synergy. Data comes from `GET /api/heroes/{slug}` (`engine/profile.py`, pure). Descriptions are limited to facts in the data files: no LLM text. |
@@ -122,8 +124,8 @@ Workers' free plan**, which allows commercial use (100,000 requests/day). One Wo
 Config: `worker/wrangler.jsonc`. There is no CORS: the site and API share one origin.
 
 **Two engines, one truth.** The Python engine (`backend/`) stays the reference: the scrapers and
-`pytest` use it, and `scripts/make_parity_fixtures.py` records its output for 168 draft positions
-(both formats, random and top picks, skipped bans) and every hero profile. `worker/test/parity.test.ts`
+`pytest` use it, and `scripts/make_parity_fixtures.py` records its output for 765 draft positions
+(every format, random and top picks, skipped bans) and every hero profile. `worker/test/parity.test.ts`
 checks the TypeScript engine gives the same suggestions, scores, evidence, fact sheets and profiles,
 number for number. `worker/src/engine/pyround.ts` copies Python's rounding and float printing.
 **After changing the engine, WEIGHTS, formats.json or the data: update both engines, run
