@@ -179,6 +179,20 @@ def test_pro_weight_per_format():
     assert mpl > ranked
 
 
+def test_ranked_stack_picks_like_pros_bans_like_ranked():
+    """Your picks follow the pro meta (1.0); bans deny a ranked enemy, so they use 0.25."""
+    from backend.engine.scoring import score_ban
+    data = load_game_data()
+    hero = max(data.heroes, key=data.presence)
+    picks = ["skip"] * 10  # skip the blind bans to reach the first pick
+    stack_pick = score_pick(DraftState("ranked_stack", tuple(picks)), "blue", hero, data).factors["meta"]
+    mpl_pick = score_pick(DraftState("mpl", ()), "blue", hero, data).factors["meta"]
+    assert stack_pick == mpl_pick
+    stack_ban = score_ban(new_draft("ranked_stack"), "blue", hero, data).factors["meta"]
+    ranked_ban = score_ban(new_draft("ranked"), "blue", hero, data).factors["meta"]
+    assert stack_ban == ranked_ban
+
+
 # --- hero profile ----------------------------------------------------------
 
 def test_hero_profile_counters_and_duos():

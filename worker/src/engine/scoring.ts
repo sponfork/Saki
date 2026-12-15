@@ -58,9 +58,9 @@ function finish(c: string, factors: Record<string, number>, evidence: Evidence[]
   return { slug: c, score: round2(sum(Object.values(kept))), factors: kept, evidence }
 }
 
-function meta(state: DraftState, c: string, data: GameData, presenceWeight: number, factors: Record<string, number>, evidence: Evidence[]) {
+function meta(c: string, data: GameData, presenceWeight: number, formatWeight: number, factors: Record<string, number>, evidence: Evidence[]) {
   const hero = data.heroes.get(c)!
-  factors.meta = round2(WEIGHTS.win_rate * (hero.win_rate - 50) + presenceWeight * formatOf(state).pro_weight * presence(data, c))
+  factors.meta = round2(WEIGHTS.win_rate * (hero.win_rate - 50) + presenceWeight * formatWeight * presence(data, c))
   evidence.push({ type: 'meta', win_rate: hero.win_rate, pro_presence: round2(presence(data, c)), pro_games: data.proGames })
 }
 
@@ -99,7 +99,7 @@ export function scorePick(state: DraftState, side: Side, c: string, data: GameDa
     evidence.push({ type: 'lane_taken', lanes: [...data.heroes.get(c)!.lanes] })
   }
 
-  meta(state, c, data, WEIGHTS.pro_presence_pick, factors, evidence)
+  meta(c, data, WEIGHTS.pro_presence_pick, formatOf(state).pro_weight, factors, evidence)
   return finish(c, factors, evidence)
 }
 
@@ -118,7 +118,8 @@ export function scoreBan(state: DraftState, side: Side, c: string, data: GameDat
     evidence.push({ type: 'enemy_needs_lane', lanes: [...data.heroes.get(c)!.lanes] })
   }
 
-  meta(state, c, data, WEIGHTS.pro_presence_ban, factors, evidence)
+  // a ban denies the enemy, so it uses how much the enemy drafts by the pro meta
+  meta(c, data, WEIGHTS.pro_presence_ban, formatOf(state).enemy_pro_weight, factors, evidence)
   return finish(c, factors, evidence)
 }
 

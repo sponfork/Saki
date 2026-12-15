@@ -16,6 +16,9 @@ BAN score for team S banning hero c:
   threat          + sum of how much c beats S's current picks
   enemy_lane      + bonus if c would fill a lane the enemy still needs (only once they have picks)
   meta            + ranked win rate above 50%, + pro presence (weighted higher for bans)
+                    x the format's enemy_pro_weight: a ban denies the enemy, so it counts
+                    how much the ENEMY drafts by the pro meta (same as pro_weight unless the
+                    format splits them; Ranked 5-stack: you 1.0, a ranked enemy 0.25)
 
 LANE FILTER: suggest(..., lane="Jungle") ranks only heroes who can play that lane.
 It doesn't change any score, it just narrows the list (so factors still add up).
@@ -80,10 +83,10 @@ def _finish(c: str, factors: dict, evidence: list) -> Suggestion:
     return Suggestion(c, round(sum(factors.values()) + 0.0, 2), factors, evidence)
 
 
-def _meta(state: DraftState, c: str, data: GameData, presence_weight: float, factors: dict, evidence: list):
+def _meta(c: str, data: GameData, presence_weight: float, format_weight: float, factors: dict, evidence: list):
     hero = data.heroes[c]
     factors["meta"] = round(WEIGHTS["win_rate"] * (hero.win_rate - 50)
-                            + presence_weight * state.format.pro_weight * data.presence(c), 2)
+                            + presence_weight * format_weight * data.presence(c), 2)
     evidence.append({"type": "meta", "win_rate": hero.win_rate,
                      "pro_presence": round(data.presence(c), 2), "pro_games": data.pro_games})
 
@@ -115,7 +118,7 @@ def score_pick(state: DraftState, side: str, c: str, data: GameData) -> Suggesti
         factors["lane"] = WEIGHTS["lane_duplicate"]
         evidence.append({"type": "lane_taken", "lanes": list(data.heroes[c].lanes)})
 
-    _meta(state, c, data, WEIGHTS["pro_presence_pick"], factors, evidence)
+    _meta(c, data, WEIGHTS["pro_presence_pick"], state.format.pro_weight, factors, evidence)
     return _finish(c, factors, evidence)
 
 
@@ -132,7 +135,7 @@ def score_ban(state: DraftState, side: str, c: str, data: GameData) -> Suggestio
         factors["enemy_lane"] = WEIGHTS["enemy_lane"]
         evidence.append({"type": "enemy_needs_lane", "lanes": list(data.heroes[c].lanes)})
 
-    _meta(state, c, data, WEIGHTS["pro_presence_ban"], factors, evidence)
+    _meta(c, data, WEIGHTS["pro_presence_ban"], state.format.enemy_pro_weight, factors, evidence)
     return _finish(c, factors, evidence)
 
 
