@@ -70,6 +70,7 @@ class FormatOut(BaseModel):
     id: str
     name: str
     short: str
+    test: bool  # a test mode, shown apart from the main formats
     description: str
     steps: list[StepOut]
 

@@ -6,7 +6,7 @@ import { tipLine, verdictLine } from './matchup'
 import { assignLanes } from './lanes'
 
 const mpl: DraftFormat = {
-  id: 'mpl', name: 'Tournament (MPL)', short: 'TOURNAMENT', description: '',
+  id: 'mpl', name: 'Tournament (MPL)', short: 'TOURNAMENT', test: false, description: '',
   steps: 'bb rb bb rb bb rb bp rp rp bp bp rp rb bb rb bb rp bp bp rp'.split(' ').map((c, index) => ({
     index, side: (c[0] === 'b' ? 'blue' : 'red') as Side, action: c[1] === 'b' ? 'ban' : 'pick', simultaneous: false,
   })),

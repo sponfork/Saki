@@ -48,6 +48,7 @@ def test_formats(client):
     assert len(formats["mpl"]["steps"]) == 20
     assert {fid: f["short"] for fid, f in formats.items()} == {
         "mpl": "TOURNAMENT", "ranked": "RANKED", "ranked_stack": "5-STACK"}
+    assert [fid for fid, f in formats.items() if f["test"]] == ["ranked_stack"]
 
 
 def test_suggest_first_step(client):

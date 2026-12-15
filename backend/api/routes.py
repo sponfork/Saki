@@ -73,7 +73,7 @@ def hero(slug: str, data: GameData = Depends(get_data)):
 
 @router.get("/formats", response_model=list[FormatOut])
 def formats():
-    return [FormatOut(id=f.id, name=f.name, short=f.short, description=f.description,
+    return [FormatOut(id=f.id, name=f.name, short=f.short, test=f.test, description=f.description,
                       steps=[StepOut(index=i, side=s.side, action=s.action, simultaneous=s.simultaneous)
                              for i, s in enumerate(f.steps)])
             for f in FORMATS.values()]

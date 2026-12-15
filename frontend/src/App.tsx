@@ -128,9 +128,11 @@ export default function App() {
     <div className="app">
       <SiteHeader>
         <div className="formats" role="group" aria-label="Draft format">
-          {formats.map((f) => (
-            <button key={f.id} type="button" aria-pressed={f.id === formatId} className={`chip cut-sm ${f.id === formatId ? 'chip-on' : ''}`} onClick={() => requestFormat(f.id)} title={f.description}>
-              {f.short}
+          {[...formats.filter((f) => !f.test), ...formats.filter((f) => f.test)].map((f) => (
+            <button key={f.id} type="button" aria-pressed={f.id === formatId}
+              className={`chip cut-sm ${f.test ? 'chip-test' : ''} ${f.id === formatId ? 'chip-on' : ''}`}
+              onClick={() => requestFormat(f.id)} title={f.test ? `Test mode. ${f.description}` : f.description}>
+              {f.short}{f.test && <span className="chip-tag">TEST</span>}
             </button>
           ))}
         </div>

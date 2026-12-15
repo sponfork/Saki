@@ -5,7 +5,7 @@
 export const PRO_GAMES = 113
 // Shown until (or if) the API answers with the live counts.
 export const HERO_COUNT = 133
-export const FORMAT_COUNT = 3
+export const FORMAT_COUNT = 2
 export const PRO_SOURCE = 'MPL S18 PLAYOFFS'
 
 /**

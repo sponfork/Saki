@@ -66,6 +66,10 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
 .chip { border: 0; min-height: 44px; padding: 0 14px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; background: var(--raised); color: var(--text-2); cursor: pointer; border-radius: 999px; }
 .chip-on { background: var(--brand); color: #fff; }
+/* Test modes sit after the main formats, with a dashed outline and a small TEST tag. */
+.chip-test { margin-left: 10px; background: transparent; border: 1px dashed var(--text-2); }
+.chip-test.chip-on { background: var(--brand); border-color: var(--brand); }
+.chip-tag { margin-left: 6px; font-size: 10px; letter-spacing: 0.12em; opacity: 0.75; }
 
 .panel { position: relative; border-radius: var(--radius); background: linear-gradient(180deg, #161623 0%, #10101a 100%); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,0.05); padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }

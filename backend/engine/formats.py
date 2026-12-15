@@ -28,6 +28,8 @@ class DraftFormat:
     # ranked plays the MPL meta, a random ranked team doesn't). Missing in formats.json
     # means "same as pro_weight".
     enemy_pro_weight: float = 1.0
+    # Test mode: offered in the UI apart from the main formats and not counted on the homepage.
+    test: bool = False
 
 
 def _load() -> dict[str, DraftFormat]:
@@ -45,7 +47,7 @@ def _load() -> dict[str, DraftFormat]:
             raise ValueError(f"format {fid}: needs a short label for the UI")
         pro_weight = float(f.get("pro_weight", 1.0))
         formats[fid] = DraftFormat(fid, f["name"], f["short"], f.get("description", ""), steps, pro_weight,
-                                   float(f.get("enemy_pro_weight", pro_weight)))
+                                   float(f.get("enemy_pro_weight", pro_weight)), bool(f.get("test", False)))
     return formats
 
 

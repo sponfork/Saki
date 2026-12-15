@@ -18,9 +18,10 @@ export interface DraftFormat {
   steps: Step[]
   pro_weight: number // multiplier on MPL presence; pro data is all MPL
   enemy_pro_weight: number // enemy side's weight when the sides draft differently; defaults to pro_weight
+  test: boolean // test mode: shown apart from the main formats, not counted on the homepage
 }
 
-type RawFormat = { name: string; short?: string; description?: string; pro_weight?: number; enemy_pro_weight?: number; steps: { side: string; action: string; simultaneous?: boolean }[] }
+type RawFormat = { name: string; short?: string; description?: string; pro_weight?: number; enemy_pro_weight?: number; test?: boolean; steps: { side: string; action: string; simultaneous?: boolean }[] }
 
 function load(): Record<string, DraftFormat> {
   const out: Record<string, DraftFormat> = {}
@@ -38,7 +39,7 @@ function load(): Record<string, DraftFormat> {
     }
     if (!f.short) throw new Error(`format ${id}: needs a short label for the UI`)
     const pro_weight = f.pro_weight ?? 1.0
-    out[id] = { id, name: f.name, short: f.short, description: f.description ?? '', steps, pro_weight, enemy_pro_weight: f.enemy_pro_weight ?? pro_weight }
+    out[id] = { id, name: f.name, short: f.short, description: f.description ?? '', steps, pro_weight, enemy_pro_weight: f.enemy_pro_weight ?? pro_weight, test: f.test ?? false }
   }
   return out
 }

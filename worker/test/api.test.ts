@@ -29,9 +29,10 @@ describe('api', () => {
     const heroes = (await (await get('/heroes')).json()) as { name: string }[]
     expect(heroes.length).toBe(133)
     expect(heroes.map((h) => h.name)).toEqual([...heroes.map((h) => h.name)].sort((a, b) => (a < b ? -1 : 1)))
-    const formats = (await (await get('/formats')).json()) as { id: string; short: string }[]
+    const formats = (await (await get('/formats')).json()) as { id: string; short: string; test: boolean }[]
     expect(formats.map((f) => f.id)).toEqual(['mpl', 'ranked', 'ranked_stack'])
     expect(formats.map((f) => f.short)).toEqual(['TOURNAMENT', 'RANKED', '5-STACK'])
+    expect(formats.filter((f) => f.test).map((f) => f.id)).toEqual(['ranked_stack'])
   })
 
   it('hero profile and 404', async () => {

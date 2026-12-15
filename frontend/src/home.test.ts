@@ -8,7 +8,7 @@ describe('homepage facts', () => {
   it('matches the committed pro data', () => {
     expect(pro.games.length).toBe(PRO_GAMES)
     expect(heroes.heroes.length).toBe(HERO_COUNT)
-    expect(Object.keys(formats).length).toBe(FORMAT_COUNT)
+    expect(Object.values(formats).filter((f) => !('test' in f && f.test)).length).toBe(FORMAT_COUNT) // test modes aren't counted
   })
 
   it('example draft uses real heroes and a real MPL turn order', () => {

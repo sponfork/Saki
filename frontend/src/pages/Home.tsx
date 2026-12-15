@@ -46,7 +46,7 @@ export function Home() {
   useEffect(() => {
     document.title = 'Saki · MLBB draft coach'
     getHeroes().then((h) => { setHeroCount(h.length); setNames(new Map(h.map((x) => [x.slug, x.name]))) }).catch(() => {})
-    getFormats().then((f) => setFormatCount(f.length)).catch(() => {})
+    getFormats().then((f) => setFormatCount(f.filter((x) => !x.test).length)).catch(() => {})
   }, [])
 
   const { counter, lane, meta } = EXAMPLE.factors

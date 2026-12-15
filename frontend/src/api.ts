@@ -24,6 +24,7 @@ export interface DraftFormat {
   id: string
   name: string
   short: string // button label, e.g. "TOURNAMENT"
+  test: boolean // test mode: shown apart from the main formats
   description: string
   steps: Step[]
 }
