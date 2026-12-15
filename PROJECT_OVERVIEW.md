@@ -85,7 +85,7 @@ The weights in `WEIGHTS` are a tuned first guess. Change them by playing drafts 
 | Source | What we use | Notes |
 |---|---|---|
 | [mlbbhub.com](https://mlbbhub.com) `/counter/<hero>` | Counter and "strong against" edges, role, lane, ranked win rate, game-phase strength | Allowed by `robots.txt` (the `/api/` paths are disallowed and never used). 1 request/second. Credited on the site. The parser checks every list against the count the page states. |
-| [Liquipedia](https://liquipedia.net/mobilelegends) | 113 MPL Season 18 playoff games (ID, PH, MY): picks, bans, sides, winner | CC-BY-SA 3.0. Identifying User-Agent, 2.5 s between requests. Credited on the site. |
+| [Liquipedia](https://liquipedia.net/mobilelegends) | 557 MPL Season 18 games (ID, PH, MY; regular season 444 + playoffs 113): picks, bans, sides, winner. Game counts are checked against Liquipedia's statistics pages in a test; two wiki typos (a hero banned twice in one game) are dropped by the parser with a warning | CC-BY-SA 3.0. Identifying User-Agent, 2.5 s between requests. Credited on the site. |
 | Moonton's official hero list (behind mobilelegends.com/en/hero) | Hero portraits | Art © Moonton. Downloaded at build time, **not stored in git**. If it fails, the UI shows initials. |
 | [Groq](https://groq.com) | LLM for Saki's commentary (`qwen/qwen3.8-27b` by default, set with `GROQ_MODEL`) | The key is set only as an environment variable. |
 

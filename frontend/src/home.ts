@@ -2,11 +2,11 @@
  * Facts the homepage states about Saki's data. They are checked against the committed data
  * files in home.test.ts, so the page can't drift into saying something untrue after a re-scrape.
  */
-export const PRO_GAMES = 113
+export const PRO_GAMES = 557
 // Shown until (or if) the API answers with the live counts.
 export const HERO_COUNT = 133
 export const FORMAT_COUNT = 2
-export const PRO_SOURCE = 'MPL S18 PLAYOFFS'
+export const PRO_SOURCE = 'MPL S18'
 
 /**
  * The example draft card on the homepage: a frozen MPL draft after 6 bans and 4 picks, with blue

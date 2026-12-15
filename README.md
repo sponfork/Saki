@@ -21,7 +21,7 @@ Moonton hero list ─────────┘                         │    
   (`backend/engine/`). Each score is a sum of named factors: counters, risk of being countered, lane fill,
   and meta (ranked win rate plus MPL pick/ban presence). The LLM only receives those facts, and a
   guard re-asks it if it uses a number that isn't in them.
-- **Data:** 133 heroes, about 980 measured counter matchups from ranked games, and 113 MPL Season 18 playoff games.
+- **Data:** 133 heroes, about 980 measured counter matchups from ranked games, and 557 MPL Season 18 games (regular season + playoffs).
 - **Formats** are data (`backend/engine/formats.json`): MPL is 3 bans, picks 1-2-2-1, 2 bans, picks 1-2-1.
   Ranked is 10 blind bans, then picks 1-2-2-2-2-1.
 
