@@ -23,6 +23,7 @@ export interface Step {
 export interface DraftFormat {
   id: string
   name: string
+  short: string // button label, e.g. "TOURNAMENT"
   description: string
   steps: Step[]
 }

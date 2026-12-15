@@ -69,6 +69,7 @@ class HeroOut(BaseModel):
 class FormatOut(BaseModel):
     id: str
     name: str
+    short: str
     description: str
     steps: list[StepOut]
 

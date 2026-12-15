@@ -18,6 +18,7 @@ class Step:
 class DraftFormat:
     id: str
     name: str
+    short: str  # button label in the UI, e.g. "TOURNAMENT"
     description: str
     steps: tuple[Step, ...]
     # Multiplier on pro (MPL) pick/ban presence in scoring. Our pro data is all MPL,
@@ -40,8 +41,10 @@ def _load() -> dict[str, DraftFormat]:
         for side in SIDES:
             if sum(1 for s in steps if s.side == side and s.action == "pick") != 5:
                 raise ValueError(f"format {fid}: {side} must pick exactly 5 heroes")
+        if not f.get("short"):
+            raise ValueError(f"format {fid}: needs a short label for the UI")
         pro_weight = float(f.get("pro_weight", 1.0))
-        formats[fid] = DraftFormat(fid, f["name"], f.get("description", ""), steps, pro_weight,
+        formats[fid] = DraftFormat(fid, f["name"], f["short"], f.get("description", ""), steps, pro_weight,
                                    float(f.get("enemy_pro_weight", pro_weight)))
     return formats
 

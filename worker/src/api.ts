@@ -127,7 +127,7 @@ async function route(request: Request, deps: Deps): Promise<Response> {
 
     if (method === 'GET' && path === '/formats') {
       return json(Object.values(FORMATS).map((f) => ({
-        id: f.id, name: f.name, description: f.description,
+        id: f.id, name: f.name, short: f.short, description: f.description,
         steps: f.steps.map((s, index) => ({ index, side: s.side, action: s.action, simultaneous: s.simultaneous })),
       })))
     }

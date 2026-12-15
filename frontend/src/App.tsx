@@ -130,7 +130,7 @@ export default function App() {
         <div className="formats" role="group" aria-label="Draft format">
           {formats.map((f) => (
             <button key={f.id} type="button" aria-pressed={f.id === formatId} className={`chip cut-sm ${f.id === formatId ? 'chip-on' : ''}`} onClick={() => requestFormat(f.id)} title={f.description}>
-              {f.id === 'mpl' ? 'TOURNAMENT' : f.id.toUpperCase()}
+              {f.short}
             </button>
           ))}
         </div>

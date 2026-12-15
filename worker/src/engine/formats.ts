@@ -13,13 +13,14 @@ export interface Step {
 export interface DraftFormat {
   id: string
   name: string
+  short: string // button label in the UI, e.g. "TOURNAMENT"
   description: string
   steps: Step[]
   pro_weight: number // multiplier on MPL presence; pro data is all MPL
   enemy_pro_weight: number // enemy side's weight when the sides draft differently; defaults to pro_weight
 }
 
-type RawFormat = { name: string; description?: string; pro_weight?: number; enemy_pro_weight?: number; steps: { side: string; action: string; simultaneous?: boolean }[] }
+type RawFormat = { name: string; short?: string; description?: string; pro_weight?: number; enemy_pro_weight?: number; steps: { side: string; action: string; simultaneous?: boolean }[] }
 
 function load(): Record<string, DraftFormat> {
   const out: Record<string, DraftFormat> = {}
@@ -35,8 +36,9 @@ function load(): Record<string, DraftFormat> {
         throw new Error(`format ${id}: ${side} must pick exactly 5 heroes`)
       }
     }
+    if (!f.short) throw new Error(`format ${id}: needs a short label for the UI`)
     const pro_weight = f.pro_weight ?? 1.0
-    out[id] = { id, name: f.name, description: f.description ?? '', steps, pro_weight, enemy_pro_weight: f.enemy_pro_weight ?? pro_weight }
+    out[id] = { id, name: f.name, short: f.short, description: f.description ?? '', steps, pro_weight, enemy_pro_weight: f.enemy_pro_weight ?? pro_weight }
   }
   return out
 }

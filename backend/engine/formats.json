@@ -1,6 +1,7 @@
 {
   "mpl": {
     "name": "Tournament (MPL)",
+    "short": "TOURNAMENT",
     "pro_weight": 1.0,
     "description": "Ban 3 each (blue first), picks 1-2-2-1 (blue first), ban 2 each (red first), picks 1-2-1 (red has last pick).",
     "steps": [
@@ -28,6 +29,7 @@
   },
   "ranked": {
     "name": "Ranked (Mythic, 10 bans)",
+    "short": "RANKED",
     "pro_weight": 0.25,
     "description": "All 10 players ban at once (5 per team), bans are revealed together, then picks 1-2-2-2-2-1 (blue first, red last). Mixed-rank lobbies use the ban count of the highest-ranked player.",
     "steps": [
@@ -55,6 +57,7 @@
   },
   "ranked_stack": {
     "name": "Ranked 5-stack (pro team practice)",
+    "short": "5-STACK",
     "pro_weight": 1.0,
     "enemy_pro_weight": 0.25,
     "description": "A pro team queuing ranked as a 5-stack to practise drafting. Same ranked order (5 blind bans each, then picks 1-2-2-2-2-1), but your side is scored with the pro (MPL) meta and the enemy like a normal ranked team.",
