@@ -56,7 +56,7 @@
     ]
   },
   "ranked_stack": {
-    "name": "Ranked 5-stack (pro team practice)",
+    "name": "Ranked 5-stack",
     "short": "5-STACK",
     "test": true,
     "pro_weight": 1.0,
