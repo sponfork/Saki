@@ -36,6 +36,13 @@ describe('draft state', () => {
       .toBe('bb rb bb rb bb rb bp rp rp bp bp rp rb bb rb bb rp bp bp rp')
   })
 
+  it('ranked 5-stack keeps the ranked order with split pro weights', () => {
+    expect(FORMATS.ranked_stack.steps).toEqual(FORMATS.ranked.steps)
+    expect([FORMATS.ranked_stack.pro_weight, FORMATS.ranked_stack.enemy_pro_weight]).toEqual([1.0, 0.25])
+    expect(FORMATS.mpl.enemy_pro_weight).toBe(FORMATS.mpl.pro_weight)
+    expect(FORMATS.ranked.enemy_pro_weight).toBe(FORMATS.ranked.pro_weight)
+  })
+
   it('applies moves and rejects illegal ones', () => {
     const s = apply(newDraft('mpl'), 'target', toy)
     expect(currentStep(s)!.side).toBe('red')

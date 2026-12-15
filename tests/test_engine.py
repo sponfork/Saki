@@ -39,6 +39,14 @@ def test_mpl_format_matches_spec():
                      "rp", "bp", "bp", "rp"]
 
 
+def test_ranked_stack_uses_ranked_order_with_split_weights():
+    stack, ranked = FORMATS["ranked_stack"], FORMATS["ranked"]
+    assert stack.steps == ranked.steps                 # the game fixes the ranked order
+    assert (stack.pro_weight, stack.enemy_pro_weight) == (1.0, 0.25)
+    for fid in ("mpl", "ranked"):                      # no enemy weight given: same as pro_weight
+        assert FORMATS[fid].enemy_pro_weight == FORMATS[fid].pro_weight
+
+
 # --- draft state -----------------------------------------------------------
 
 def test_apply_and_turns(toy):

@@ -23,6 +23,10 @@ class DraftFormat:
     # Multiplier on pro (MPL) pick/ban presence in scoring. Our pro data is all MPL,
     # so it fits the tournament format well and ranked games much less.
     pro_weight: float = 1.0
+    # Weight for the enemy side when the two sides draft differently (a pro 5-stack in
+    # ranked plays the MPL meta, a random ranked team doesn't). Missing in formats.json
+    # means "same as pro_weight".
+    enemy_pro_weight: float = 1.0
 
 
 def _load() -> dict[str, DraftFormat]:
@@ -36,8 +40,9 @@ def _load() -> dict[str, DraftFormat]:
         for side in SIDES:
             if sum(1 for s in steps if s.side == side and s.action == "pick") != 5:
                 raise ValueError(f"format {fid}: {side} must pick exactly 5 heroes")
-        formats[fid] = DraftFormat(fid, f["name"], f.get("description", ""), steps,
-                                   float(f.get("pro_weight", 1.0)))
+        pro_weight = float(f.get("pro_weight", 1.0))
+        formats[fid] = DraftFormat(fid, f["name"], f.get("description", ""), steps, pro_weight,
+                                   float(f.get("enemy_pro_weight", pro_weight)))
     return formats
 
 

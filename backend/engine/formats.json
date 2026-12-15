@@ -52,5 +52,33 @@
       {"side": "blue", "action": "pick"},
       {"side": "red", "action": "pick"}
     ]
+  },
+  "ranked_stack": {
+    "name": "Ranked 5-stack (pro team practice)",
+    "pro_weight": 1.0,
+    "enemy_pro_weight": 0.25,
+    "description": "A pro team queuing ranked as a 5-stack to practise drafting. Same ranked order (5 blind bans each, then picks 1-2-2-2-2-1), but your side is scored with the pro (MPL) meta and the enemy like a normal ranked team.",
+    "steps": [
+      {"side": "blue", "action": "ban", "simultaneous": true},
+      {"side": "blue", "action": "ban", "simultaneous": true},
+      {"side": "blue", "action": "ban", "simultaneous": true},
+      {"side": "blue", "action": "ban", "simultaneous": true},
+      {"side": "blue", "action": "ban", "simultaneous": true},
+      {"side": "red", "action": "ban", "simultaneous": true},
+      {"side": "red", "action": "ban", "simultaneous": true},
+      {"side": "red", "action": "ban", "simultaneous": true},
+      {"side": "red", "action": "ban", "simultaneous": true},
+      {"side": "red", "action": "ban", "simultaneous": true},
+      {"side": "blue", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "red", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "blue", "action": "pick"},
+      {"side": "red", "action": "pick"}
+    ]
   }
 }
