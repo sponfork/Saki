@@ -70,6 +70,29 @@ def test_parse_game(resolve):
     assert g["red"]["bans"] == ["fanny", "kalea"]
 
 
+def test_side_names_are_case_insensitive(resolve):
+    """MPL Malaysia writes team1side=Blue."""
+    text = WIKITEXT.replace("team1side=red", "team1side=Red").replace("team2side=blue", "team2side=Blue")
+    assert parse_wikitext(text, "MY", resolve)[0]["winner"] == "blue"
+
+
+def test_repeated_ban_typos_are_dropped(resolve):
+    """Wiki typos: red lists fanny twice, and blue also bans kalea, which red already banned."""
+    text = WIKITEXT.replace("|t1b2=kalea", "|t1b2=kalea |t1b3=fanny").replace("|t2b2=nolan", "|t2b2=kalea")
+    g = parse_wikitext(text, "ID", resolve)[0]
+    assert g["blue"]["bans"] == ["freya", "kalea"]  # blue is checked first, so it keeps kalea
+    assert g["red"]["bans"] == ["fanny"]
+
+
+def test_committed_game_counts_match_liquipedia():
+    """Liquipedia's statistics pages say: regular season ID 174, PH 134, MY 136 games played;
+    playoffs ID 41, PH 38, MY 34."""
+    with open(PRO_MATCHES, encoding="utf-8") as f:
+        games = json.load(f)["games"]
+    per_region = {r: sum(g["region"] == r for g in games) for r in ("ID", "PH", "MY")}
+    assert per_region == {"ID": 174 + 41, "PH": 134 + 38, "MY": 136 + 34}
+
+
 def test_committed_pro_matches_reference_real_heroes():
     with open(HEROES, encoding="utf-8") as f:
         slugs = {h["slug"] for h in json.load(f)["heroes"]}

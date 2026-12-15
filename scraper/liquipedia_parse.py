@@ -21,7 +21,7 @@ Run from the repo root:  python -m scraper.liquipedia_parse
 import json
 import re
 
-from scraper.liquipedia import PAGES
+from scraper.liquipedia import PAGES, SEASON
 from scraper.names import normalize_name
 from scraper.paths import HEROES, LIQUIPEDIA_RAW_DIR, PRO_MATCHES
 
@@ -59,7 +59,7 @@ def parse_wikitext(wikitext: str, region: str, resolve) -> list[dict]:
 
         # The match date is the closest |date= above this map.
         dates = re.findall(r"\|date=([^{|\n]+)", wikitext[: m.start()])
-        sides = {"1": fields["team1side"], "2": fields["team2side"]}
+        sides = {"1": fields["team1side"].lower(), "2": fields["team2side"].lower()}  # MY writes "Blue"
         if set(sides.values()) != {"blue", "red"}:
             raise ParseError(f"{region}: bad sides {sides}")
 
@@ -69,8 +69,25 @@ def parse_wikitext(wikitext: str, region: str, resolve) -> list[dict]:
             picks = [resolve(fields[f"t{team}h{i}"]) for i in range(1, 6)]
             bans = [resolve(fields[f"t{team}b{i}"]) for i in range(1, 6) if fields.get(f"t{team}b{i}")]
             game[side] = {"picks": picks, "bans": bans}
+        _drop_repeated_bans(game)
         games.append(game)
     return games
+
+
+def _drop_repeated_bans(game: dict) -> None:
+    """A hero can only be taken once per game, but the wiki has typos (one team listing the
+    same ban twice, or both teams banning one hero). Picks are trusted; a ban that repeats a
+    hero already seen in this game is dropped (blue's bans are checked first), with a warning."""
+    seen = set(game["blue"]["picks"] + game["red"]["picks"])
+    for side in ("blue", "red"):
+        kept = []
+        for hero in game[side]["bans"]:
+            if hero in seen:
+                print(f"[!] {game['region']} {game['date']}: dropped repeated ban {hero!r} ({side})")
+            else:
+                seen.add(hero)
+                kept.append(hero)
+        game[side]["bans"] = kept
 
 
 def main():
@@ -81,14 +98,14 @@ def main():
     resolve = make_resolver(aliases, by_key)
 
     games = []
-    for region in PAGES:
-        wikitext = (LIQUIPEDIA_RAW_DIR / f"{region}.txt").read_text(encoding="utf-8")
-        region_games = parse_wikitext(wikitext, region, resolve)
-        print(f"[+] {region}: {len(region_games)} games")
-        games += region_games
+    for name, region, page, _ in PAGES:
+        wikitext = (LIQUIPEDIA_RAW_DIR / f"{name}.txt").read_text(encoding="utf-8")
+        page_games = parse_wikitext(wikitext, region, resolve)
+        print(f"[+] {page}: {len(page_games)} games")
+        games += page_games
 
     out = {
-        "source": "Liquipedia (CC-BY-SA 3.0): MPL ID/PH/MY Season 18 playoffs",
+        "source": f"Liquipedia (CC-BY-SA 3.0): MPL ID/PH/MY Season {SEASON} regular season + playoffs",
         "note": "pick/ban lists are per team; their order is not guaranteed to be draft order",
         "games": games,
     }
