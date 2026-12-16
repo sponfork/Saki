@@ -1,13 +1,14 @@
 """Tests for scraper.parse and scraper.names.
 
 Fixture pages (tests/fixtures/mlbbhub_pages.json) are real raw pages chosen for tricky cases:
-  silvanna        - long lists; the old parser kept 5 of 17 counters
-  brody           - has an unmeasured KIT MATCHUPS section that must be ignored
+Refreshed from the Dec 2026 page layout (mlbbhub dropped "RANKED DATA" and "Who counters X").
+  silvanna        - long list (15 counters)
+  brody           - unmeasured KIT MATCHUPS section must be ignored; ad text glued onto "peaks here"
   vexana          - no measured game phase
-  minotaur        - two roles; ad text glued onto lines
-  popol-and-kupa  - one hero whose name contains "and"
-  x-borg          - display name with a dot
-  kagura          - ad text glued onto the "peaks here" line
+  minotaur        - two roles; the page names no lane at all
+  popol-and-kupa  - one hero whose name contains "and"; two lanes
+  x-borg          - display name with a dot; longest lists (20 / 16)
+  kagura          - lane only from the small hints (no "Also in Kagura's lane")
 """
 import json
 from pathlib import Path
@@ -15,7 +16,7 @@ from pathlib import Path
 import pytest
 
 from scraper.names import normalize_name, slugify
-from scraper.parse import ParseError, build_heroes, parse_page, parse_ranked_list
+from scraper.parse import ParseError, build_heroes, parse_lanes, parse_page, parse_ranked_list
 
 FIXTURES = Path(__file__).parent / "fixtures" / "mlbbhub_pages.json"
 
@@ -54,18 +55,18 @@ def test_slugify():
 
 def test_silvanna_keeps_every_counter(parsed):
     h = parsed["silvanna"]
-    assert len(h["countered_by"]) == 17
-    assert h["countered_by"][0] == {"name": "Khufra", "edge_pp": 3.4}
-    # Belerick (#3) was dropped by the old regex parser.
-    assert {"name": "Belerick", "edge_pp": 3.1} in h["countered_by"]
+    assert len(h["countered_by"]) == 15
+    assert h["countered_by"][0] == {"name": "Edith", "edge_pp": 3.7}
+    assert h["countered_by"][2] == {"name": "Barats", "edge_pp": 3.1}
+    assert h["countered_by"][-1] == {"name": "Sora", "edge_pp": 1.7}
     assert len(h["strong_against"]) == 6
-    assert h["strong_against"][0] == {"name": "Aamon", "edge_pp": 2.8}
+    assert h["strong_against"][0] == {"name": "Valentina", "edge_pp": 2.8}
 
 
 def test_header_fields(parsed):
     h = parsed["silvanna"]
     assert (h["name"], h["title"], h["roles"], h["lanes"], h["win_rate"]) == (
-        "Silvanna", "Imperial Knightess", ["Fighter"], ["EXP"], 51.3)
+        "Silvanna", "Imperial Knightess", ["Fighter"], ["EXP"], 51.8)
     assert (h["peak_phase"], h["weak_phase"]) == ("late", "early")
 
 
@@ -91,8 +92,24 @@ def test_no_phase_separation(parsed):
 
 
 def test_phase_with_glued_ad_text(parsed, pages):
-    assert "peaks hereTry Action Games" in pages["kagura"]
-    assert parsed["kagura"]["peak_phase"] is not None
+    assert "peaks hereTry Action Games" in pages["brody"]
+    assert parsed["brody"]["peak_phase"] == "early"
+
+
+def test_lane_from_hints(parsed, pages):
+    assert "'s lane (" not in pages["kagura"]
+    assert parsed["kagura"]["lanes"] == ["Mid"]
+
+
+def test_lane_from_override_file(parsed, pages):
+    # Minotaur's page names no lane, so it comes from scraper/lane_overrides.json.
+    assert "'s lane (" not in pages["minotaur"] and "LANE COUNTERS FOR" not in pages["minotaur"]
+    assert parsed["minotaur"]["lanes"] == ["Roam"]
+
+
+def test_no_lane_and_no_override_raises():
+    with pytest.raises(ParseError, match="lane_overrides"):
+        parse_lanes("brand-new-hero", "no lane words here")
 
 
 def test_display_names_with_punctuation(parsed):
@@ -108,7 +125,7 @@ def test_lists_sorted_by_edge(parsed):
 
 
 def test_count_mismatch_raises():
-    broken = "RANKED DATA\n3\n\n1\nKhufra\n\nblurb\n\nwin rate edge of 3.4 percentage points\n"
+    broken = "\n3\n1\nKhufra\n\nblurb\n\nwin rate edge of 3.4 percentage points\n"
     stated, entries = parse_ranked_list(broken)
     assert (stated, len(entries)) == (3, 1)  # parse_page turns this mismatch into a ParseError
 

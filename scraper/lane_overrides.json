@@ -1,0 +1,4 @@
+{
+  "_note": "Lanes for heroes whose mlbbhub page names no lane at all. Used only then; a lane on the page always wins. Check after each patch.",
+  "minotaur": ["Roam"]
+}

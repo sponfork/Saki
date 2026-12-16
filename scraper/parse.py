@@ -7,8 +7,9 @@ Each page's text is the browser's rendering of mlbbhub.com/counter/<slug>. The p
     Fighter                     <- role (1 or 2 lines)
     51.3% WR                    <- overall win rate
     ...
+    The best Silvanna counters in Mobile Legends right now: ...   <- display name
+    ...
     PROVEN COUNTERS             <- heroes that beat this one
-    RANKED DATA
     17                          <- how many the site says it measured
     ...
     1                           <- rank
@@ -25,12 +26,13 @@ Run from the repo root:  python -m scraper.parse
 """
 import json
 import re
+from functools import cache
 
 from scraper.names import normalize_name, slugify
-from scraper.paths import HEROES, MLBBHUB_RAW
+from scraper.paths import HEROES, LANE_OVERRIDES, MLBBHUB_RAW
 
 EDGE_RE = re.compile(r"^win rate edge of (-?[\d.]+) percentage points$")
-SECTION_ENDS = ("KIT MATCHUPS", "HEROES ", "COUNTERS FOR ", "GAME PHASE ANALYSIS", "FREQUENTLY ASKED")
+SECTION_ENDS = ("KIT MATCHUPS", "HEROES ", "COUNTERS FOR ", "WHEN TO FIGHT ")
 
 
 class ParseError(ValueError):
@@ -48,10 +50,10 @@ def _section(text: str, start_marker: str) -> str:
 
 
 def parse_ranked_list(section: str) -> tuple[int, list[dict]]:
-    """Parse a 'RANKED DATA' list. Returns (count the site states, entries in page order)."""
-    m = re.search(r"RANKED DATA\n(\d+)\n", section)
+    """Parse a measured list (its header already cut off). Returns (count the site states, entries in page order)."""
+    m = re.match(r"\n(\d+)\n", section)
     if not m:
-        raise ParseError("no 'RANKED DATA' count")
+        raise ParseError("no stated count under the section header")
     stated = int(m.group(1))
 
     lines = section[m.end():].split("\n")
@@ -76,10 +78,46 @@ def parse_ranked_list(section: str) -> tuple[int, list[dict]]:
     return stated, entries
 
 
+@cache
+def lane_overrides() -> dict[str, list[str]]:
+    """Hand-kept lanes (scraper/lane_overrides.json) for heroes whose page names no lane."""
+    with open(LANE_OVERRIDES, encoding="utf-8") as f:
+        return {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+
+
+LANE_NAMES = {"exp": "EXP", "jungle": "Jungle", "roam": "Roam", "mid": "Mid", "gold": "Gold"}
+
+
+def parse_lanes(slug: str, text: str) -> list[str]:
+    """The hero's lane(s), e.g. ["Jungle", "EXP"].
+
+    Best source: "Also in Bane's lane (Jungle / EXP): ..." gives every lane, in order. The site only
+    writes it when a same-lane hero counters this one, so other pages need the smaller hints below,
+    each naming one lane: the intro ("In Roam lane: Marcel."), "No Gold lane hero has an edge over ...",
+    and the per-lane headers ("BEST EXP LANE COUNTERS FOR BANE"). If the page names no lane at all,
+    the hero must be in scraper/lane_overrides.json, otherwise this fails loudly.
+    """
+    full = set(re.findall(r"'s lane \(([^)]+)\)", text))
+    if len(full) > 1:
+        raise ParseError(f"{slug}: conflicting lane statements {full}")
+    if full:
+        return [lane.strip() for lane in full.pop().split("/")]
+
+    hints = (re.findall(r"right now: [^\n]*?In (\w+) lane:", text)
+             + re.findall(r"\nNo (\w+) lane hero has an edge over ", text)
+             + re.findall(r"\nBEST (\w+) LANE COUNTERS FOR ", text))
+    lanes = sorted({LANE_NAMES[h.lower()] for h in hints if h.lower() in LANE_NAMES})
+    if lanes:
+        return lanes
+    if slug in lane_overrides():
+        return list(lane_overrides()[slug])
+    raise ParseError(f"{slug}: page names no lane; add it to scraper/lane_overrides.json")
+
+
 def parse_page(slug: str, text: str) -> dict:
     """Parse one hero's page into a dict. Matchup entries still hold display names."""
     # Display name with real capitalisation, e.g. "Yi Sun-shin", "X.Borg".
-    m = re.search(r"Who counters (.+?) in Mobile Legends\?", text)
+    m = re.search(r"The best (.+?) counters in Mobile Legends right now", text)
     if not m:
         raise ParseError(f"{slug}: display name not found")
     name = m.group(1)
@@ -90,10 +128,7 @@ def parse_page(slug: str, text: str) -> dict:
         raise ParseError(f"{slug}: hero info block not found")
     title, roles, win_rate = m.group(1), m.group(2).split(), float(m.group(3))
 
-    lanes_found = set(re.findall(r"'s lane \(([^)]+)\)", text))
-    if len(lanes_found) != 1:
-        raise ParseError(f"{slug}: expected one lane statement, found {lanes_found}")
-    lanes = [lane.strip() for lane in lanes_found.pop().split("/")]
+    lanes = parse_lanes(slug, text)
 
     # Game phases: each of EARLY/MID/LATE is followed by its range line, then e.g. "Silvanna peaks here".
     phases = {}
@@ -105,7 +140,7 @@ def parse_page(slug: str, text: str) -> dict:
     if len(phases) != 3:
         raise ParseError(f"{slug}: expected 3 game phases, found {list(phases)}")
 
-    updated = re.search(r"Counter data updated\n(.+)\n", text)
+    updated = re.search(r"\nUpdated\n(.+)\n", text)
 
     counters_stated, countered_by = parse_ranked_list(_section(text, "PROVEN COUNTERS"))
     strong_stated, strong_against = parse_ranked_list(_section(text, " IS STRONG AGAINST"))

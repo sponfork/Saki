@@ -105,7 +105,8 @@ git add data worker/test/fixtures && git commit -m "Refresh data for patch X" &&
 ```
 
 The parser fails loudly if a page's count doesn't match what was parsed, and the data tests fail if
-pages from different scrapes are mixed. To add a Liquipedia tournament, add its page to `PAGES` in
+pages from different scrapes are mixed. If a hero's page names no lane at all (Minotaur, Dec 2026 layout), the parser stops
+and asks for it in `scraper/lane_overrides.json`, a small hand-kept file; a lane on the page always wins. To add a Liquipedia tournament, add its page to `PAGES` in
 `scraper/liquipedia.py`.
 
 **Tests:** run them before pushing code changes. Nothing needs to run on a schedule: the live site has
