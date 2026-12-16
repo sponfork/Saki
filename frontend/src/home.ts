@@ -15,10 +15,10 @@ export const PRO_SOURCE = 'MPL S18'
  */
 export const EXAMPLE = {
   blue: ['tigreal', 'ling'], // roam + jungle, so EXP is open for Chou
-  red: ['x-borg', 'joy'], // Chou's only edge here is +3.1 pp into X.Borg
+  red: ['x-borg', 'joy'], // Chou's only edge here is +2.8 pp into X.Borg
   pick: 'chou',
-  factors: { counter: 3.1, lane: 3.0, meta: 1.1 },
-  note: 'Counters X.Borg (+3.1 pp) and fills blue’s open EXP lane.',
+  factors: { counter: 2.8, lane: 3.0, meta: 1.1 },
+  note: 'Counters X.Borg (+2.8 pp) and fills blue’s open EXP lane.',
   // MPL order for the first 10 steps; b/r = side. The first 6 are bans.
   done: 'b r b r b r b r r b'.split(' '),
   total: 20,

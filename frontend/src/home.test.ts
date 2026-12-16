@@ -30,7 +30,7 @@ describe('homepage facts', () => {
   })
 
   it('example factors add up to the score, with lane at its flat value', () => {
-    expect(exampleScore()).toBe(7.2)
+    expect(exampleScore()).toBe(6.9)
     expect(EXAMPLE.factors.lane).toBe(3.0)
   })
 })
