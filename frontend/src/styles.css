@@ -311,8 +311,6 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .hero-head { position: relative; display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap; padding: 8px 0 28px; border-bottom: 1px solid var(--line); }
 .hero-banner { display: none; }
 
-.hero-head-art { width: 200px; height: 200px; flex: none; background: var(--raised); }
-.hero-head-art .hex-img { width: 100%; height: 100%; }
 .hero-title { margin: 4px 0 14px; }
 .facts { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 0; }
 .facts dd { margin: 4px 0 0; font-size: 16px; }
@@ -515,3 +513,19 @@ html:has(.hero-dock) { scroll-padding-bottom: 88px; } /* tabbing to a hero never
 @media (prefers-reduced-motion: reduce) {
   .dock-body, .edge-chip, .ex-seg, .ex-slot-try .ex-portrait { animation: none; }
 }
+
+/* ---- 3D hero card (hero pages) ---- */
+/* perspective = how close the camera is; preserve-3d keeps each layer at its own depth. */
+.card3d { width: 260px; height: 300px; flex: none; perspective: 800px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.card3d-body { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1); }
+.card3d-body[data-active] { transition-duration: 90ms; }
+.card3d-art { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius); background: var(--raised); box-shadow: 0 0 0 1px var(--line); }
+.card3d-img { width: 100%; height: 100%; }
+.card3d-depth { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.card3d-shine { position: absolute; inset: -50%; pointer-events: none; opacity: 0; transform: translate(var(--gx, 0%), var(--gy, 0%)); transition: opacity 200ms ease; background: radial-gradient(circle, rgb(255 255 255 / 0.28), transparent 45%); }
+.card3d-body[data-active] .card3d-shine { opacity: 1; }
+.card3d-frame { position: absolute; inset: 14px; border: 1px solid rgb(237 241 248 / 0.55); border-radius: var(--radius-sm); transform: translateZ(28px); pointer-events: none; }
+.card3d-label { position: absolute; left: 24px; bottom: 24px; max-width: calc(100% - 48px); padding: 8px 12px; display: flex; flex-direction: column; background: var(--bg); border-radius: var(--radius-sm); transform: translateZ(55px); pointer-events: none; }
+.card3d-role { font: 600 12px var(--display); letter-spacing: 0.12em; color: var(--muted); }
+.card3d-name { font: 700 24px/1.1 var(--display); letter-spacing: 0.04em; }
+@media (prefers-reduced-motion: reduce) { .card3d-body, .card3d-shine { transition: none; } }

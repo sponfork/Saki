@@ -47,6 +47,7 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Parse data: `python -m scraper.parse`
 - Fill missing mlbbhub pages: `python -m scraper.mlbbhub` (full re-scrape after a patch: `--all`, then re-parse)
 - Hero portraits (Moonton art, gitignored, never commit): `cd frontend && npm run portraits` (`-- --force` after a patch)
+- Depth maps for the 3D hero cards (gitignored, optional, run after new portraits): see `scripts/make_depth_maps.py`
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   - Current-season games: add `--season` to both (re-run while M8 is on; pages and cutoff are in `scraper/liquipedia.py`)
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)

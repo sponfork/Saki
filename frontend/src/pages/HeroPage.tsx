@@ -2,7 +2,7 @@ import * as m from 'motion/react-m'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError, getHero, type HeroProfile } from '../api'
-import { Portrait } from '../components/Portrait'
+import { HeroCard3D } from '../components/HeroCard3D'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
 
@@ -53,7 +53,7 @@ export function HeroPage() {
           <>
             <section className="hero-head" aria-labelledby="hero-name">
               <div className="hero-banner" aria-hidden="true" style={{ backgroundImage: `url(/portraits/${hero.slug}.jpg)` }} />
-              <div className="hex hero-head-art"><Portrait slug={hero.slug} name={hero.name} className="hex-img" /></div>
+              <HeroCard3D key={hero.slug} slug={hero.slug} name={hero.name} role={hero.roles.join(' / ')} />
               <div>
                 <h1 id="hero-name" className="page-title" tabIndex={-1}>{hero.name.toUpperCase()}</h1>
                 {hero.title && <p className="muted hero-title">{hero.title}</p>}
