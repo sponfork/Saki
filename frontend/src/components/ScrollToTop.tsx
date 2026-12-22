@@ -14,8 +14,9 @@ export function ScrollToTop() {
     // Wait for the old page's 120 ms fade-out, so it doesn't visibly jump to the top first.
     const focus = () => document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true })
     const t1 = window.setTimeout(() => { window.scrollTo(0, 0); focus() }, 130)
-    // The heading may only appear once data loads: try again a little later.
-    const t2 = window.setTimeout(focus, 500)
+    // The heading may only appear once data loads: try again a little later, unless the visitor
+    // is already somewhere (stealing focus from the hero search would eat what they type).
+    const t2 = window.setTimeout(() => { if (document.activeElement === document.body) focus() }, 500)
     return () => { window.clearTimeout(t1); window.clearTimeout(t2) }
   }, [pathname])
   return null
