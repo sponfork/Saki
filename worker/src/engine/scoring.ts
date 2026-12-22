@@ -105,7 +105,7 @@ export function scorePick(state: DraftState, side: Side, c: string, data: GameDa
 
   const duos = allies.map((a) => [a, ...duo(data, c, a)] as const).filter(([, games]) => games >= MIN_SYNERGY_GAMES)
   if (duos.length) {
-    factors.synergy = round2(WEIGHTS.synergy * formatOf(state).pro_weight * sum(duos.map(([, games, wins]) => (100 * wins) / games - 50)))
+    factors.synergy = round2(WEIGHTS.synergy * formatOf(state).synergy_weight * sum(duos.map(([, games, wins]) => (100 * wins) / games - 50)))
     for (const [a, games, wins] of duos) evidence.push({ type: 'synergy', hero: a, games, wins })
   }
 

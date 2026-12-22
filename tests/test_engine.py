@@ -246,14 +246,16 @@ def test_synergy_ignores_duos_below_the_minimum():
     assert not [e for e in s.evidence if e["type"] == "synergy"]
 
 
-def test_losing_duo_is_negative_and_ranked_counts_it_less():
+def test_losing_duo_is_negative_and_ranked_counts_it_fully():
     from backend.engine.scoring import MIN_SYNERGY_GAMES
     data = _duo_data(MIN_SYNERGY_GAMES, 0)  # lost every game together
     mpl = score_pick(_blue_has_gold(), "blue", "target", data).factors["synergy"]
     assert mpl < 0
     ranked_state = DraftState("ranked", ("a",) * 10 + ("gold", "killer", "roam"))
     ranked = score_pick(ranked_state, "blue", "target", data).factors["synergy"]
-    assert mpl < ranked < 0  # same sign, scaled down by ranked's pro_weight
+    assert ranked == mpl  # ranked's synergy_weight is 1.0, though its pro_weight is 0.25
+    assert FORMATS["ranked"].synergy_weight > FORMATS["ranked"].pro_weight
+    assert FORMATS["ranked_stack"].synergy_weight == FORMATS["ranked_stack"].pro_weight  # not set: same as pro_weight
 
 
 def test_strong_duo_outweighs_a_typical_counter_edge():

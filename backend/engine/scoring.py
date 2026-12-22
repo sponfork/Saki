@@ -12,7 +12,8 @@ PICK score for team S choosing hero c:
   meta            + ranked win rate above 50%, + pro presence (picked/banned rate)
                     x the format's pro_weight (MPL 1.0, Ranked 0.25: pro data is all MPL)
   synergy         + for each ally c was picked with in at least MIN_SYNERGY_GAMES MPL games:
-                    (their win rate together - 50%), x the format's pro_weight. A duo that
+                    (their win rate together - 50%), x the format's synergy_weight (same as
+                    pro_weight unless set; Ranked sets 1.0). A duo that
                     lost more than it won counts against c. Smaller samples are ignored:
                     a 3-0 duo is luck as often as it is synergy.
 
@@ -46,7 +47,7 @@ WEIGHTS = {
     "pro_presence_ban": 4.0,   # x presence (0..1)
     "threat": 1.0,         # per pp
     "enemy_lane": 1.0,     # flat bonus
-    "synergy": 0.15,       # per % the duo won above 50 (a 70% duo = +3.0 in MPL, like filling a lane)
+    "synergy": 0.15,       # per % the duo won above 50 (a 70% duo = +3.0, like filling a lane)
 }
 
 # A pro duo needs this many games together before it counts as synergy. Below it,
@@ -130,7 +131,7 @@ def score_pick(state: DraftState, side: str, c: str, data: GameData) -> Suggesti
     duos = [(a, *data.duo(c, a)) for a in allies]
     duos = [(a, games, wins) for a, games, wins in duos if games >= MIN_SYNERGY_GAMES]
     if duos:
-        factors["synergy"] = round(WEIGHTS["synergy"] * state.format.pro_weight
+        factors["synergy"] = round(WEIGHTS["synergy"] * state.format.synergy_weight
                                    * sum(100 * wins / games - 50 for _, games, wins in duos), 2)
         evidence += [{"type": "synergy", "hero": a, "games": games, "wins": wins} for a, games, wins in duos]
 
