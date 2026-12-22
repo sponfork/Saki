@@ -384,14 +384,25 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .ex-portrait { width: 100%; height: 100%; }
 .ex-vs { font: 700 20px var(--display); color: var(--faint); padding-bottom: 10px; }
 .ex-suggest { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
-.ex-pick { display: flex; justify-content: space-between; align-items: flex-end; }
-.ex-pick-name { display: flex; flex-direction: column; gap: 2px; }
-.ex-pick-name .eyebrow { color: var(--gold); }
-.ex-pick-name strong { font: 700 34px/1 var(--display); letter-spacing: 0.04em; }
-.ex-score { font: 700 34px/1 var(--display); color: var(--gold); }
-.ex-bar { display: flex; gap: 2px; height: 8px; }
-.ex-bar span { display: block; }
-.ex-note { margin: 0; font-size: 15px; color: var(--text-2); }
+.ex-prompt { margin: 0; font: 700 24px/1.2 var(--display); }
+.ex-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ex-option { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px 8px 8px; border: 0; background: var(--raised); color: var(--text); text-align: left; cursor: pointer; }
+.ex-option:hover { background: #20324f; }
+.ex-option[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--gold); }
+.ex-option[aria-pressed='true']:focus-visible { box-shadow: inset 0 0 0 2px var(--gold), 0 0 0 3px var(--brand-text); }
+.ex-option-img { width: 40px; height: 40px; flex: none; }
+.ex-option-name { flex: 1; min-width: 0; font: 700 18px var(--display); letter-spacing: 0.04em; }
+.ex-option-score { font: 700 20px var(--display); color: var(--gold); }
+.ex-slot-try { box-shadow: none; outline: 2px dashed var(--gold); }
+.ex-slot-try .ex-portrait { animation: fade-in 180ms ease-out; }
+.ex-bar { display: flex; align-items: center; height: 16px; }
+.ex-bar span { display: block; height: 10px; flex: none; }
+.ex-bar .ex-zero { width: 2px; height: 16px; background: var(--text); margin-right: -2px; z-index: 1; }
+.ex-seg { transform-origin: left center; animation: grow-x 180ms ease-out; }
+.ex-seg-neg { transform-origin: right center; }
+.ex-note::first-letter { text-transform: uppercase; }
+.ex-note { margin: 0; min-height: 1.5em; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.ex-suggest .home-btn { align-self: flex-start; }
 
 /* the score explained: three factors on rules, not in cards */
 .home-score { display: flex; flex-direction: column; gap: 20px; }
@@ -420,10 +431,12 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
   .home-h2 { font-size: 32px; }
   .home-factors > div { grid-template-columns: 1fr; gap: 4px; }
   .ex-card { padding: 16px; }
-  .ex-slots { gap: 3px; }
-  .ex-slot { width: 28px; height: 28px; }
-  .ex-faceoff { gap: 8px; }
-  .ex-vs { font-size: 15px; padding-bottom: 4px; }
+  .ex-faceoff { flex-direction: column; align-items: stretch; gap: 14px; }
+  .ex-slot { flex: 1; width: auto; height: auto; aspect-ratio: 1; }
+  .ex-vs { display: none; }
+  .ex-options { grid-template-columns: 1fr; }
+  .ex-note { min-height: 4.5em; }
+  .ex-suggest .home-btn { align-self: stretch; }
   .ex-head { flex-direction: column; gap: 4px; }
 }
 /* Draft and hero-page sections sit on a top rule, not in boxes. */
@@ -438,6 +451,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .hero-panels > .panel:nth-child(1) { border-top-color: var(--seg-counter); }
 .hero-panels > .panel:nth-child(2) { border-top-color: var(--risk); }
 .draft-cta { font-size: 16px; letter-spacing: 0.04em; }
+
 
 /* ---- hero preview: dock, matchup chips, type-to-pick ---- */
 @keyframes fade-in { from { opacity: 0; } }

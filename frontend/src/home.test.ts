@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest'
 import formats from '../../backend/engine/formats.json'
 import heroes from '../../data/heroes.json'
 import pro from '../../data/pro_matches.json'
-import { EXAMPLE, exampleScore, FORMAT_COUNT, HERO_COUNT, PRO_GAMES } from './home'
+import { buildGameData } from '../../worker/src/engine/data'
+import { apply, currentStep, newDraft } from '../../worker/src/engine/draft'
+import { suggest } from '../../worker/src/engine/scoring'
+import { factorRows, explainFactor } from './evidence'
+import { EXAMPLE, EXAMPLE_CHOICES, EXAMPLE_NAMES, EXAMPLE_PICKS, FORMAT_COUNT, HERO_COUNT, PRO_GAMES } from './home'
+
+const nameOf = (s: string) => EXAMPLE_NAMES[s] ?? s
 
 describe('homepage facts', () => {
   it('matches the committed pro data', () => {
@@ -11,26 +17,34 @@ describe('homepage facts', () => {
     expect(Object.values(formats).filter((f) => !('test' in f && f.test)).length).toBe(FORMAT_COUNT) // test modes aren't counted
   })
 
-  it('example draft uses real heroes and a real MPL turn order', () => {
-    const slugs = new Set(heroes.heroes.map((h) => h.slug))
-    for (const s of [...EXAMPLE.blue, ...EXAMPLE.red, EXAMPLE.pick]) expect(slugs.has(s)).toBe(true)
-    const mpl = formats.mpl
-    expect(mpl.steps.length).toBe(EXAMPLE.total)
-    expect(mpl.steps.slice(0, EXAMPLE.done.length).map((s) => s.side[0])).toEqual(EXAMPLE.done)
-    expect(mpl.steps[EXAMPLE.done.length].side).toBe('blue') // blue is on the clock
+  it('example picks are exactly what the engine suggests', () => {
+    const data = buildGameData(heroes, pro)
+    const state = EXAMPLE_CHOICES.reduce((s, c) => apply(s, c, data), newDraft(EXAMPLE.format))
+    expect(currentStep(state)).toMatchObject({ side: 'blue', action: 'pick' })
+    const { heroes: known } = data
+    expect(suggest(state, data, 3).map((s) => ({ ...s, name: known.get(s.slug)!.name }))).toEqual(EXAMPLE_PICKS)
   })
 
-  it('example counter factor is Chou’s real edge into the red picks', () => {
-    const pick = heroes.heroes.find((h) => h.slug === EXAMPLE.pick)!
-    const edges = new Map(pick.strong_against.map((e) => [e.slug, e.edge_pp]))
-    const countered = new Map(pick.countered_by.map((e) => [e.slug, e.edge_pp]))
-    const sum = EXAMPLE.red.reduce((t, s) => t + (edges.get(s) ?? 0), 0)
-    expect(sum).toBeCloseTo(EXAMPLE.factors.counter, 5)
-    expect(EXAMPLE.red.every((s) => !countered.has(s))).toBe(true) // no hidden penalty
+  it('example card shows the same draft it hands to the board', () => {
+    const steps = formats.mpl.steps.slice(0, EXAMPLE_CHOICES.length)
+    const picks = (side: string) => EXAMPLE_CHOICES.filter((_, i) => steps[i].side === side && steps[i].action === 'pick')
+    expect(picks('blue')).toEqual(EXAMPLE.blue)
+    expect(picks('red')).toEqual(EXAMPLE.red)
+    expect(steps.map((s) => s.side[0])).toEqual(EXAMPLE.done)
+    expect(formats.mpl.steps.length).toBe(EXAMPLE.total)
   })
 
-  it('example factors add up to the score, with lane at its flat value', () => {
-    expect(exampleScore()).toBe(6.9)
-    expect(EXAMPLE.factors.lane).toBe(3.0)
+  it('fallback names are real and cover every hero the example mentions', () => {
+    const real = new Map(heroes.heroes.map((h) => [h.slug, h.name]))
+    for (const [slug, name] of Object.entries(EXAMPLE_NAMES)) expect(real.get(slug)).toBe(name)
+    const mentioned = EXAMPLE_PICKS.flatMap((p) => p.evidence.flatMap((e) => e.hero ?? []))
+    for (const s of [...EXAMPLE.blue, ...EXAMPLE.red, ...mentioned]) expect(EXAMPLE_NAMES).toHaveProperty(s)
+  })
+
+  it('shows every factor, each explained, adding up to the score', () => {
+    for (const p of EXAMPLE_PICKS) {
+      expect(Object.values(p.factors).reduce((a, b) => a + b, 0)).toBeCloseTo(p.score, 5)
+      for (const f of factorRows(p)) expect(explainFactor(p, f.key, nameOf)).not.toBe('')
+    }
   })
 })
