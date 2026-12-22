@@ -29,6 +29,7 @@ export function Portrait({ slug, name, className = '' }: Props) {
       src={`/portraits/${slug}.jpg`}
       alt=""
       loading="lazy"
+      draggable={false}
       onError={() => setFailedSlug(slug)}
     />
   )

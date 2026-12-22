@@ -438,3 +438,66 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .hero-panels > .panel:nth-child(1) { border-top-color: var(--seg-counter); }
 .hero-panels > .panel:nth-child(2) { border-top-color: var(--risk); }
 .draft-cta { font-size: 16px; letter-spacing: 0.04em; }
+
+/* ---- hero preview: dock, matchup chips, type-to-pick ---- */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+html:has(.hero-dock) { scroll-padding-bottom: 88px; } /* tabbing to a hero never hides it behind the dock */
+.has-dock { padding-bottom: 96px; }
+.hero-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; height: 72px; background: var(--panel); border-top: 1px solid var(--line); }
+.dock-body { max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 16px; animation: fade-in 100ms ease-out; }
+.dock-portrait { width: 48px; height: 48px; flex: none; }
+.dock-who { flex: 0 0 210px; min-width: 0; display: flex; flex-direction: column; }
+.dock-name { font: 700 20px var(--display); letter-spacing: 0.04em; }
+.dock-score { flex: 0 0 64px; font: 700 28px var(--display); }
+.dock-why { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.dock-factors { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 16px; overflow: hidden; white-space: nowrap; }
+.dock-factors li { display: flex; align-items: center; gap: 6px; }
+.dock-factors i { width: 10px; height: 10px; flex: none; }
+.dock-lines { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-close { position: absolute; top: 50%; right: 12px; width: 44px; padding: 0; transform: translateY(-50%); }
+.dock-close:active:not(:disabled) { transform: translateY(-50%) scale(0.97); }
+.is-held .dock-body { padding-right: 72px; }
+
+.edge-chip { position: absolute; right: 3px; bottom: 3px; padding: 1px 5px; border-radius: 2px; background: var(--bg); color: var(--text); font: 700 12px/1.4 var(--display); letter-spacing: 0.04em; animation: fade-in 120ms ease-out; }
+.edge-chip-bad { background: var(--risk); color: var(--bg); }
+
+.hero-next::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--text); border-radius: var(--radius); pointer-events: none; }
+.badge-next { top: auto; bottom: 6px; background: var(--text); }
+.find-key { font: 600 12px var(--body); color: var(--muted); white-space: nowrap; }
+.heroes { scroll-margin-top: 16px; }
+.grid-status { margin: 0; min-height: 20px; line-height: 20px; }
+.hint-touch { display: none; }
+/* A long press opens the dock, so switch off the phone's own long-press menu and text selection. */
+.hero, .why-row { touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+@media (hover: none) {
+  .hint-touch { display: inline; }
+  .hint-mouse, .find-key { display: none; }
+}
+@media (max-width: 640px) {
+  .find-key { display: none; }
+  .has-dock { padding-bottom: 96px; }
+  .hero-dock { display: none; }
+  .hero-dock.is-held { display: block; bottom: 72px; height: auto; max-height: 132px; overflow: hidden; }
+  .dock-body, .is-held .dock-body { height: auto; padding: 8px 16px; flex-wrap: wrap; gap: 4px 10px; }
+  .dock-portrait { width: 40px; height: 40px; }
+  .dock-who { flex: 1 1 0; }
+  .dock-score { flex: none; margin-right: 52px; font-size: 24px; }
+  .dock-why { flex: 1 1 100%; }
+  .dock-factors { flex-wrap: wrap; gap: 0 12px; }
+  .dock-lines { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .dock-close { top: 6px; right: 12px; transform: none; }
+  .dock-close:active:not(:disabled) { transform: scale(0.97); }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  /* Five factors don't fit on one line here: let them wrap, in a slightly taller dock. */
+  .hero-dock { height: 96px; }
+  .has-dock { padding-bottom: 120px; }
+  html:has(.hero-dock) { scroll-padding-bottom: 112px; }
+  .dock-body { gap: 10px; }
+  .dock-who { flex-basis: 150px; }
+  .dock-factors { flex-wrap: wrap; gap: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock-body, .edge-chip, .ex-seg, .ex-slot-try .ex-portrait { animation: none; }
+}

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import {
-  ApiError, explain, getFormats, getHeroes, suggest,
-  type DraftFormat, type Hero, type SuggestOut,
+  ApiError, explain, getFormats, getHero, getHeroes, suggest,
+  type DraftFormat, type Hero, type HeroProfile, type SuggestOut,
 } from './api'
 import { FaceOff } from './components/FaceOff'
+import { HeroDock } from './components/HeroDock'
 import { HeroGrid, type Taken } from './components/HeroGrid'
 import { LaneBoard } from './components/LaneBoard'
 import { MatchupPanel } from './components/MatchupPanel'
@@ -12,17 +14,27 @@ import { Timeline } from './components/Timeline'
 import { WhyPicks } from './components/WhyPicks'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
-import { banPhaseEnd, SKIP } from './draft'
+import { banPhaseEnd, heroesFor, SKIP } from './draft'
 import type { Lane } from './lanes'
+import { edgeChips, profileEvidence } from './preview'
 
 const NO_COMMENTARY: Commentary = { text: null, loading: false, error: null }
+const TOP = 20 // the API's maximum: the rows show 3, the dock can explain all 20
+
+/** The homepage's example hands over its draft as router state: { choices: [...] }. */
+function handedOver(state: unknown): string[] {
+  const c = (state as { choices?: unknown } | null)?.choices
+  return Array.isArray(c) && c.every((x) => typeof x === 'string') ? c : []
+}
 
 export default function App() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [heroes, setHeroes] = useState<Hero[]>([])
   const [formats, setFormats] = useState<DraftFormat[]>([])
   const [formatId, setFormatId] = useState('mpl')
   // The whole draft is this list: the hero chosen at each step, in order.
-  const [choices, setChoices] = useState<string[]>([])
+  const [choices, setChoices] = useState<string[]>(() => handedOver(location.state))
   const [result, setResult] = useState<SuggestOut | null>(null)
   const [lane, setLane] = useState<Lane | null>(null) // lane filter for suggestions (null = any)
   const [resultLane, setResultLane] = useState<Lane | null>(null) // the filter `result` was made with
@@ -32,8 +44,15 @@ export default function App() {
   const askCtrl = useRef<AbortController | null>(null)
   const [loadTry, setLoadTry] = useState(0) // bump to retry loading heroes/formats
   const [pendingFormat, setPendingFormat] = useState<string | null>(null) // asked to switch mid-draft
+  const [preview, setPreview] = useState<{ slug: string; held: boolean } | null>(null) // hero under the mouse, focus or a long press
+  const [nextSlug, setNextSlug] = useState<string | null>(null) // the hero Enter would choose in the search box
+  const [profiles, setProfiles] = useState(new Map<string, HeroProfile>()) // hero pages fetched for previews
+  const [announcement, setAnnouncement] = useState('') // read out by screen readers after each move
 
   useEffect(() => { document.title = 'Saki · MLBB draft coach' }, [])
+
+  // Forget the handed-over draft once it's loaded, or a page refresh would bring it back.
+  useEffect(() => { if (location.state) navigate(location.pathname, { replace: true, state: null }) }, [location, navigate])
 
   useEffect(() => {
     Promise.all([getHeroes(), getFormats()])
@@ -47,7 +66,7 @@ export default function App() {
     const ctrl = new AbortController()
     askCtrl.current?.abort()
     setCommentary(NO_COMMENTARY)
-    suggest(formatId, choices, 5, lane, ctrl.signal)
+    suggest(formatId, choices, TOP, lane, ctrl.signal)
       .then((r) => {
         setResult(r)
         setResultLane(lane)
@@ -93,7 +112,7 @@ export default function App() {
   // not clickable, instead of flashing empty. Anything that acts uses only fresh data.
   const step = result?.step ?? null
   const shown = result?.suggestions ?? []
-  const suggestions = loading ? [] : shown
+  const suggestions = useMemo(() => (loading ? [] : result?.suggestions ?? []), [loading, result])
   const top = suggestions[0]
 
   const taken = useMemo(() => {
@@ -104,7 +123,14 @@ export default function App() {
   const ranks = useMemo(() => new Map(suggestions.slice(0, 4).map((s, i) => [s.slug, i + 1])), [suggestions])
   const threat = top?.evidence.find((e) => e.type === 'open_counter')?.hero ?? null
 
-  const choose = (slug: string) => { if (!result?.done) setChoices((c) => [...c, slug]) }
+  const turn = format?.steps[choices.length] ?? null // whose move it is, known without waiting for the engine
+  const choose = useCallback((slug: string) => {
+    if (!format || !turn) return
+    // Checked again inside the update, so two very fast inputs can't draft a hero twice.
+    setChoices((c) => (c.length >= format.steps.length || (slug !== SKIP && c.includes(slug)) ? c : [...c, slug]))
+    setPreview(null)
+    setAnnouncement(slug === SKIP ? `${turn.side} ban skipped` : turn.action === 'pick' ? `${nameOf(slug)} picked for ${turn.side}` : `${nameOf(slug)} banned by ${turn.side}`)
+  }, [format, turn, nameOf])
   // Bans are optional: fill the rest of this ban phase with SKIP and go straight to picking.
   const skipBans = () => {
     if (!format || step?.action !== 'ban') return
@@ -118,14 +144,63 @@ export default function App() {
     if (choices.length) setPendingFormat(id)
     else switchFormat(id)
   }
-  const undo = () => setChoices((c) => c.slice(0, -1))
-  const newDraft = () => setChoices([])
+  const undo = useCallback(() => { setChoices((c) => c.slice(0, -1)); setPreview(null); setAnnouncement('Last step undone') }, [])
+  // Ctrl/Cmd+Z undoes a step, unless you're in a text box with text (then it undoes typing).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== 'z') return
+      if (e.target instanceof HTMLInputElement && e.target.type !== 'checkbox' && e.target.value) return
+      e.preventDefault()
+      if (choices.length) undo()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [undo, choices.length])
+  const newDraft = () => { setChoices([]); setPreview(null) }
   // The matchup panel appears once anyone has picked a hero (each pick adds win-rate evidence).
   const hasPicks = !!result && (result.matchup.blue.evidence.length > 0 || result.matchup.red.evidence.length > 0)
+
+  // ---- hero preview: one hero drives the dock, the lane hint and the chips on the portraits ----
+  const onPreview = useCallback((slug: string | null, held = false) => setPreview(slug ? { slug, held } : null), [])
+  // Hover, focus or a long press wins; otherwise describe the hero that Enter would choose.
+  const wanted = preview?.slug ?? nextSlug
+  const onNext = useCallback((slug: string | null) => { setNextSlug(slug); if (slug) setPreview(null) }, [])
+  const previewSlug = wanted && !taken.has(wanted) ? wanted : null
+  const dockSlug = previewSlug ?? shown[0]?.slug
+  const dockHero = dockSlug ? heroMap.get(dockSlug) : undefined
+  // While loading, `shown` is the previous position: fine (dimmed) for the resting dock, but a
+  // previewed hero must not show an old score as if it were current.
+  const ranked = previewSlug ? suggestions : shown
+  const dockIndex = ranked.findIndex((s) => s.slug === dockSlug)
+  const dockSuggestion = ranked[dockIndex]
+  // Outside the top 20, look the hero's counters up on its own page (once per hero).
+  const needsProfile = previewSlug && !loading && !dockSuggestion && !profiles.has(previewSlug) ? previewSlug : null
+  useEffect(() => {
+    if (!needsProfile) return
+    const ctrl = new AbortController()
+    const t = window.setTimeout(() => {
+      getHero(needsProfile, ctrl.signal).then(
+        (p) => setProfiles((m) => new Map(m).set(p.slug, p)),
+        () => {}, // the dock just shows no matchups; it never claims there are none
+      )
+    }, 120)
+    return () => { window.clearTimeout(t); ctrl.abort() }
+  }, [needsProfile])
+  const previewEvidence = useMemo(() => {
+    if (!previewSlug || !format || !turn) return []
+    const s = suggestions.find((x) => x.slug === previewSlug)
+    if (s) return s.evidence
+    const p = profiles.get(previewSlug)
+    const picks = (side: 'blue' | 'red') => heroesFor(format, choices, side, 'pick')
+    return p ? profileEvidence(p, turn.action, picks(turn.side), picks(turn.side === 'blue' ? 'red' : 'blue')) : []
+  }, [previewSlug, suggestions, profiles, format, choices, turn])
+  const chips = useMemo(() => edgeChips(previewEvidence, previewSlug ? nameOf(previewSlug) : '', nameOf), [previewEvidence, previewSlug, nameOf])
+  const showDock = !!dockHero && !!turn && !result?.done
+
   const pendingName = formats.find((f) => f.id === pendingFormat)?.name
 
   return (
-    <div className="app">
+    <div className={`app ${showDock ? 'has-dock' : ''}`}>
       <SiteHeader>
         <div className="formats" role="group" aria-label="Draft format">
           {[...formats.filter((f) => !f.test), ...formats.filter((f) => f.test)].map((f) => (
@@ -163,10 +238,11 @@ export default function App() {
 
       <main className="board">
         <h1 className="sr-only" tabIndex={-1}>Draft board</h1>
+        <p className="sr-only" aria-live="polite">{announcement}</p>
       {format && (
         <>
           <Timeline format={format} index={choices.length} />
-          <FaceOff format={format} choices={choices} step={step} heroes={heroMap} />
+          <FaceOff format={format} choices={choices} step={step} heroes={heroMap} chips={chips} />
           <section className="panels">
             <SakiCard
               format={format} step={step} top={shown[0]} nameOf={nameOf} commentary={commentary}
@@ -175,14 +251,22 @@ export default function App() {
               onAsk={askSaki}
               canAsk={!sakiOffline.current}
             />
-            <WhyPicks step={step} suggestions={shown} nameOf={nameOf} onPick={choose} stale={loading} lane={lane} onLane={setLane} />
-            <LaneBoard format={format} choices={choices} step={step} top={top} heroes={heroMap} />
+            <WhyPicks step={step} suggestions={shown} nameOf={nameOf} onPick={choose} onPreview={onPreview} stale={loading} lane={lane} onLane={setLane} />
+            <LaneBoard format={format} choices={choices} step={turn} hintSlug={previewSlug ?? top?.slug} heroes={heroMap} />
           </section>
           {result && hasPicks && <MatchupPanel matchup={result.matchup} nameOf={nameOf} stale={loading} />}
-          <HeroGrid heroes={heroes} taken={taken} ranks={ranks} threat={threat} disabled={!!result?.done} onPick={choose} />
+          <HeroGrid heroes={heroes} taken={taken} ranks={ranks} threat={threat} disabled={!turn} action={turn?.action ?? 'pick'} onPick={choose} onPreview={onPreview} onNext={onNext} />
         </>
       )}
       </main>
+
+      {showDock && (
+        <HeroDock
+          hero={dockHero} action={turn.action} suggestion={dockSuggestion} rank={dockIndex + 1}
+          evidence={previewEvidence} topCount={TOP} lane={lane} loading={loading}
+          held={!!previewSlug && !!preview?.held} nameOf={nameOf} onClose={() => setPreview(null)}
+        />
+      )}
 
       {/* Phone bottom bar: always there once the board loads, so it never jumps or vanishes. */}
       {format && (

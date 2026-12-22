@@ -1,17 +1,12 @@
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import type { Step, Suggestion } from '../api'
-import { evidenceLine, splitFactors, type NameOf } from '../evidence'
+import { evidenceLine, FACTOR_CLASS, splitFactors, type NameOf } from '../evidence'
 import { LANES, type Lane } from '../lanes'
+import { usePreviewEvents, type OnPreview } from '../usePreviewEvents'
 import { Portrait } from './Portrait'
 
 const PX_PER_POINT = 16
-const FACTOR_CLASS: Record<string, string> = {
-  counters: 'seg-counter', threat: 'seg-counter',
-  lane: 'seg-lane', enemy_lane: 'seg-lane',
-  meta: 'seg-meta',
-  synergy: 'seg-synergy',
-}
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 interface Props {
@@ -19,6 +14,7 @@ interface Props {
   suggestions: Suggestion[]
   nameOf: NameOf
   onPick: (slug: string) => void
+  onPreview: OnPreview
   stale: boolean // these rows are for the previous move; the new ones are loading
   lane: Lane | null // only heroes who can play this lane (null = any)
   onLane: (lane: Lane | null) => void
@@ -37,13 +33,14 @@ function Seg({ className, width, delay }: { className: string; width: number; de
   )
 }
 
-export function WhyPicks({ step, suggestions, nameOf, onPick, stale, lane, onLane }: Props) {
+export function WhyPicks({ step, suggestions, nameOf, onPick, onPreview, stale, lane, onLane }: Props) {
+  const previewEvents = usePreviewEvents(onPreview)
   const verb = step?.action === 'ban' ? 'ban' : 'pick'
   return (
-    <article className={`panel cut why ${stale ? 'is-stale' : ''}`} aria-label="Why these picks" aria-busy={stale} data-side={step?.side}>
+    <article className={`panel cut why ${stale ? 'is-stale' : ''}`} aria-label="Why these picks" aria-busy={stale} data-side={step?.side} {...previewEvents}>
       <div className="panel-head">
         <h2 className="panel-title">WHY THESE {step?.action === 'ban' ? 'BANS' : 'PICKS'}</h2>
-        <span className="muted small">tap a row to {verb}</span>
+        <span className="muted small"><span className="hint-mouse">click a row to {verb}</span><span className="hint-touch">tap to {verb}, hold for details</span></span>
       </div>
       {/* Lane filter: the engine ranks only heroes who can play the chosen lane. */}
       <div className="lane-filter" role="group" aria-label="Suggest heroes for lane">
@@ -67,6 +64,7 @@ export function WhyPicks({ step, suggestions, nameOf, onPick, stale, lane, onLan
             <m.button
               key={s.slug}
               layout
+              data-slug={s.slug}
               type="button"
               className={`why-row cut-sm ${i === 0 ? 'why-top' : ''}`}
               // aria-disabled, not disabled: a disabled button drops keyboard focus to <body>.

@@ -1,4 +1,4 @@
-import type { DraftFormat, Hero, Side, Step, Suggestion } from '../api'
+import type { DraftFormat, Hero, Side, Step } from '../api'
 import * as m from 'motion/react-m'
 import { heroesFor } from '../draft'
 import { assignLanes, LANES, type Lane } from '../lanes'
@@ -7,7 +7,7 @@ interface Props {
   format: DraftFormat
   choices: string[]
   step: Step | null
-  top: Suggestion | undefined
+  hintSlug: string | undefined // the previewed hero, or Saki's top pick
   heroes: Map<string, Hero>
 }
 
@@ -15,24 +15,24 @@ function teamLanes(slugs: string[], heroes: Map<string, Hero>) {
   return assignLanes(slugs.map((s) => ({ slug: s, lanes: heroes.get(s)?.lanes ?? [] })))
 }
 
-export function LaneBoard({ format, choices, step, top, heroes }: Props) {
+export function LaneBoard({ format, choices, step, hintSlug, heroes }: Props) {
   const lanes: Record<Side, Partial<Record<Lane, string>>> = {
     blue: teamLanes(heroesFor(format, choices, 'blue', 'pick'), heroes),
     red: teamLanes(heroesFor(format, choices, 'red', 'pick'), heroes),
   }
 
-  // Where would Saki's top pick go? Re-assign with it added and see which lane it lands in.
+  // Where would this hero go? Re-assign with it added and see which lane it lands in.
   let hint: { side: Side; lane: Lane } | null = null
-  if (step?.action === 'pick' && top) {
-    const withTop = teamLanes([...heroesFor(format, choices, step.side, 'pick'), top.slug], heroes)
-    const lane = LANES.find((l) => withTop[l] === top.slug)
+  if (step?.action === 'pick' && hintSlug) {
+    const withTop = teamLanes([...heroesFor(format, choices, step.side, 'pick'), hintSlug], heroes)
+    const lane = LANES.find((l) => withTop[l] === hintSlug)
     if (lane) hint = { side: step.side, lane }
   }
 
   const cell = (side: Side, lane: Lane) => {
     const slug = lanes[side][lane]
     if (hint && hint.side === side && hint.lane === lane && !slug) {
-      return <div className={`lane-cell cut-sm lane-hint side-${side}`}>{heroes.get(top!.slug)?.name}?</div>
+      return <div className={`lane-cell cut-sm lane-hint side-${side}`}>{heroes.get(hintSlug!)?.name}?</div>
     }
     if (slug) {
       return (

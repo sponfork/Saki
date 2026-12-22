@@ -57,3 +57,53 @@ export function splitFactors(s: Suggestion): { gains: [string, number][]; risks:
     risks: entries.filter(([, v]) => v < 0).map(([k, v]) => [k, -v] as [string, number]),
   }
 }
+
+/** Bar colour per factor. Anything negative is drawn as risk instead. */
+export const FACTOR_CLASS: Record<string, string> = {
+  counters: 'seg-counter', threat: 'seg-counter',
+  lane: 'seg-lane', enemy_lane: 'seg-lane',
+  meta: 'seg-meta',
+  synergy: 'seg-synergy',
+}
+
+const FACTOR_LABEL: Record<string, string> = {
+  counters: 'Counters', countered: 'Countered', exposure: 'Exposure', lane: 'Lane',
+  synergy: 'Pro duo', meta: 'Meta', threat: 'Threat', enemy_lane: 'Enemy lane',
+}
+
+export const signed = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n).toFixed(2)}`
+
+/** Every factor with its sign, ready to print. They add up to the score. */
+export const factorRows = (s: Suggestion) =>
+  Object.entries(s.factors).map(([key, value]) => ({
+    key, label: FACTOR_LABEL[key] ?? key, value: signed(value), className: value < 0 ? 'seg-risk' : FACTOR_CLASS[key] ?? 'seg-meta',
+  }))
+
+/** A sentence saying where one pick factor comes from, using only its evidence. */
+export function explainFactor(s: Suggestion, key: string, name: NameOf): string {
+  const of = (type: string) => s.evidence.filter((e) => e.type === type)
+  const edges = (type: string, sign: string) => of(type).map((e) => `${name(e.hero!)} ${sign}${pp(e.edge_pp)} pp`).join(', ')
+  switch (key) {
+    case 'counters':
+      return `${edges('counters', '+')} in Mythic ranked (mlbbhub).`
+    case 'countered':
+      return `${edges('countered_by', '−')} in Mythic ranked (mlbbhub).`
+    case 'exposure': {
+      const [e] = of('open_counter')
+      return e ? `${name(e.hero!)} is still open and beats ${s.name} by ${pp(e.edge_pp)} pp. Half of that comes off.` : ''
+    }
+    case 'lane': {
+      const [fills] = of('fills_lane')
+      if (!fills) return 'Every lane this hero plays is already covered.'
+      return `Plays ${fills.lanes!.join(' or ')}, which covers a lane the team still needs. That is a flat bonus.`
+    }
+    case 'synergy':
+      return `${of('synergy').map((e) => evidenceLine(e, name)).join(', ')}.`
+    case 'meta': {
+      const [e] = of('meta')
+      return e ? `${e.win_rate?.toFixed(1)}% ranked win rate, in ${Math.round((e.pro_presence ?? 0) * 100)}% of ${e.pro_games} ${e.source ?? 'MPL'} games.` : ''
+    }
+    default:
+      return ''
+  }
+}

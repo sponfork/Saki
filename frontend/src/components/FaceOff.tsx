@@ -2,6 +2,7 @@ import * as m from 'motion/react-m'
 import { useReducedMotion } from 'motion/react'
 import type { DraftFormat, Hero, Side, Step } from '../api'
 import { heroesFor, SKIP, slotCount } from '../draft'
+import type { EdgeChip } from '../preview'
 import { Portrait } from './Portrait'
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
   choices: string[]
   step: Step | null
   heroes: Map<string, Hero>
+  chips: Map<string, EdgeChip> // drafted hero -> its matchup with the previewed hero
 }
 
 const HEX = 'inset(0 round 11px)' // rounded card (was a hexagon before the Arena look)
@@ -76,7 +78,7 @@ function BannedPortrait({ slug, name }: { slug: string; name: string }) {
   )
 }
 
-function Team({ side, format, choices, step, heroes }: Props & { side: Side }) {
+function Team({ side, format, choices, step, heroes, chips }: Props & { side: Side }) {
   const picks = heroesFor(format, choices, side, 'pick')
   const bans = heroesFor(format, choices, side, 'ban')
   const pickSlots = Array.from({ length: 5 }, (_, i) => picks[i])
@@ -91,6 +93,7 @@ function Team({ side, format, choices, step, heroes }: Props & { side: Side }) {
         {pickSlots.map((slug, i) => {
           const hero = slug ? heroes.get(slug) : undefined
           const active = picking && i === picks.length
+          const chip = slug ? chips.get(slug) : undefined
           return (
             <li key={i} className="pick-slot">
               <span className={`pick-glow ${hero ? `side-${side}` : ''}`}>
@@ -98,6 +101,11 @@ function Team({ side, format, choices, step, heroes }: Props & { side: Side }) {
                   {hero ? <LockedPortrait key={hero.slug} slug={hero.slug} name={hero.name} /> : <span className="slot-num" aria-hidden="true">{side === 'blue' ? 'B' : 'R'}{i + 1}</span>}
                 </div>
                 {hero && <LockFlash key={hero.slug} slug={hero.slug} side={side} />}
+                {chip && (
+                  <span key={chip.label} className={`edge-chip num ${chip.good ? '' : 'edge-chip-bad'}`}>
+                    <span aria-hidden="true">{chip.text}</span><span className="sr-only">{chip.label}</span>
+                  </span>
+                )}
               </span>
               <div className={`pick-name ${hero ? 'is-filled' : ''} ${active ? 'is-active' : ''}`}>{hero ? hero.name : active ? 'PICKING' : '\u00a0'}</div>
             </li>
