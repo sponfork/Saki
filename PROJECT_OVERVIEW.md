@@ -53,6 +53,7 @@ from Google Fonts, so both see a visitor's IP address.
 | **Hero slug is the single ID** | Sources spell heroes differently (`X.Borg`, `x-borg`, `xb`). Everything is keyed by slug through `normalize_name()`. Liquipedia aliases resolve through Liquipedia's own `Module:HeroNames` table, never by guessing. |
 | **Draft formats are data** | MPL (ban 3 each, picks 1-2-2-1, ban 2 each, picks 1-2-1) and Ranked (10 blind bans, picks 1-2-2-2-2-1) live in `formats.json`. A new format needs no code. |
 | **Pro data is weighted per format** | All pro data comes from MPL, so it counts fully in MPL (`pro_weight` 1.0) and much less in Ranked (0.25). |
+| **Synergy = pro duos with 10+ games** | A pick gets `synergy` points for each ally it was picked with in at least `MIN_SYNERGY_GAMES` (10) MPL games: 0.05 per % their win rate together was above 50%, x `pro_weight`. A duo with a losing record counts against the pick. Smaller samples are ignored because one or two results swing them too far (most pairs in 557 games are rare); 370 pairs qualify, worth −2.05 to +2.0 in MPL. Bans don't use synergy yet. |
 | **Ranked 5-stack is a test mode** | For a pro team queuing ranked together to practise drafts. The game fixes the ranked order, so it uses Ranked's steps; only the scoring differs. Sides are fluid (no "your side" setting): whoever is on turn is the stack. **Picks** use `pro_weight` 1.0 (you draft by the pro meta), **bans** use `enemy_pro_weight` 0.25 (a ban denies the enemy, and a ranked enemy doesn't draft by the pro meta). Formats without `enemy_pro_weight` use `pro_weight` for both. `"test": true` in `formats.json` puts its button (5-STACK, dashed, TEST tag) after the main two and leaves it out of the homepage's format count. |
 | **Format labels are data** | Each format has a required `short` button label in `formats.json` (TOURNAMENT, RANKED, 5-STACK). The UI has no format ids hardcoded. |
 | **The server re-checks everything** | The browser only sends the list of choices. The server replays it, rejects illegal moves, and never accepts stats or suggestions from the client. |
@@ -172,8 +173,8 @@ The project started as a CLI RAG assistant plus a Colab LoRA fine-tune, and was 
 
 ## 7. Ideas for later
 
-- **Synergy:** Moonton's official hero records list each hero's best teammates (`relation.assist`)
-  and who they're strong or weak against. That could become a synergy factor.
+- **More synergy:** picks now use MPL duos (see decisions). Bans could also deny the enemy's best duo,
+  and Moonton's official hero records list each hero's best teammates (`relation.assist`), a ranked-sized sample.
 - Show small portraits instead of initials in ban slots (two heroes can share initials).
 - More pro tournaments, and tuning `WEIGHTS` against pro draft outcomes.
 - A scheduled data refresh (e.g. a GitHub Action), and CI that runs the tests on every push.

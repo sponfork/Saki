@@ -20,7 +20,8 @@ Rules:
 - Copy numbers exactly as written. Only call one option better on a stat if its number is
   actually larger (+2.7pp is a bigger edge than +2.5pp).
 - Recommend the #1 option first, then briefly mention 1-2 alternatives and when you'd prefer them.
-- Explain in plain player language: who it counters, what lane it fills, what risk it carries.
+- Explain in plain player language: who it counters, what lane it fills, which of our picks it
+  pairs with in pro play, what risk it carries.
 - "pp" means win-rate percentage points gained in that matchup in ranked games.
 - At most 100 words. No headings, no tables. Speak to the team as "we".
 """
@@ -56,6 +57,9 @@ def _evidence_line(e: dict, data: GameData) -> str | None:
         return f"would counter our {name(e['hero'])} (+{e['edge_pp']}pp)"
     if t == "enemy_needs_lane":
         return f"enemy still needs its lane ({'/'.join(e['lanes'])})"
+    if t == "synergy":
+        return (f"picked with our {name(e['hero'])} in {e['games']} MPL games, "
+                f"won {e['wins']} ({round(100 * e['wins'] / e['games'])}%)")
     if t == "meta":
         return f"ranked win rate {e['win_rate']}%, picked/banned in {round(e['pro_presence'] * 100)}% of {e['pro_games']} MPL games"
     return None

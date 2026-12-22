@@ -28,6 +28,9 @@ export const pairKey = (a: string, b: string) => `${a}|${b}`
 export const edge = (d: GameData, a: string, b: string) => d.beats.get(pairKey(a, b)) ?? 0
 
 /** Share of pro games where this hero was picked or banned (0..1). */
+/** [games, wins] for a and b picked on the same pro team. [0, 0] when never seen together. */
+export const duo = (d: GameData, a: string, b: string): [number, number] => d.duos.get(a < b ? pairKey(a, b) : pairKey(b, a)) ?? [0, 0]
+
 export function presence(d: GameData, slug: string): number {
   const p = d.pro.get(slug)
   return p && d.proGames ? (p.picks + p.bans) / d.proGames : 0

@@ -11,6 +11,10 @@ PICK score for team S choosing hero c:
   lane            + bonus if c fills a lane S doesn't cover yet, - penalty if it doesn't
   meta            + ranked win rate above 50%, + pro presence (picked/banned rate)
                     x the format's pro_weight (MPL 1.0, Ranked 0.25: pro data is all MPL)
+  synergy         + for each ally c was picked with in at least MIN_SYNERGY_GAMES MPL games:
+                    (their win rate together - 50%), x the format's pro_weight. A duo that
+                    lost more than it won counts against c. Smaller samples are ignored:
+                    a 3-0 duo is luck as often as it is synergy.
 
 BAN score for team S banning hero c:
   threat          + sum of how much c beats S's current picks
@@ -42,7 +46,12 @@ WEIGHTS = {
     "pro_presence_ban": 4.0,   # x presence (0..1)
     "threat": 1.0,         # per pp
     "enemy_lane": 1.0,     # flat bonus
+    "synergy": 0.05,       # per % the duo won above 50 (a 70% duo = +1.0 in MPL)
 }
+
+# A pro duo needs this many games together before it counts as synergy. Below it,
+# one or two results swing the win rate too far (557 MPL games -> most pairs are rare).
+MIN_SYNERGY_GAMES = 10
 
 LANES = ("EXP", "Jungle", "Mid", "Gold", "Roam")
 
@@ -117,6 +126,13 @@ def score_pick(state: DraftState, side: str, c: str, data: GameData) -> Suggesti
     else:
         factors["lane"] = WEIGHTS["lane_duplicate"]
         evidence.append({"type": "lane_taken", "lanes": list(data.heroes[c].lanes)})
+
+    duos = [(a, *data.duo(c, a)) for a in allies]
+    duos = [(a, games, wins) for a, games, wins in duos if games >= MIN_SYNERGY_GAMES]
+    if duos:
+        factors["synergy"] = round(WEIGHTS["synergy"] * state.format.pro_weight
+                                   * sum(100 * wins / games - 50 for _, games, wins in duos), 2)
+        evidence += [{"type": "synergy", "hero": a, "games": games, "wins": wins} for a, games, wins in duos]
 
     _meta(c, data, WEIGHTS["pro_presence_pick"], state.format.pro_weight, factors, evidence)
     return _finish(c, factors, evidence)

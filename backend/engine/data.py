@@ -44,6 +44,11 @@ class GameData:
         """How much a beats b, in pp. 0.0 when the pair was not measured."""
         return self.beats.get((a, b), 0.0)
 
+    def duo(self, a: str, b: str) -> tuple[int, int]:
+        """(games, wins) for a and b picked on the same pro team. (0, 0) when never seen together."""
+        games, wins = self.duos.get((a, b) if a < b else (b, a), (0, 0))
+        return games, wins
+
     def presence(self, slug: str) -> float:
         return self.pro.get(slug, ProStats()).presence(self.pro_games)
 

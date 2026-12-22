@@ -3,7 +3,7 @@
  * same WEIGHTS, same factors, same evidence, same numbers (see test/parity.test.ts).
  * Read the docstring in scoring.py for what each factor means.
  */
-import { edge, presence, type GameData } from './data'
+import { duo, edge, presence, type GameData } from './data'
 import { currentStep, formatOf, heroes, other, remaining, taken, type DraftState } from './draft'
 import type { Side } from './formats'
 import { round2 } from './pyround'
@@ -20,7 +20,11 @@ export const WEIGHTS = {
   pro_presence_ban: 4.0,
   threat: 1.0,
   enemy_lane: 1.0,
+  synergy: 0.05,
 }
+
+/** Pro duos need this many games together to count (see MIN_SYNERGY_GAMES in scoring.py). */
+export const MIN_SYNERGY_GAMES = 10
 
 export type Evidence = Record<string, string | number | string[]>
 
@@ -97,6 +101,12 @@ export function scorePick(state: DraftState, side: Side, c: string, data: GameDa
   } else {
     factors.lane = WEIGHTS.lane_duplicate
     evidence.push({ type: 'lane_taken', lanes: [...data.heroes.get(c)!.lanes] })
+  }
+
+  const duos = allies.map((a) => [a, ...duo(data, c, a)] as const).filter(([, games]) => games >= MIN_SYNERGY_GAMES)
+  if (duos.length) {
+    factors.synergy = round2(WEIGHTS.synergy * formatOf(state).pro_weight * sum(duos.map(([, games, wins]) => (100 * wins) / games - 50)))
+    for (const [a, games, wins] of duos) evidence.push({ type: 'synergy', hero: a, games, wins })
   }
 
   meta(c, data, WEIGHTS.pro_presence_pick, formatOf(state).pro_weight, factors, evidence)

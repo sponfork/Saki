@@ -210,3 +210,47 @@ def test_hero_profile_counters_and_duos():
     assert hero_profile("killer", data)["strong_against"] == [{"slug": "target", "name": "Target", "edge_pp": 4.0}]
     assert p["duos"] == [{"slug": "gold", "name": "Gold", "games": 2, "wins": 2}]   # roam: 1 game, below the minimum
     assert p["pro"] == {"games": 2, "picks": 2, "bans": 0, "wins": 2}
+
+
+# --- synergy ---------------------------------------------------------------
+
+def _duo_data(games_together: int, wins_together: int):
+    """'target' and 'gold' on the same pro team `games_together` times, winning `wins_together`."""
+    games = [{"winner": "blue" if i < wins_together else "red",
+              "blue": {"picks": ["target", "gold"], "bans": []},
+              "red": {"picks": ["killer"], "bans": []}} for i in range(games_together)]
+    return build_game_data({"heroes": [hero("target", ["Mid"]), hero("gold", ["Gold"]),
+                                       hero("killer", ["EXP"]), hero("roam", ["Roam"])]},
+                           {"games": games})
+
+
+def _blue_has_gold(fmt="mpl"):
+    # MPL order: 6 bans, then blue's first pick (gold), red picks twice, then blue picks.
+    return DraftState(fmt, ("a", "b", "c", "d", "e", "f", "gold", "killer", "roam"))
+
+
+def test_synergy_counts_pro_duos_with_enough_games():
+    from backend.engine.scoring import MIN_SYNERGY_GAMES, WEIGHTS
+    data = _duo_data(MIN_SYNERGY_GAMES, MIN_SYNERGY_GAMES)  # won every game together
+    s = score_pick(_blue_has_gold(), "blue", "target", data)
+    assert s.factors["synergy"] == round(WEIGHTS["synergy"] * 50, 2)  # 100% win rate = 50 points above 50%
+    assert {"type": "synergy", "hero": "gold", "games": MIN_SYNERGY_GAMES, "wins": MIN_SYNERGY_GAMES} in s.evidence
+    assert s.score == round(sum(s.factors.values()), 2)
+
+
+def test_synergy_ignores_duos_below_the_minimum():
+    from backend.engine.scoring import MIN_SYNERGY_GAMES
+    data = _duo_data(MIN_SYNERGY_GAMES - 1, MIN_SYNERGY_GAMES - 1)
+    s = score_pick(_blue_has_gold(), "blue", "target", data)
+    assert "synergy" not in s.factors
+    assert not [e for e in s.evidence if e["type"] == "synergy"]
+
+
+def test_losing_duo_is_negative_and_ranked_counts_it_less():
+    from backend.engine.scoring import MIN_SYNERGY_GAMES
+    data = _duo_data(MIN_SYNERGY_GAMES, 0)  # lost every game together
+    mpl = score_pick(_blue_has_gold(), "blue", "target", data).factors["synergy"]
+    assert mpl < 0
+    ranked_state = DraftState("ranked", ("a",) * 10 + ("gold", "killer", "roam"))
+    ranked = score_pick(ranked_state, "blue", "target", data).factors["synergy"]
+    assert mpl < ranked < 0  # same sign, scaled down by ranked's pro_weight

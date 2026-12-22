@@ -18,7 +18,8 @@ Rules:
 - Copy numbers exactly as written. Only call one option better on a stat if its number is
   actually larger (+2.7pp is a bigger edge than +2.5pp).
 - Recommend the #1 option first, then briefly mention 1-2 alternatives and when you'd prefer them.
-- Explain in plain player language: who it counters, what lane it fills, what risk it carries.
+- Explain in plain player language: who it counters, what lane it fills, which of our picks it
+  pairs with in pro play, what risk it carries.
 - "pp" means win-rate percentage points gained in that matchup in ranked games.
 - At most 100 words. No headings, no tables. Speak to the team as "we".
 `
@@ -45,6 +46,8 @@ function evidenceLine(e: Evidence, data: GameData): string | null {
     case 'lane_taken': return `its lane is already covered (${lanes()})`
     case 'threatens': return `would counter our ${name(e.hero)} (+${pp()}pp)`
     case 'enemy_needs_lane': return `enemy still needs its lane (${lanes()})`
+    case 'synergy':
+      return `picked with our ${name(e.hero)} in ${e.games} MPL games, won ${e.wins} (${roundHalfEven((100 * (e.wins as number)) / (e.games as number))}%)`
     case 'meta':
       return `ranked win rate ${pyFloat(e.win_rate as number)}%, picked/banned in ${roundHalfEven((e.pro_presence as number) * 100)}% of ${e.pro_games} MPL games`
     default: return null
