@@ -44,7 +44,7 @@ def _side_score(picks: list[str], enemies: list[str], data: GameData) -> dict:
     evidence += [{"type": "win_rate", "hero": h, "win_rate": data.heroes[h].win_rate} for h in picks]
 
     factors = {k: v + 0.0 for k, v in factors.items() if v}  # drop zeros, -0.0 -> 0.0
-    return {"score": round(sum(factors.values()) + 0.0, 2), "factors": factors, "evidence": evidence}
+    return {"score": round(sum(factors.values()), 2) + 0.0, "factors": factors, "evidence": evidence}
 
 
 def _best_edge(attackers: list[str], targets: list[str], data: GameData) -> tuple[str, str, float] | None:
@@ -94,7 +94,7 @@ def matchup(state: DraftState, data: GameData) -> dict:
     for side in ("blue", "red"):
         picks, enemies = state.heroes(side, "pick"), state.heroes(other(side), "pick")
         out[side] = {**_side_score(picks, enemies, data), "plan": _plan(picks, enemies, data)}
-    margin = round(out["blue"]["score"] - out["red"]["score"] + 0.0, 2)
+    margin = round(out["blue"]["score"] - out["red"]["score"], 2) + 0.0  # + 0.0 after rounding: no "-0.0"
     if not (state.heroes("blue", "pick") and state.heroes("red", "pick")):
         verdict = None
     elif abs(margin) < EVEN_MARGIN:
