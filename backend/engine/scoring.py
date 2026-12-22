@@ -46,7 +46,7 @@ WEIGHTS = {
     "pro_presence_ban": 4.0,   # x presence (0..1)
     "threat": 1.0,         # per pp
     "enemy_lane": 1.0,     # flat bonus
-    "synergy": 0.05,       # per % the duo won above 50 (a 70% duo = +1.0 in MPL)
+    "synergy": 0.15,       # per % the duo won above 50 (a 70% duo = +3.0 in MPL, like filling a lane)
 }
 
 # A pro duo needs this many games together before it counts as synergy. Below it,

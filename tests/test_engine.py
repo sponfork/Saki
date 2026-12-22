@@ -254,3 +254,11 @@ def test_losing_duo_is_negative_and_ranked_counts_it_less():
     ranked_state = DraftState("ranked", ("a",) * 10 + ("gold", "killer", "roam"))
     ranked = score_pick(ranked_state, "blue", "target", data).factors["synergy"]
     assert mpl < ranked < 0  # same sign, scaled down by ranked's pro_weight
+
+
+def test_strong_duo_outweighs_a_typical_counter_edge():
+    """Synergy has to be big enough to change picks, not just break ties."""
+    from backend.engine.scoring import WEIGHTS
+    data = _duo_data(10, 7)  # a 70% duo
+    synergy = score_pick(_blue_has_gold(), "blue", "target", data).factors["synergy"]
+    assert synergy > WEIGHTS["counters"] * 2.5

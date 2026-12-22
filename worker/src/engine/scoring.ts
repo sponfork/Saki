@@ -20,7 +20,7 @@ export const WEIGHTS = {
   pro_presence_ban: 4.0,
   threat: 1.0,
   enemy_lane: 1.0,
-  synergy: 0.05,
+  synergy: 0.15,
 }
 
 /** Pro duos need this many games together to count (see MIN_SYNERGY_GAMES in scoring.py). */
