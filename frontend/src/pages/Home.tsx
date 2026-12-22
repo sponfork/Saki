@@ -1,19 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { getFormats, getHeroes } from '../api'
+import { getHeroes } from '../api'
 import { Portrait } from '../components/Portrait'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
-import { EXAMPLE, exampleScore, FORMAT_COUNT, HERO_COUNT, PRO_GAMES, PRO_SOURCE } from '../home'
-
-// A few faces for the hero section's avatar stack (decorative).
-const ROSTER = ['ling', 'kagura', 'gusion', 'lunox', 'khufra']
-
-const STEPS = [
-  ['01', 'PICK YOUR FORMAT', 'Tournament (MPL) or Ranked. Turn order, ban count and pick phases follow the real rules, so the board matches your lobby.'],
-  ['02', 'DRAFT MOVE BY MOVE', 'Tap heroes as they are banned and picked. After every move Saki ranks the best options for the side on the clock.'],
-  ['03', 'SEE WHY IT WORKS', 'Each suggestion splits into counter, lane and meta points with the evidence behind them. Press Ask Saki for a coach’s read.'],
-]
+import { EXAMPLE, exampleScore, HERO_COUNT, PRO_GAMES, PRO_SOURCE } from '../home'
 
 /** A side of the example draft: two picked heroes, then three empty slots. */
 function ExampleSide({ side, heroes, names }: { side: 'blue' | 'red'; heroes: string[]; names: Map<string, string> }) {
@@ -40,55 +31,39 @@ function ExampleSide({ side, heroes, names }: { side: 'blue' | 'red'; heroes: st
 export function Home() {
   // Counts start from the committed data (checked in home.test.ts) and update from the API.
   const [heroCount, setHeroCount] = useState(HERO_COUNT)
-  const [formatCount, setFormatCount] = useState(FORMAT_COUNT)
   const [names, setNames] = useState(new Map<string, string>())
 
   useEffect(() => {
     document.title = 'Saki · MLBB draft coach'
     getHeroes().then((h) => { setHeroCount(h.length); setNames(new Map(h.map((x) => [x.slug, x.name]))) }).catch(() => {})
-    getFormats().then((f) => setFormatCount(f.filter((x) => !x.test).length)).catch(() => {})
   }, [])
 
   const { counter, lane, meta } = EXAMPLE.factors
   const score = exampleScore()
   const pickName = names.get(EXAMPLE.pick) ?? 'Chou'
-  const stats: [string, string][] = [
-    [heroCount.toString(), 'HEROES WITH COUNTER DATA'],
-    [PRO_GAMES.toString(), `PRO GAMES · ${PRO_SOURCE}`],
-    [formatCount.toString(), 'DRAFT FORMATS'],
-    ['0', 'ACCOUNTS NEEDED'],
-  ]
 
   return (
     <div className="app page home">
       <SiteHeader>
-        <Link to="/draft" className="btn btn-brand cut-sm home-nav-cta">START A DRAFT</Link>
+        <Link to="/draft" className="btn btn-brand cut-sm home-nav-cta">Start a draft</Link>
       </SiteHeader>
 
       <main>
-        <section className="home-hero cut" aria-labelledby="home-title">
+        <section className="home-hero" aria-labelledby="home-title">
           <div className="home-copy">
-            <p className="home-eyebrow"><i aria-hidden="true" />MLBB DRAFT COACH · FREE · NO SIGN-UP</p>
-            <h1 id="home-title" className="home-title" tabIndex={-1}>
-              WIN THE DRAFT <span className="grad-text">BEFORE MINUTE ONE.</span>
-            </h1>
+            <h1 id="home-title" className="home-title" tabIndex={-1}>Know your pick before the timer runs out.</h1>
             <p className="home-lede">
-              Saki follows every pick and ban as it happens and ranks your best next move, scored from ranked
-              counter win rates, lane fit and pro play. Every point is shown, so you learn why a pick works, not
-              just what to pick.
+              Put the bans and picks in as they happen. Saki scores every hero still open for the side
+              on the clock: how it does against the enemy picks in Mythic ranked, which lane your team
+              still needs, and how often MPL teams draft it.
             </p>
             <div className="home-ctas">
-              <Link to="/draft" className="btn btn-brand cut-sm home-btn">START A DRAFT</Link>
-              <Link to="/heroes" className="btn btn-ghost cut-sm home-btn">BROWSE HEROES</Link>
+              <Link to="/draft" className="btn btn-brand cut-sm home-btn">Start a draft</Link>
+              <Link to="/heroes" className="home-link">Or look up a hero’s counters</Link>
             </div>
-            <div className="home-proof">
-              <div className="avatar-stack" aria-hidden="true">
-                {ROSTER.map((slug) => <Portrait key={slug} slug={slug} name={names.get(slug) ?? slug} className="avatar" />)}
-              </div>
-              <p className="home-note">
-                {heroCount} heroes with ranked counter data. Tournament (MPL) and Ranked (Mythic, 10 bans) turn orders built in.
-              </p>
-            </div>
+            <p className="home-note num">
+              {heroCount} heroes · {PRO_GAMES} {PRO_SOURCE} games · Tournament and Ranked turn order · no account
+            </p>
           </div>
 
           <figure className="ex-card cut" aria-label="Example draft: Saki's suggestion mid-draft">
@@ -132,51 +107,26 @@ export function Home() {
           </figure>
         </section>
 
-        <section className="home-stats" aria-label="Saki in numbers">
-          {stats.map(([n, l], i) => (
-            <div key={l} className="home-stat cut">
-              <span className={`home-stat-num num ${['side-blue', 'side-red', 'brand-text', 'gold-text'][i]}`}>{n}</span>
-              <span className="eyebrow">{l}</span>
+        <section className="home-score" aria-labelledby="score-title">
+          <h2 id="score-title" className="home-h2">Where the +{score.toFixed(1)} comes from</h2>
+          <dl className="home-factors">
+            <div>
+              <dt><i className="seg-counter" />Counter +{counter.toFixed(1)}</dt>
+              <dd>In Mythic ranked, Chou’s win rate into X.Borg is 2.8 points above his usual. Joy gives him nothing. Counter data comes from mlbbhub.</dd>
             </div>
-          ))}
-        </section>
-
-        <section className="home-section" aria-labelledby="how-title">
-          <p className="eyebrow brand-text">HOW IT WORKS</p>
-          <h2 id="how-title" className="home-h2">Three steps from lobby to lock-in.</h2>
-          <ol className="home-steps">
-            {STEPS.map(([n, t, b]) => (
-              <li key={n} className="panel home-step">
-                <span className="home-step-num grad-text" aria-hidden="true">{n}</span>
-                <h3 className="home-step-title">{t}</h3>
-                <p>{b}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="home-principle panel" aria-labelledby="principle-title">
-          <h2 id="principle-title" className="home-statement">
-            THE ENGINE DECIDES. <span className="side-red">SAKI EXPLAINS.</span>
-          </h2>
-          <div className="home-principle-body">
-            <p>
-              Every suggestion comes from scoring code that runs the same way every time, using counter win rates
-              from mlbbhub and pro picks from Liquipedia. The AI never picks heroes or invents stats. It only puts
-              the engine’s numbers into words.
-            </p>
-            <div className="legend">
-              <span className="chip-static"><i className="seg-counter" />COUNTER</span>
-              <span className="chip-static"><i className="seg-lane" />LANE</span>
-              <span className="chip-static"><i className="seg-meta" />META</span>
+            <div>
+              <dt><i className="seg-lane" />Lane +{lane.toFixed(1)}</dt>
+              <dd>Blue has a roamer and a jungler, nobody in EXP. A hero that fills an empty lane gets a flat bonus.</dd>
             </div>
-          </div>
-        </section>
-
-        <section className="home-final cut" aria-labelledby="final-title">
-          <h2 id="final-title" className="home-h2">YOUR NEXT DRAFT STARTS HERE.</h2>
-          <p>Free, in your browser, nothing to install.</p>
-          <Link to="/draft" className="btn btn-light cut-sm home-btn">START A DRAFT</Link>
+            <div>
+              <dt><i className="seg-meta" />Meta +{meta.toFixed(1)}</dt>
+              <dd>How often MPL teams pick or ban it. It counts for less in Ranked, where pro habits matter less.</dd>
+            </div>
+          </dl>
+          <p className="home-principle">
+            The numbers come from scoring code, the same way every time. Ask Saki and an AI puts them into
+            words, but it never picks the hero or makes up a stat.
+          </p>
         </section>
       </main>
 
