@@ -61,6 +61,13 @@ def test_suggest_first_step(client):
     assert top["score"] == pytest.approx(sum(top["factors"].values()), abs=0.01)
 
 
+def test_stack_uses_season_games(client):
+    source = lambda fmt: [e["source"] for e in client.post("/api/draft/suggest", json={"format": fmt}).json()  # noqa: E731
+                          ["suggestions"][0]["evidence"] if e["type"] == "meta"]
+    assert (source("mpl"), source("ranked_stack")) == (["MPL"], ["S43 pro"])
+    assert client.post("/api/draft/suggest", json={"format": "nope"}).status_code == 422
+
+
 def test_suggest_by_lane(client):
     heroes = {h["slug"]: h for h in client.get("/api/heroes").json()}
     r = client.post("/api/draft/suggest", json={"choices": [], "n": 10, "lane": "Jungle"})

@@ -31,6 +31,11 @@ class DraftFormat:
     # Multiplier on MPL duo synergy for picks. Separate from pro_weight so a format can value
     # duos without also boosting pro-meta heroes. Missing means "same as pro_weight".
     synergy_weight: float = 1.0
+    # A pro duo needs this many games together before it counts as synergy. Below it, one or two
+    # results swing the win rate too far.
+    min_synergy_games: int = 10
+    # Which pro games to learn from: a key of PRO_SOURCES in data.py.
+    pro_data: str = "mpl"
     # Test mode: offered in the UI apart from the main formats and not counted on the homepage.
     test: bool = False
 
@@ -51,7 +56,9 @@ def _load() -> dict[str, DraftFormat]:
         pro_weight = float(f.get("pro_weight", 1.0))
         formats[fid] = DraftFormat(fid, f["name"], f["short"], f.get("description", ""), steps, pro_weight,
                                    float(f.get("enemy_pro_weight", pro_weight)),
-                                   float(f.get("synergy_weight", pro_weight)), bool(f.get("test", False)))
+                                   float(f.get("synergy_weight", pro_weight)),
+                                   int(f.get("min_synergy_games", 10)), f.get("pro_data", "mpl"),
+                                   bool(f.get("test", False)))
     return formats
 
 

@@ -28,6 +28,7 @@ def main():
     rng = random.Random(7)   # fixed seed: same fixtures every run
     positions = []
     for fid in FORMATS:
+        data = load_game_data(FORMATS[fid].pro_data)
         for d in range(DRAFTS_PER_FORMAT):
             state = new_draft(fid)
             while True:
@@ -52,6 +53,7 @@ def main():
     # Hand-picked: lots of two-lane heroes on both teams (lane-coverage search has to branch).
     flex = [h for h in data.heroes if len(data.heroes[h].lanes) > 1]
     for fid in FORMATS:
+        data = load_game_data(FORMATS[fid].pro_data)
         state = new_draft(fid)
         while current_step(state) is not None:
             step = current_step(state)
@@ -66,6 +68,7 @@ def main():
     # Lane filter: every lane, at a few points of each draft (start, mid, late).
     lane_positions = [p for p in positions if p["choices"] and len(p["choices"]) % 7 == 0][:12]
     for p in lane_positions + [{"format": fid, "choices": []} for fid in FORMATS]:
+        data = load_game_data(FORMATS[p["format"]].pro_data)
         state = new_draft(p["format"])
         for c in p["choices"]:
             state = apply(state, c, data)
@@ -79,11 +82,13 @@ def main():
 
     # Draft comparison at every position (positions repeat across lanes; that's fine).
     for p in positions:
+        data = load_game_data(FORMATS[p["format"]].pro_data)
         state = new_draft(p["format"])
         for c in p["choices"]:
             state = apply(state, c, data)
         p["matchup"] = matchup(state, data)
 
+    data = load_game_data()
     profiles = {slug: hero_profile(slug, data) for slug in data.heroes}
     OUT.write_text(json.dumps({"positions": positions, "profiles": profiles}, separators=(",", ":")), encoding="utf-8")
     print(f"wrote {len(positions)} positions and {len(profiles)} profiles to {OUT}")

@@ -58,10 +58,10 @@ def _evidence_line(e: dict, data: GameData) -> str | None:
     if t == "enemy_needs_lane":
         return f"enemy still needs its lane ({'/'.join(e['lanes'])})"
     if t == "synergy":
-        return (f"picked with our {name(e['hero'])} in {e['games']} MPL games, "
+        return (f"picked with our {name(e['hero'])} in {e['games']} {e['source']} games, "
                 f"won {e['wins']} ({round(100 * e['wins'] / e['games'])}%)")
     if t == "meta":
-        return f"ranked win rate {e['win_rate']}%, picked/banned in {round(e['pro_presence'] * 100)}% of {e['pro_games']} MPL games"
+        return f"ranked win rate {e['win_rate']}%, picked/banned in {round(e['pro_presence'] * 100)}% of {e['pro_games']} {e['source']} games"
     return None
 
 

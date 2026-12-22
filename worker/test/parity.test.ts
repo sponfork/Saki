@@ -3,15 +3,18 @@
 import { describe, expect, it } from 'vitest'
 import heroesJson from '../../data/heroes.json'
 import proJson from '../../data/pro_matches.json'
+import seasonJson from '../../data/season_matches.json'
 import parity from './fixtures/parity.json'
 import { buildGameData } from '../src/engine/data'
+import { FORMATS } from '../src/engine/formats'
 import { apply, currentStep, newDraft } from '../src/engine/draft'
 import { matchup } from '../src/engine/matchup'
 import { heroProfile } from '../src/engine/profile'
 import { suggest } from '../src/engine/scoring'
 import { buildMessages } from '../src/llm/saki'
 
-const data = buildGameData(heroesJson as never, proJson as never)
+const mplData = buildGameData(heroesJson as never, proJson as never)
+const seasonData = buildGameData(heroesJson as never, seasonJson as never)
 
 type Position = { format: string; choices: string[]; suggestions: unknown[]; fact_sheet?: string; lane?: string; matchup: unknown }
 
@@ -21,6 +24,7 @@ describe('parity with the Python engine', () => {
   it('has fixtures', () => expect(positions.length).toBeGreaterThan(100))
 
   it.each(positions.map((p, i) => [i, p] as const))('position %i: same suggestions and fact sheet', (_, p) => {
+    const data = FORMATS[p.format].pro_data === 'season' ? seasonData : mplData
     let state = newDraft(p.format)
     for (const c of p.choices) state = apply(state, c, data)
     const sug = suggest(state, data, 15, p.lane ?? null)
@@ -36,6 +40,6 @@ describe('parity with the Python engine', () => {
 
   it('same hero profiles', () => {
     const profiles = (parity as { profiles: Record<string, unknown> }).profiles
-    for (const [slug, expected] of Object.entries(profiles)) expect(heroProfile(slug, data)).toEqual(expected)
+    for (const [slug, expected] of Object.entries(profiles)) expect(heroProfile(slug, mplData)).toEqual(expected)
   })
 })

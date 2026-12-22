@@ -2,9 +2,11 @@
 import json
 from dataclasses import dataclass, field
 from functools import lru_cache
-from pathlib import Path
 
-from scraper.paths import HEROES, PRO_MATCHES
+from scraper.paths import HEROES, PRO_MATCHES, SEASON_MATCHES
+
+# Which pro games a format learns from (`pro_data` in formats.json).
+PRO_SOURCES = {"mpl": PRO_MATCHES, "season": SEASON_MATCHES}
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,7 @@ class GameData:
     beats: dict[tuple[str, str], float] = field(default_factory=dict)
     pro: dict[str, ProStats] = field(default_factory=dict)
     pro_games: int = 0
+    pro_label: str = "MPL"  # what evidence calls these games
     # duos[(a, b)] = [games, wins] for heroes a < b picked on the same team in pro games.
     duos: dict[tuple[str, str], list[int]] = field(default_factory=dict)
 
@@ -89,14 +92,15 @@ def build_game_data(heroes_json: dict, pro_json: dict | None = None) -> GameData
                 counts.setdefault(slug, {"picks": 0, "bans": 0, "wins": 0})["bans"] += 1
     pro = {slug: ProStats(**c) for slug, c in counts.items()}
 
-    return GameData(heroes=heroes, beats=beats, pro=pro, pro_games=len(games), duos=duos)
+    return GameData(heroes=heroes, beats=beats, pro=pro, pro_games=len(games),
+                    pro_label=(pro_json or {}).get("label", "MPL"), duos=duos)
 
 
-@lru_cache(maxsize=1)
-def load_game_data(heroes_path: Path = HEROES, pro_path: Path = PRO_MATCHES) -> GameData:
-    """Load once per process (lru_cache), so API requests don't re-read the files."""
-    with open(heroes_path, encoding="utf-8") as f:
+@lru_cache(maxsize=None)
+def load_game_data(source: str = "mpl") -> GameData:
+    """Heroes + one set of pro games (a PRO_SOURCES key). Each is loaded once per process (lru_cache)."""
+    with open(HEROES, encoding="utf-8") as f:
         heroes_json = json.load(f)
-    with open(pro_path, encoding="utf-8") as f:
+    with open(PRO_SOURCES[source], encoding="utf-8") as f:
         pro_json = json.load(f)
     return build_game_data(heroes_json, pro_json)

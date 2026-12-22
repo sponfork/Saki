@@ -12,7 +12,8 @@ import { LANES, suggest, type Suggestion } from './engine/scoring'
 import { buildMessages, explain, LLMBusy, type Explainer } from './llm/saki'
 
 export interface Deps {
-  data: GameData
+  data: GameData // heroes + MPL games (hero pages and most formats)
+  seasonData: GameData // heroes + tournament games since the last season reset (formats with pro_data "season")
   explainer: Explainer | null // null when GROQ_API_KEY isn't set
   model: string
   cache: Map<string, string> // draft position -> Saki's answer (saves the small free LLM quota)
@@ -48,6 +49,10 @@ function parseDraftIn(body: unknown): { format: string; choices: string[]; n: nu
   }
   return { format, choices: choices as string[], n, lane: lane as string | null }
 }
+
+/** The data a format learns from. An unknown format is rejected later, in replay. */
+const draftData = (deps: Deps, format: string): GameData =>
+  Object.hasOwn(FORMATS, format) && FORMATS[format].pro_data === 'season' ? deps.seasonData : deps.data
 
 /** Rebuild the draft from the list of choices, checking every move is legal. */
 function replay(format: string, choices: string[], data: GameData): DraftState {
@@ -134,6 +139,7 @@ async function route(request: Request, deps: Deps): Promise<Response> {
 
     if (method === 'POST' && path === '/draft/suggest') {
       const body = parseDraftIn(await readJson(request))
+      const data = draftData(deps, body.format)
       const state = replay(body.format, body.choices, data)
       return json(suggestOut(state, data, suggest(state, data, body.n, body.lane)))
     }
@@ -141,6 +147,7 @@ async function route(request: Request, deps: Deps): Promise<Response> {
     if (method === 'POST' && path === '/draft/explain') {
       if (!deps.explainer) return fail(503, "Saki's commentary is off: GROQ_API_KEY is not set.")
       const body = parseDraftIn(await readJson(request))
+      const data = draftData(deps, body.format)
       const state = replay(body.format, body.choices, data)
       if (isDone(state)) return fail(422, 'draft is complete; nothing to explain')
       // Suggestions come from the engine (never from the request). Scored once: CPU time is

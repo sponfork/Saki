@@ -16,14 +16,16 @@ and normalize_name() maps those to our slugs.
 
 Note: the hN/bN numbering is not guaranteed to be draft order.
 
-Run from the repo root:  python -m scraper.liquipedia_parse
+Run from the repo root:  python -m scraper.liquipedia_parse   (--season: data/season_matches.json)
 """
+import argparse
 import json
 import re
+from datetime import datetime
 
-from scraper.liquipedia import PAGES, SEASON
+from scraper.liquipedia import PAGES, RANKED_SEASON, SEASON, SEASON_FROM, SEASON_PAGES
 from scraper.names import normalize_name
-from scraper.paths import HEROES, LIQUIPEDIA_RAW_DIR, PRO_MATCHES
+from scraper.paths import HEROES, LIQUIPEDIA_RAW_DIR, PRO_MATCHES, SEASON_MATCHES
 
 MAP_RE = re.compile(r"\|map\d+=\{\{Map\|(.*?)\n\s*\}\}", re.DOTALL)
 FIELD_RE = re.compile(r"\|(\w+)=([^|\n]*)")
@@ -54,8 +56,8 @@ def parse_wikitext(wikitext: str, region: str, resolve) -> list[dict]:
     games = []
     for m in MAP_RE.finditer(wikitext):
         fields = {k: v.strip() for k, v in FIELD_RE.findall(m.group(1))}
-        if fields.get("finished") == "skip" or "winner" not in fields:
-            continue  # best-of series ended before this map
+        if fields.get("finished") == "skip" or not fields.get("winner"):
+            continue  # best-of series ended before this map, or it isn't played yet
 
         # The match date is the closest |date= above this map.
         dates = re.findall(r"\|date=([^{|\n]+)", wikitext[: m.start()])
@@ -72,6 +74,14 @@ def parse_wikitext(wikitext: str, region: str, resolve) -> list[dict]:
         _drop_repeated_bans(game)
         games.append(game)
     return games
+
+
+def iso_date(text: str) -> str:
+    """'December 17, 2026 - 13:10' or 'Sep 5 ,2026' -> '2026-12-17' (the wiki's spacing varies)."""
+    m = re.match(r"\s*([A-Za-z]{3})[a-z]*\.?\s+(\d+)\s*,\s*(\d{4})", text or "")
+    if not m:
+        raise ParseError(f"can't read date {text!r}")
+    return datetime.strptime(" ".join(m.groups()), "%b %d %Y").strftime("%Y-%m-%d")
 
 
 def _drop_repeated_bans(game: dict) -> None:
@@ -91,6 +101,9 @@ def _drop_repeated_bans(game: dict) -> None:
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--season", action="store_true", help="current-season tournaments -> season_matches.json")
+    season = parser.parse_args().season
     aliases = parse_alias_table((LIQUIPEDIA_RAW_DIR / "hero_names.txt").read_text(encoding="utf-8"))
     with open(HEROES, encoding="utf-8") as f:
         heroes = json.load(f)["heroes"]
@@ -98,9 +111,11 @@ def main():
     resolve = make_resolver(aliases, by_key)
 
     games = []
-    for name, region, page, _ in PAGES:
+    for name, region, page, _ in (SEASON_PAGES if season else PAGES):
         wikitext = (LIQUIPEDIA_RAW_DIR / f"{name}.txt").read_text(encoding="utf-8")
         page_games = parse_wikitext(wikitext, region, resolve)
+        if season:
+            page_games = [g for g in page_games if iso_date(g["date"]) >= SEASON_FROM]
         print(f"[+] {page}: {len(page_games)} games")
         games += page_games
 
@@ -109,10 +124,17 @@ def main():
         "note": "pick/ban lists are per team; their order is not guaranteed to be draft order",
         "games": games,
     }
-    with open(PRO_MATCHES, "w", encoding="utf-8") as f:
+    if season:
+        out = {
+            "source": f"Liquipedia (CC-BY-SA 3.0): tier 1-3 tournament games since {SEASON_FROM} (ranked season {RANKED_SEASON})",
+            "label": f"S{RANKED_SEASON} pro",  # how evidence names these games, instead of "MPL"
+            "note": out["note"], "games": games,
+        }
+    path = SEASON_MATCHES if season else PRO_MATCHES
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
         f.write("\n")
-    print(f"[+] {len(games)} games -> {PRO_MATCHES}")
+    print(f"[+] {len(games)} games -> {path}")
 
 
 if __name__ == "__main__":

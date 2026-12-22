@@ -85,6 +85,7 @@ describe('evidence', () => {
   })
   it('writes a pro duo as its MPL record', () => {
     expect(evidenceLine({ type: 'synergy', hero: 'hirara', games: 12, wins: 8 }, nameOf)).toBe('with Hirara 8-4 in MPL')
+    expect(evidenceLine({ type: 'synergy', hero: 'hirara', games: 5, wins: 4, source: 'S43 pro' }, nameOf)).toBe('with Hirara 4-1 in S43 pro')
   })
 })
 

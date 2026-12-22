@@ -3,9 +3,10 @@ import json
 
 import pytest
 
-from scraper.liquipedia_parse import ParseError, make_resolver, parse_alias_table, parse_wikitext
+from scraper.liquipedia_parse import ParseError, iso_date, make_resolver, parse_alias_table, parse_wikitext
+from scraper.liquipedia import SEASON_FROM
 from scraper.names import normalize_name
-from scraper.paths import HEROES, PRO_MATCHES
+from scraper.paths import HEROES, PRO_MATCHES, SEASON_MATCHES
 
 ALIASES_LUA = """return {
 \t['yss'] = 'Yi Sun-shin',
@@ -93,12 +94,30 @@ def test_committed_game_counts_match_liquipedia():
     assert per_region == {"ID": 174 + 41, "PH": 134 + 38, "MY": 136 + 34}
 
 
-def test_committed_pro_matches_reference_real_heroes():
+def test_iso_date_handles_the_wikis_spacing():
+    assert iso_date("December 17, 2026 - 13:10") == "2026-12-17"
+    assert iso_date("Sep 5 ,2026 - 14:30") == iso_date("September 5,2026") == "2026-09-05"
+    with pytest.raises(ParseError):
+        iso_date("soon")
+
+
+def test_unplayed_maps_are_skipped(resolve):
+    assert parse_wikitext(WIKITEXT.replace("winner=2", "winner="), "M8", resolve) == []
+
+
+def test_season_games_are_all_after_the_reset():
+    with open(SEASON_MATCHES, encoding="utf-8") as f:
+        games = json.load(f)["games"]
+    assert games and min(iso_date(g["date"]) for g in games) >= SEASON_FROM
+
+
+@pytest.mark.parametrize("path, at_least", [(PRO_MATCHES, 100), (SEASON_MATCHES, 50)])
+def test_committed_pro_matches_reference_real_heroes(path, at_least):
     with open(HEROES, encoding="utf-8") as f:
         slugs = {h["slug"] for h in json.load(f)["heroes"]}
-    with open(PRO_MATCHES, encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         games = json.load(f)["games"]
-    assert len(games) >= 100
+    assert len(games) >= at_least
     for g in games:
         assert g["winner"] in ("blue", "red")
         heroes = []

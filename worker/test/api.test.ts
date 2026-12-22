@@ -3,11 +3,13 @@ import { describe, expect, it } from 'vitest'
 import heroesJson from '../../data/heroes.json'
 import proJson from '../../data/pro_matches.json'
 import { handleApi, type Deps } from '../src/api'
+import seasonJson from '../../data/season_matches.json'
 import { buildGameData } from '../src/engine/data'
 import type { Explainer, Message } from '../src/llm/saki'
 import { LLMBusy } from '../src/llm/saki'
 
 const data = buildGameData(heroesJson as never, proJson as never)
+const seasonData = buildGameData(heroesJson as never, seasonJson as never)
 
 class Fake implements Explainer {
   calls: Message[][] = []
@@ -18,7 +20,7 @@ class Fake implements Explainer {
   }
 }
 
-const deps = (explainer: Explainer | null = null): Deps => ({ data, explainer, model: 'test-model', cache: new Map() })
+const deps = (explainer: Explainer | null = null): Deps => ({ data, seasonData, explainer, model: 'test-model', cache: new Map() })
 const get = (path: string, d = deps()) => handleApi(new Request(`http://x/api${path}`), d)
 const post = (path: string, body: unknown, d = deps()) =>
   handleApi(new Request(`http://x/api${path}`, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }), d)

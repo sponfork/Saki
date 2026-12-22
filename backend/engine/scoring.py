@@ -11,7 +11,7 @@ PICK score for team S choosing hero c:
   lane            + bonus if c fills a lane S doesn't cover yet, - penalty if it doesn't
   meta            + ranked win rate above 50%, + pro presence (picked/banned rate)
                     x the format's pro_weight (MPL 1.0, Ranked 0.25: pro data is all MPL)
-  synergy         + for each ally c was picked with in at least MIN_SYNERGY_GAMES MPL games:
+  synergy         + for each ally c was picked with in at least the format's min_synergy_games pro games:
                     (their win rate together - 50%), x the format's synergy_weight (same as
                     pro_weight unless set; Ranked sets 1.0). A duo that
                     lost more than it won counts against c. Smaller samples are ignored:
@@ -24,6 +24,9 @@ BAN score for team S banning hero c:
                     x the format's enemy_pro_weight: a ban denies the enemy, so it counts
                     how much the ENEMY drafts by the pro meta (same as pro_weight unless the
                     format splits them; Ranked 5-stack: you 1.0, a ranked enemy 0.25)
+
+PRO DATA: `data` decides which pro games presence and duos come from. Callers load the format's
+pro_data ("mpl", or "season" = tournament games since the last ranked season reset).
 
 LANE FILTER: suggest(..., lane="Jungle") ranks only heroes who can play that lane.
 It doesn't change any score, it just narrows the list (so factors still add up).
@@ -49,10 +52,6 @@ WEIGHTS = {
     "enemy_lane": 1.0,     # flat bonus
     "synergy": 0.15,       # per % the duo won above 50 (a 70% duo = +3.0, like filling a lane)
 }
-
-# A pro duo needs this many games together before it counts as synergy. Below it,
-# one or two results swing the win rate too far (557 MPL games -> most pairs are rare).
-MIN_SYNERGY_GAMES = 10
 
 LANES = ("EXP", "Jungle", "Mid", "Gold", "Roam")
 
@@ -89,8 +88,8 @@ def _fills_lane(team: list[str], candidate: str, data: GameData) -> bool:
 def _finish(c: str, factors: dict, evidence: list) -> Suggestion:
     """Drop zero factors (noise for the UI/LLM) and total the rest."""
     factors = {k: v + 0.0 for k, v in factors.items() if v}  # + 0.0 turns -0.0 into 0.0
-    # + 0.0: with no factors, sum() is the int 0; keep the score a float (prints as 0.0).
-    return Suggestion(c, round(sum(factors.values()) + 0.0, 2), factors, evidence)
+    # + 0.0 after rounding: no factors gives the int 0, and a tiny negative rounds to -0.0; both become 0.0.
+    return Suggestion(c, round(sum(factors.values()), 2) + 0.0, factors, evidence)
 
 
 def _meta(c: str, data: GameData, presence_weight: float, format_weight: float, factors: dict, evidence: list):
@@ -98,7 +97,7 @@ def _meta(c: str, data: GameData, presence_weight: float, format_weight: float, 
     factors["meta"] = round(WEIGHTS["win_rate"] * (hero.win_rate - 50)
                             + presence_weight * format_weight * data.presence(c), 2)
     evidence.append({"type": "meta", "win_rate": hero.win_rate,
-                     "pro_presence": round(data.presence(c), 2), "pro_games": data.pro_games})
+                     "pro_presence": round(data.presence(c), 2), "pro_games": data.pro_games, "source": data.pro_label})
 
 
 def score_pick(state: DraftState, side: str, c: str, data: GameData) -> Suggestion:
@@ -129,11 +128,11 @@ def score_pick(state: DraftState, side: str, c: str, data: GameData) -> Suggesti
         evidence.append({"type": "lane_taken", "lanes": list(data.heroes[c].lanes)})
 
     duos = [(a, *data.duo(c, a)) for a in allies]
-    duos = [(a, games, wins) for a, games, wins in duos if games >= MIN_SYNERGY_GAMES]
+    duos = [(a, games, wins) for a, games, wins in duos if games >= state.format.min_synergy_games]
     if duos:
         factors["synergy"] = round(WEIGHTS["synergy"] * state.format.synergy_weight
                                    * sum(100 * wins / games - 50 for _, games, wins in duos), 2)
-        evidence += [{"type": "synergy", "hero": a, "games": games, "wins": wins} for a, games, wins in duos]
+        evidence += [{"type": "synergy", "hero": a, "games": games, "wins": wins, "source": data.pro_label} for a, games, wins in duos]
 
     _meta(c, data, WEIGHTS["pro_presence_pick"], state.format.pro_weight, factors, evidence)
     return _finish(c, factors, evidence)

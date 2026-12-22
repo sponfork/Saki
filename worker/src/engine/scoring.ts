@@ -23,9 +23,6 @@ export const WEIGHTS = {
   synergy: 0.15,
 }
 
-/** Pro duos need this many games together to count (see MIN_SYNERGY_GAMES in scoring.py). */
-export const MIN_SYNERGY_GAMES = 10
-
 export type Evidence = Record<string, string | number | string[]>
 
 export interface Suggestion {
@@ -65,7 +62,7 @@ function finish(c: string, factors: Record<string, number>, evidence: Evidence[]
 function meta(c: string, data: GameData, presenceWeight: number, formatWeight: number, factors: Record<string, number>, evidence: Evidence[]) {
   const hero = data.heroes.get(c)!
   factors.meta = round2(WEIGHTS.win_rate * (hero.win_rate - 50) + presenceWeight * formatWeight * presence(data, c))
-  evidence.push({ type: 'meta', win_rate: hero.win_rate, pro_presence: round2(presence(data, c)), pro_games: data.proGames })
+  evidence.push({ type: 'meta', win_rate: hero.win_rate, pro_presence: round2(presence(data, c)), pro_games: data.proGames, source: data.proLabel })
 }
 
 export function scorePick(state: DraftState, side: Side, c: string, data: GameData): Suggestion {
@@ -103,10 +100,10 @@ export function scorePick(state: DraftState, side: Side, c: string, data: GameDa
     evidence.push({ type: 'lane_taken', lanes: [...data.heroes.get(c)!.lanes] })
   }
 
-  const duos = allies.map((a) => [a, ...duo(data, c, a)] as const).filter(([, games]) => games >= MIN_SYNERGY_GAMES)
+  const duos = allies.map((a) => [a, ...duo(data, c, a)] as const).filter(([, games]) => games >= formatOf(state).min_synergy_games)
   if (duos.length) {
     factors.synergy = round2(WEIGHTS.synergy * formatOf(state).synergy_weight * sum(duos.map(([, games, wins]) => (100 * wins) / games - 50)))
-    for (const [a, games, wins] of duos) evidence.push({ type: 'synergy', hero: a, games, wins })
+    for (const [a, games, wins] of duos) evidence.push({ type: 'synergy', hero: a, games, wins, source: data.proLabel })
   }
 
   meta(c, data, WEIGHTS.pro_presence_pick, formatOf(state).pro_weight, factors, evidence)

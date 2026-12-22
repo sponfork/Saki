@@ -19,6 +19,7 @@ export interface GameData {
   beats: Map<string, number> // key `${a}|${b}`: pp hero a gains when facing hero b
   pro: Map<string, ProStats>
   proGames: number
+  proLabel: string // what evidence calls these games
   duos: Map<string, [number, number]> // key `${a}|${b}` with a < b: [games, wins] on the same pro team
 }
 
@@ -44,7 +45,7 @@ type HeroJson = Omit<Hero, 'title' | 'peak_phase' | 'weak_phase'> & {
 type TeamJson = { picks: string[]; bans: string[] }
 type GameJson = { winner: string; blue: TeamJson; red: TeamJson }
 
-export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: { games: GameJson[] }): GameData {
+export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: { label?: string; games: GameJson[] }): GameData {
   const heroes = new Map<string, Hero>()
   for (const h of heroesJson.heroes) {
     heroes.set(h.slug, {
@@ -85,5 +86,5 @@ export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: { ga
       for (const slug of g[side].bans) stats(slug).bans++
     }
   }
-  return { heroes, beats, pro, proGames: games.length, duos }
+  return { heroes, beats, pro, proGames: games.length, proLabel: proJson?.label ?? 'MPL', duos }
 }

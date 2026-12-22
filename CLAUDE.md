@@ -24,7 +24,8 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 ```
 scraper/      mlbbhub.py → parse.py (counters), liquipedia.py → liquipedia_parse.py (pro games),
               names.py (normalize_name), paths.py (all file locations)
-data/         committed clean JSON: heroes.json (from mlbbhub), pro_matches.json (from Liquipedia)
+data/         committed clean JSON: heroes.json (from mlbbhub), pro_matches.json (MPL, from Liquipedia),
+              season_matches.json (tournaments since the last season reset; only 5-stack uses it)
 data/raw/     raw scrape dumps (gitignored; regenerate with the scrapers)
 research/     legacy fine-tune notebook, rag_assistant.py, training dataset — not used by the site
 backend/      engine/: formats.json (turn orders), data.py, draft.py, scoring.py (WEIGHTS)
@@ -47,6 +48,7 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Fill missing mlbbhub pages: `python -m scraper.mlbbhub` (full re-scrape after a patch: `--all`, then re-parse)
 - Hero portraits (Moonton art, gitignored, never commit): `cd frontend && npm run portraits` (`-- --force` after a patch)
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
+  - Current-season games: add `--season` to both (re-run while M8 is on; pages and cutoff are in `scraper/liquipedia.py`)
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
 - Tests: `pytest`, `cd frontend && npm test` and `cd worker && npm test`. Run all three before pushing code changes.
 - Deploy: **Cloudflare Workers** free plan: `cd worker && npm run deploy` (secret: `npx wrangler secret put GROQ_API_KEY`; local secrets in `worker/.dev.vars`, gitignored). Guide: PROJECT_OVERVIEW.md → Deployment

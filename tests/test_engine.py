@@ -214,6 +214,9 @@ def test_hero_profile_counters_and_duos():
 
 # --- synergy ---------------------------------------------------------------
 
+MIN_SYNERGY_GAMES = FORMATS["mpl"].min_synergy_games
+
+
 def _duo_data(games_together: int, wins_together: int):
     """'target' and 'gold' on the same pro team `games_together` times, winning `wins_together`."""
     games = [{"winner": "blue" if i < wins_together else "red",
@@ -230,16 +233,16 @@ def _blue_has_gold(fmt="mpl"):
 
 
 def test_synergy_counts_pro_duos_with_enough_games():
-    from backend.engine.scoring import MIN_SYNERGY_GAMES, WEIGHTS
+    from backend.engine.scoring import WEIGHTS
     data = _duo_data(MIN_SYNERGY_GAMES, MIN_SYNERGY_GAMES)  # won every game together
     s = score_pick(_blue_has_gold(), "blue", "target", data)
     assert s.factors["synergy"] == round(WEIGHTS["synergy"] * 50, 2)  # 100% win rate = 50 points above 50%
-    assert {"type": "synergy", "hero": "gold", "games": MIN_SYNERGY_GAMES, "wins": MIN_SYNERGY_GAMES} in s.evidence
+    assert {"type": "synergy", "hero": "gold", "games": MIN_SYNERGY_GAMES, "wins": MIN_SYNERGY_GAMES,
+            "source": "MPL"} in s.evidence
     assert s.score == round(sum(s.factors.values()), 2)
 
 
 def test_synergy_ignores_duos_below_the_minimum():
-    from backend.engine.scoring import MIN_SYNERGY_GAMES
     data = _duo_data(MIN_SYNERGY_GAMES - 1, MIN_SYNERGY_GAMES - 1)
     s = score_pick(_blue_has_gold(), "blue", "target", data)
     assert "synergy" not in s.factors
@@ -247,7 +250,6 @@ def test_synergy_ignores_duos_below_the_minimum():
 
 
 def test_losing_duo_is_negative_and_ranked_counts_it_fully():
-    from backend.engine.scoring import MIN_SYNERGY_GAMES
     data = _duo_data(MIN_SYNERGY_GAMES, 0)  # lost every game together
     mpl = score_pick(_blue_has_gold(), "blue", "target", data).factors["synergy"]
     assert mpl < 0
@@ -255,7 +257,7 @@ def test_losing_duo_is_negative_and_ranked_counts_it_fully():
     ranked = score_pick(ranked_state, "blue", "target", data).factors["synergy"]
     assert ranked == mpl  # ranked's synergy_weight is 1.0, though its pro_weight is 0.25
     assert FORMATS["ranked"].synergy_weight > FORMATS["ranked"].pro_weight
-    assert FORMATS["ranked_stack"].synergy_weight == FORMATS["ranked_stack"].pro_weight  # not set: same as pro_weight
+    assert FORMATS["mpl"].synergy_weight == FORMATS["mpl"].pro_weight  # not set: same as pro_weight
 
 
 def test_strong_duo_outweighs_a_typical_counter_edge():
@@ -264,3 +266,18 @@ def test_strong_duo_outweighs_a_typical_counter_edge():
     data = _duo_data(10, 7)  # a 70% duo
     synergy = score_pick(_blue_has_gold(), "blue", "target", data).factors["synergy"]
     assert synergy > WEIGHTS["counters"] * 2.5
+
+
+def test_stack_learns_from_games_after_the_season_reset():
+    """The 5-stack experiment: its own pro games, a lower duo minimum, and evidence that says so."""
+    stack = FORMATS["ranked_stack"]
+    assert (stack.pro_data, FORMATS["mpl"].pro_data, FORMATS["ranked"].pro_data) == ("season", "mpl", "mpl")
+    season, mpl = load_game_data(stack.pro_data), load_game_data()
+    assert 0 < season.pro_games < mpl.pro_games
+    assert season.heroes == mpl.heroes and season.beats == mpl.beats  # counters don't change
+    meta = [e for e in suggest(new_draft("ranked_stack"), season, 1)[0].evidence if e["type"] == "meta"][0]
+    assert (meta["source"], meta["pro_games"]) == (season.pro_label, season.pro_games)
+    five = _duo_data(5, 4)
+    state = DraftState("ranked_stack", ("a",) * 10 + ("gold", "killer", "roam"))
+    assert score_pick(state, "blue", "target", five).factors["synergy"] == 2.25  # 0.15 x 0.5 x 30
+    assert "synergy" not in score_pick(_blue_has_gold(), "blue", "target", five).factors

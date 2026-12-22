@@ -47,9 +47,9 @@ function evidenceLine(e: Evidence, data: GameData): string | null {
     case 'threatens': return `would counter our ${name(e.hero)} (+${pp()}pp)`
     case 'enemy_needs_lane': return `enemy still needs its lane (${lanes()})`
     case 'synergy':
-      return `picked with our ${name(e.hero)} in ${e.games} MPL games, won ${e.wins} (${roundHalfEven((100 * (e.wins as number)) / (e.games as number))}%)`
+      return `picked with our ${name(e.hero)} in ${e.games} ${e.source} games, won ${e.wins} (${roundHalfEven((100 * (e.wins as number)) / (e.games as number))}%)`
     case 'meta':
-      return `ranked win rate ${pyFloat(e.win_rate as number)}%, picked/banned in ${roundHalfEven((e.pro_presence as number) * 100)}% of ${e.pro_games} MPL games`
+      return `ranked win rate ${pyFloat(e.win_rate as number)}%, picked/banned in ${roundHalfEven((e.pro_presence as number) * 100)}% of ${e.pro_games} ${e.source} games`
     default: return null
   }
 }

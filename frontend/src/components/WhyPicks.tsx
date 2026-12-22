@@ -82,7 +82,7 @@ export function WhyPicks({ step, suggestions, nameOf, onPick, stale, lane, onLan
                 <Portrait slug={s.slug} name={s.name} className="why-portrait cut-sm" />
                 <span className="why-name">
                   <span className="why-title">{String(i + 1).padStart(2, '0')} {s.name.toUpperCase()}</span>
-                  {meta && <span className="muted small">{meta.win_rate?.toFixed(1)}% ranked WR · {Math.round((meta.pro_presence ?? 0) * 100)}% MPL presence</span>}
+                  {meta && <span className="muted small">{meta.win_rate?.toFixed(1)}% ranked WR · {Math.round((meta.pro_presence ?? 0) * 100)}% {meta.source ?? 'MPL'} presence</span>}
                 </span>
                 <span className="why-score num">{s.score.toFixed(2)}</span>
               </span>

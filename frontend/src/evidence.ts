@@ -20,7 +20,7 @@ export function evidenceLine(e: Evidence, name: NameOf): string | null {
     case 'threatens':
       return `would counter our ${name(e.hero!)} +${pp(e.edge_pp)}`
     case 'synergy':
-      return `with ${name(e.hero!)} ${e.wins}-${e.games! - e.wins!} in MPL`
+      return `with ${name(e.hero!)} ${e.wins}-${e.games! - e.wins!} in ${e.source ?? 'MPL'}`
     case 'enemy_needs_lane':
       return `enemy still needs ${e.lanes!.join('/')}`
     default:
@@ -45,7 +45,7 @@ export function headline(s: Suggestion, action: 'ban' | 'pick', name: NameOf): {
   const meta = s.evidence.find((e) => e.type === 'meta')
   return {
     verb: 'Ban',
-    fact: meta ? `${meta.win_rate?.toFixed(1)}% ranked win rate, in ${Math.round((meta.pro_presence ?? 0) * 100)}% of MPL drafts` : 'top threat right now',
+    fact: meta ? `${meta.win_rate?.toFixed(1)}% ranked win rate, in ${Math.round((meta.pro_presence ?? 0) * 100)}% of ${meta.source ?? 'MPL'} drafts` : 'top threat right now',
   }
 }
 

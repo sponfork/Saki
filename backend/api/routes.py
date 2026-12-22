@@ -22,6 +22,12 @@ def get_data() -> GameData:
     return load_game_data()
 
 
+def draft_data(body: DraftIn) -> GameData:
+    """The data this draft's format learns from. An unknown format is rejected later, in _replay."""
+    fmt = FORMATS.get(body.format)
+    return load_game_data(fmt.pro_data) if fmt else load_game_data()
+
+
 def get_explainer() -> Explainer | None:
     s = get_settings()
     return GroqExplainer(s.groq_api_key, s.groq_model) if s.groq_api_key else None
@@ -80,15 +86,16 @@ def formats():
 
 
 @router.post("/draft/suggest", response_model=SuggestOut)
-def draft_suggest(body: DraftIn, data: GameData = Depends(get_data)):
+def draft_suggest(body: DraftIn):
+    data = draft_data(body)
     return _suggest_out(_replay(body, data), data, body.n, body.lane)
 
 
 @router.post("/draft/explain", response_model=ExplainOut)
-def draft_explain(body: DraftIn, data: GameData = Depends(get_data),
-                  explainer: Explainer | None = Depends(get_explainer)):
+def draft_explain(body: DraftIn, explainer: Explainer | None = Depends(get_explainer)):
     if explainer is None:
         raise HTTPException(status_code=503, detail="Saki's commentary is off: GROQ_API_KEY is not set.")
+    data = draft_data(body)
     state = _replay(body, data)
     if state.done:
         raise HTTPException(status_code=422, detail="draft is complete; nothing to explain")

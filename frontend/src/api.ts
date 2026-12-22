@@ -37,7 +37,8 @@ export interface Evidence {
   win_rate?: number
   pro_presence?: number
   pro_games?: number
-  games?: number // synergy: MPL games picked together
+  games?: number // synergy: pro games picked together
+  source?: string // which pro games: "MPL" or e.g. "S43 pro"
   wins?: number
 }
 
