@@ -52,7 +52,7 @@ export function SakiCard({ format, step, top, nameOf, commentary, onLock, onAsk,
       <SakiHeader sub={sub} />
       {/* The headline comes straight from the engine: always exact. */}
       <Headline key={`${step.index}-${top.slug}`} className={loading ? 'is-stale' : ''}>
-        {[`${h.verb} `, <mark key="hero" className={`hl side-${step.side}`}>{top.name}</mark>, ...`: ${h.fact}.`.split(/(?<= )/)]}
+        {[`${h.verb} `, <mark key="hero" className="hl">{top.name}</mark>, ...`: ${h.fact}.`.split(/(?<= )/)]}
       </Headline>
       {/* The commentary comes from the LLM, grounded in the engine's facts. */}
       <div className="saki-text" aria-live="polite">
@@ -100,11 +100,8 @@ function Headline({ children, className }: { children: ReactNode[]; className: s
 function SakiHeader({ sub }: { sub: string }) {
   return (
     <div className="saki-head">
-      <div className="hex saki-avatar" aria-hidden="true">S</div>
-      <div>
-        <div className="panel-title">SAKI <span className="muted">// COACH</span></div>
-        <div className="muted small saki-sub">{sub}</div>
-      </div>
+      <div className="panel-title">SAKI SAYS</div>
+      <div className="muted small saki-sub">{sub}</div>
     </div>
   )
 }

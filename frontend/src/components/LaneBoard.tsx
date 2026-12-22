@@ -43,7 +43,7 @@ export function LaneBoard({ format, choices, step, top, heroes }: Props) {
         </m.div>
       )
     }
-    return <div className="lane-cell cut-sm lane-open">open</div>
+    return <div className="lane-cell cut-sm lane-open"><span aria-hidden="true">—</span><span className="sr-only">open</span></div>
   }
 
   return (

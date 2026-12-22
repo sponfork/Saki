@@ -107,14 +107,13 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 
 /* face-off */
 .faceoff { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 8px 0; border-block: 1px solid var(--line-soft); }
-.team { flex: 1 1 440px; display: flex; flex-direction: column; gap: 10px; padding: 6px 18px; }
+.team { flex: 1 1 440px; display: flex; flex-direction: column; gap: 10px; padding: 14px 18px; }
 /* Each team sits on a "wing" of light in its own colour; the side on the clock is brighter. */
-.team-blue { --wing: rgb(61 132 245 / 0.14); background: radial-gradient(farthest-side at 0% 50%, var(--wing), transparent); }
-.team-red { --wing: rgb(229 72 77 / 0.14); background: radial-gradient(farthest-side at 100% 50%, var(--wing), transparent); }
+.team-blue { --wing: rgb(61 132 245 / 0.07); background: var(--wing); box-shadow: inset 3px 0 0 var(--blue); }
+.team-red { --wing: rgb(229 72 77 / 0.07); background: var(--wing); box-shadow: inset -3px 0 0 var(--red); }
 /* The side not on the clock: weaker light and quieter portraits. Text keeps full contrast. */
-.faceoff[data-turn='blue'] .team-red { --wing: rgb(229 72 77 / 0.05); }
-.faceoff[data-turn='red'] .team-blue { --wing: rgb(61 132 245 / 0.05); }
-.faceoff[data-turn='blue'] .team-red .pick-glow, .faceoff[data-turn='red'] .team-blue .pick-glow { opacity: 0.72; transition: opacity 300ms ease; }
+.faceoff[data-turn='blue'] .team-red { --wing: rgb(229 72 77 / 0.025); }
+.faceoff[data-turn='red'] .team-blue { --wing: rgb(61 132 245 / 0.025); }
 .faceoff::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
   background: linear-gradient(90deg, var(--blue), transparent 40%, transparent 60%, var(--red)); }
 .team-blue { align-items: flex-end; }
@@ -129,7 +128,8 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .hex-flash { position: absolute; inset: 0; pointer-events: none; }
 .hex-flash.side-blue { background: var(--blue); }
 .hex-flash.side-red { background: var(--red); }
-.slot-num { position: absolute; inset: 0; display: grid; place-items: center; font: 700 12px var(--display); color: var(--faint); pointer-events: none; }
+.slot-num { position: absolute; inset: 1px; border-radius: calc(var(--radius) - 1px); display: grid; place-items: center; font: 700 15px var(--display); letter-spacing: 0.06em; color: var(--faint); pointer-events: none;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 9px, transparent 9px 18px); }
 .pick-hex.filled.side-blue { background: var(--blue); padding: 3px; }
 .pick-hex .portrait, .pick-hex .ph { position: relative; }
 .pick-hex.filled.side-red { background: var(--red); padding: 3px; }
@@ -160,17 +160,15 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 }
 
 /* three panels */
-.panels { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: 20px; align-items: stretch; }
-.saki-head { display: flex; align-items: center; gap: 12px; }
-.saki-avatar { width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--brand); color: var(--brand-ink); font: 700 22px var(--display); }
+.panels { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px 48px; align-items: start; }
+.panels > .saki { grid-column: 1 / -1; }
+.saki-head { display: flex; align-items: baseline; gap: 14px; }
 .saki-sub { letter-spacing: 0.08em; }
 .saki-big { margin: 0; font-family: var(--display); font-size: 26px; line-height: 1.35; font-weight: 600; transition: opacity 150ms ease; }
 .saki-big .word { display: inline-block; white-space: pre; }
 /* Only slow answers dim: the 150 ms delay means a normal round trip never flickers. */
 .is-stale { opacity: 0.5; transition: opacity 120ms ease 150ms; }
-.hl { padding: 0 8px; color: var(--bg); }
-.hl.side-blue { background: var(--blue); }
-.hl.side-red { background: var(--red); }
+.hl { background: none; color: var(--gold); text-transform: uppercase; letter-spacing: 0.02em; }
 .saki-text p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
 .saki-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -208,7 +206,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .lane-row { display: contents; }
 .lane-name { font: 700 13px var(--display); letter-spacing: 0.12em; color: var(--text-2); display: flex; align-items: center; }
 .lane-cell { border-radius: var(--radius-sm); min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; font: 600 12px var(--display); letter-spacing: 0.06em; text-transform: uppercase; }
-.lane-open { background: var(--raised); color: var(--faint); }
+.lane-open { background: none; box-shadow: inset 0 -1px 0 var(--line-soft); color: var(--faint); }
 .lane-hint.side-red { background: rgb(229 72 77 / 0.18); color: var(--red-text); box-shadow: inset 0 0 0 1px var(--red); }
 .lane-hint.side-blue { background: rgb(61 132 245 / 0.15); color: var(--blue-text); box-shadow: inset 0 0 0 1px var(--blue); }
 
@@ -259,7 +257,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .mu-score { font: 700 22px var(--display); }
 .mu-side p { margin: 0; }
 .mu-tips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.mu-tip { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--raised); color: var(--text-2); font-size: 14px; line-height: 1.45; box-shadow: inset 3px 0 0 var(--tip-accent); }
+.mu-tip { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; color: var(--text-2); font-size: 14px; line-height: 1.45; border-bottom: 1px solid var(--line-soft); }
 .mu-blue { --tip-accent: var(--blue); }
 .mu-red { --tip-accent: var(--red); }
 .mu-tip-title { font: 700 15px var(--display); letter-spacing: 0.06em; color: var(--text); text-transform: uppercase; }
@@ -309,7 +307,6 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .hero-links a { text-decoration: none; color: inherit; }
 .hero-page { display: flex; flex-direction: column; gap: 20px; }
 .hero-head { position: relative; display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap; padding: 8px 0 28px; border-bottom: 1px solid var(--line); }
-/* Banner: the hero's own portrait, blurred into a wash of colour behind the header. */
 .hero-banner { display: none; }
 
 .hero-head-art { width: 200px; height: 200px; flex: none; background: var(--raised); }
@@ -340,8 +337,6 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .btn:active:not(:disabled), .chip:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { .btn, .chip { transition: none; } .btn:active:not(:disabled), .chip:active { transform: none; } }
 /* Saki's card: a top edge in the colour of the side on the clock. */
-.saki[data-side='blue'] { box-shadow: inset 0 0 0 1px var(--line), inset 0 3px 0 var(--blue); }
-.saki[data-side='red'] { box-shadow: inset 0 0 0 1px var(--line), inset 0 3px 0 var(--red); }
 
 /* ---- homepage (/) ---- */
 .brand-text { color: var(--brand-text); }
@@ -386,7 +381,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .ex-slot-red { box-shadow: 0 0 0 2px var(--red); }
 .ex-portrait { width: 100%; height: 100%; }
 .ex-vs { font: 700 20px var(--display); color: var(--faint); padding-bottom: 10px; }
-.ex-suggest { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: var(--radius-sm); background: var(--raised); box-shadow: inset 3px 0 0 var(--gold); }
+.ex-suggest { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
 .ex-pick { display: flex; justify-content: space-between; align-items: flex-end; }
 .ex-pick-name { display: flex; flex-direction: column; gap: 2px; }
 .ex-pick-name .eyebrow { color: var(--gold); }
@@ -397,7 +392,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .ex-note { margin: 0; font-size: 15px; color: var(--text-2); }
 
 /* the score explained: three factors on rules, not in cards */
-.home-score { display: flex; flex-direction: column; gap: 20px; max-width: 980px; }
+.home-score { display: flex; flex-direction: column; gap: 20px; }
 .home-h2 { margin: 0; font: 700 40px/1.05 var(--display); }
 .home-factors { margin: 0; display: flex; flex-direction: column; }
 .home-factors > div { padding: 16px 0; border-bottom: 1px solid var(--line-soft); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; }
@@ -429,7 +424,11 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
   .ex-vs { font-size: 15px; padding-bottom: 4px; }
   .ex-head { flex-direction: column; gap: 4px; }
 }
-.panels > .saki { align-self: start; } /* no empty block under the coach's buttons */
+/* Draft and hero-page sections sit on a top rule, not in boxes. */
+.panels > .panel { background: none; box-shadow: none; border-radius: 0; padding: 16px 0 0; border-top: 3px solid var(--line); }
+.panels > .saki[data-side='blue'] { border-top-color: var(--blue); }
+.panels > .saki[data-side='red'] { border-top-color: var(--red); }
+.panels > .saki .saki-big { font-size: 34px; line-height: 1.2; }
 /* Hero page lists sit on rules like a stat sheet, not in three matching cards. The top rule's
    colour says what the list is: white = good for this hero, orange = threat, grey = pro duos. */
 .hero-panels { gap: 40px; }

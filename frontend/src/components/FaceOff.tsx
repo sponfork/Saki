@@ -95,11 +95,11 @@ function Team({ side, format, choices, step, heroes }: Props & { side: Side }) {
             <li key={i} className="pick-slot">
               <span className={`pick-glow ${hero ? `side-${side}` : ''}`}>
                 <div className={`hex pick-hex ${hero ? `filled side-${side}` : ''} ${active ? 'active' : ''}`}>
-                  {hero ? <LockedPortrait key={hero.slug} slug={hero.slug} name={hero.name} /> : <span className="slot-num" aria-hidden="true">{i + 1}</span>}
+                  {hero ? <LockedPortrait key={hero.slug} slug={hero.slug} name={hero.name} /> : <span className="slot-num" aria-hidden="true">{side === 'blue' ? 'B' : 'R'}{i + 1}</span>}
                 </div>
                 {hero && <LockFlash key={hero.slug} slug={hero.slug} side={side} />}
               </span>
-              <div className={`pick-name ${hero ? 'is-filled' : ''} ${active ? 'is-active' : ''}`}>{hero ? hero.name : active ? 'PICKING' : '—'}</div>
+              <div className={`pick-name ${hero ? 'is-filled' : ''} ${active ? 'is-active' : ''}`}>{hero ? hero.name : active ? 'PICKING' : '\u00a0'}</div>
             </li>
           )
         })}
