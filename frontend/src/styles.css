@@ -23,6 +23,7 @@
   --seg-counter: #edf1f8;
   --seg-lane: #a9b8d2;
   --seg-meta: #6c7fa3;
+  --seg-synergy: #5fb88a; /* pro duos: the one factor about our own picks working together */
   --display: 'Barlow Condensed', system-ui, sans-serif;
   --body: 'Barlow', system-ui, sans-serif;
   --glow-blue: rgba(61, 132, 245, 0.35);
@@ -197,6 +198,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .seg-counter { background: var(--seg-counter); }
 .seg-lane { background: var(--seg-lane); }
 .seg-meta { background: var(--seg-meta); }
+.seg-synergy { background: var(--seg-synergy); }
 .seg-risk { background: var(--risk); }
 .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--text-2); }
 .legend span { display: flex; align-items: center; gap: 6px; }

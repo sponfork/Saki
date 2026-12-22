@@ -19,6 +19,8 @@ export function evidenceLine(e: Evidence, name: NameOf): string | null {
       return `${e.lanes!.join('/')} already covered`
     case 'threatens':
       return `would counter our ${name(e.hero!)} +${pp(e.edge_pp)}`
+    case 'synergy':
+      return `with ${name(e.hero!)} ${e.wins}-${e.games! - e.wins!} in MPL`
     case 'enemy_needs_lane':
       return `enemy still needs ${e.lanes!.join('/')}`
     default:

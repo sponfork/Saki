@@ -10,6 +10,7 @@ const FACTOR_CLASS: Record<string, string> = {
   counters: 'seg-counter', threat: 'seg-counter',
   lane: 'seg-lane', enemy_lane: 'seg-lane',
   meta: 'seg-meta',
+  synergy: 'seg-synergy',
 }
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
@@ -103,6 +104,7 @@ export function WhyPicks({ step, suggestions, nameOf, onPick, stale, lane, onLan
         <span><i className="seg-counter" />{step?.action === 'ban' ? 'threat' : 'counters'}</span>
         <span><i className="seg-lane" />lane</span>
         <span><i className="seg-meta" />meta</span>
+        {step?.action === 'pick' && <span><i className="seg-synergy" />pro duo</span>}
         <span><i className="seg-risk" />risk</span>
       </div>
     </article>

@@ -37,6 +37,8 @@ export interface Evidence {
   win_rate?: number
   pro_presence?: number
   pro_games?: number
+  games?: number // synergy: MPL games picked together
+  wins?: number
 }
 
 export interface Suggestion {

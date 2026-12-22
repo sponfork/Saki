@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { DraftFormat, Side, Suggestion } from './api'
 import { banPhaseEnd, heroesFor, phases, pickRun, SKIP, slotCount } from './draft'
-import { headline, splitFactors } from './evidence'
+import { evidenceLine, headline, splitFactors } from './evidence'
 import { tipLine, verdictLine } from './matchup'
 import { assignLanes } from './lanes'
 
@@ -82,6 +82,9 @@ describe('evidence', () => {
     const { gains, risks } = splitFactors(alice)
     expect(gains.map(([k]) => k)).toEqual(['counters', 'lane', 'meta'])
     expect(risks).toEqual([['exposure', 2.3]])
+  })
+  it('writes a pro duo as its MPL record', () => {
+    expect(evidenceLine({ type: 'synergy', hero: 'hirara', games: 12, wins: 8 }, nameOf)).toBe('with Hirara 8-4 in MPL')
   })
 })
 
