@@ -43,6 +43,7 @@ def test_no_verdict_until_both_sides_pick(toy):
     m = matchup(draft(toy, ["tank"], []), toy)
     assert m["verdict"] is None
     assert m["blue"]["factors"] == {"meta": 0.6}   # 0.3 x (52 - 50)
+    assert m["red"].pop("comp")["name"] is None
     assert m["red"] == {"score": 0.0, "factors": {}, "evidence": [], "plan": []}
 
 

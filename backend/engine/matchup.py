@@ -11,6 +11,10 @@ DRAFT SCORE for side S (only its picks count, bans don't):
 The side ahead by at least EVEN_MARGIN points has the stronger draft; closer is "even".
 This is a draft edge from counter data, not a win prediction.
 
+COMP for side S (comps.py): its team comp, or "still open", and what the comp is missing.
+`comp_edge` is blue's advantage on the wheel (-2..+2) once both comps are named. It is kept out
+of the margin: over 557 pro games the wheel didn't predict winners (scripts/backtest.py).
+
 GAME PLAN for side S: a list of tips, each one a fact from the data (the UI words it):
   timing        most S picks peak in one phase (early/mid/late); lists enemies weak then
   key_matchup   S's biggest counter edge into an enemy pick
@@ -20,6 +24,7 @@ GAME PLAN for side S: a list of tips, each one a fact from the data (the UI word
   protect_carry S has a Marksman plus a Tank or Support to guard them
   no_frontline  3+ picks and still no Tank or Support
 """
+from backend.engine import comps
 from backend.engine.data import GameData
 from backend.engine.draft import DraftState, other
 from backend.engine.scoring import WEIGHTS, lanes_covered
@@ -93,7 +98,8 @@ def matchup(state: DraftState, data: GameData) -> dict:
     out = {}
     for side in ("blue", "red"):
         picks, enemies = state.heroes(side, "pick"), state.heroes(other(side), "pick")
-        out[side] = {**_side_score(picks, enemies, data), "plan": _plan(picks, enemies, data)}
+        out[side] = {**_side_score(picks, enemies, data), "plan": _plan(picks, enemies, data),
+                     "comp": comps.report(data.tags(picks), data.typical_fit)}
     margin = round(out["blue"]["score"] - out["red"]["score"], 2) + 0.0  # + 0.0 after rounding: no "-0.0"
     if not (state.heroes("blue", "pick") and state.heroes("red", "pick")):
         verdict = None
@@ -101,4 +107,6 @@ def matchup(state: DraftState, data: GameData) -> dict:
         verdict = "even"
     else:
         verdict = "blue" if margin > 0 else "red"
-    return {**out, "margin": margin, "verdict": verdict}
+    blue, red = out["blue"]["comp"]["name"], out["red"]["comp"]["name"]
+    comp_edge = comps.advantage(blue, red) if blue and red else None
+    return {**out, "margin": margin, "verdict": verdict, "comp_edge": comp_edge}

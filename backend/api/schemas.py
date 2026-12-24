@@ -29,11 +29,18 @@ class SuggestionOut(BaseModel):
     evidence: list[dict]
 
 
+class CompOut(BaseModel):
+    name: str | None            # engage, poke, split, catch, protect; None = still open
+    shares: dict[str, float]    # how much the side looks like each comp, adds up to about 1
+    missing: list[str]          # tags the named comp still needs
+
+
 class SideReportOut(BaseModel):
     score: float
     factors: dict[str, float]
     evidence: list[dict]
     plan: list[dict]   # game-plan tips, see backend/engine/matchup.py
+    comp: CompOut
 
 
 class MatchupOut(BaseModel):
@@ -41,6 +48,7 @@ class MatchupOut(BaseModel):
     red: SideReportOut
     margin: float                                        # blue's score minus red's
     verdict: Literal["blue", "red", "even"] | None       # None until both sides have picked
+    comp_edge: int | None  # blue's advantage on the comp wheel, -2..2; None until both comps are named
 
 
 class SuggestOut(BaseModel):
@@ -64,6 +72,8 @@ class HeroOut(BaseModel):
     win_rate: float
     peak_phase: str | None
     weak_phase: str | None
+    tags: list[str]       # what the hero does, see backend/engine/comps.py
+    tags_checked: bool    # confirmed by the owner
 
 
 class FormatOut(BaseModel):

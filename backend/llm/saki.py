@@ -6,6 +6,7 @@ built from the engine's evidence and is told to use only those facts.
 import re
 from typing import Protocol
 
+from backend.engine import comps
 from backend.engine.data import GameData
 from backend.engine.draft import DraftState, current_step, other
 from backend.engine.scoring import Suggestion
@@ -21,7 +22,9 @@ Rules:
   actually larger (+2.7pp is a bigger edge than +2.5pp).
 - Recommend the #1 option first, then briefly mention 1-2 alternatives and when you'd prefer them.
 - Explain in plain player language: who it counters, what lane it fills, which of our picks it
-  pairs with in pro play, what risk it carries.
+  pairs with in pro play, how it fits our team comp or beats theirs, what risk it carries.
+- The team comps are Engage, Poke, Split, Catch and Protect. They are coaching advice: never
+  say a comp guarantees a win.
 - "pp" means win-rate percentage points gained in that matchup in ranked games.
 - At most 100 words. No headings, no tables. Speak to the team as "we".
 """
@@ -38,6 +41,26 @@ class Explainer(Protocol):
 
 def _names(slugs: list[str], data: GameData) -> str:
     return ", ".join(data.heroes[s].name for s in slugs) or "none"
+
+
+TAG_WORDS = {
+    "initiator": "an initiator", "long_cc": "long CC", "aoe": "AoE", "burst": "burst", "range": "range",
+    "spam": "short cooldowns", "mobile": "mobility", "early": "early power", "duelist": "a duelist",
+    "flanker": "a flanker", "objective": "objective control", "scaling": "a late-game carry",
+    "peel": "peel", "frontline": "a frontline",
+}
+
+
+def _tag_list(tags: list[str]) -> str:
+    return ", ".join(TAG_WORDS[t] for t in tags)
+
+
+def _comp_line(who: str, slugs: list[str], data: GameData) -> str:
+    r = comps.report(data.tags(slugs), data.typical_fit)
+    if not r["name"]:
+        return f"{who} comp: still open"
+    need = f" (missing {_tag_list(r['missing'])})" if r["missing"] else ""
+    return f"{who} comp: {r['name'].title()}{need}"
 
 
 def _evidence_line(e: dict, data: GameData) -> str | None:
@@ -60,6 +83,17 @@ def _evidence_line(e: dict, data: GameData) -> str | None:
     if t == "synergy":
         return (f"picked with our {name(e['hero'])} in {e['games']} {e['source']} games, "
                 f"won {e['wins']} ({round(100 * e['wins'] / e['games'])}%)")
+    if t in ("plan", "enemy_plan"):
+        whose = "our" if t == "plan" else "the enemy's"
+        if e.get("fits") == "no":
+            return f"doesn't fit {whose} {e['comp'].title()} comp"
+        return f"fits {whose} {e['comp'].title()} comp" + (f", adds {_tag_list(e['adds'])}" if e["adds"] else "")
+    if t == "wheel":
+        size = "big" if abs(e["advantage"]) == 2 else "slight"
+        relation = f"has a {size} advantage over" if e["advantage"] > 0 else f"is at a {size} disadvantage to"
+        return f"moves us {e['move']}{' from' if e['move'] == 'away' else ''} {e['comp'].title()}, which {relation} their {e['enemy_comp'].title()}"
+    if t == "flex":
+        return f"flexible, fits {', '.join(c.title() for c in e['comps'])}"
     if t == "meta":
         return f"ranked win rate {e['win_rate']}%, picked/banned in {round(e['pro_presence'] * 100)}% of {e['pro_games']} {e['source']} games"
     return None
@@ -77,6 +111,8 @@ def build_messages(state: DraftState, suggestions: list[Suggestion], data: GameD
         f"Current turn: {us} side {step.action.upper()}",
         f"Our picks: {_names(state.heroes(us, 'pick'), data)}",
         f"Enemy picks: {_names(state.heroes(them, 'pick'), data)}",
+        _comp_line("Our", state.heroes(us, "pick"), data),
+        _comp_line("Enemy", state.heroes(them, "pick"), data),
         f"Our bans: {_names(state.heroes(us, 'ban'), data)}",
     ]
     # In ranked the bans are blind: don't let Saki talk about enemy bans we couldn't see yet.

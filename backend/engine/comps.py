@@ -6,7 +6,7 @@ https://www.youtube.com/watch?v=8I8pkqUY1kY). Each hero has tags for what it doe
 
   hero fit    share of the comp's needs that one hero has (0..1). The first need is the one the
               comp can't work without, so it counts twice.
-  team fit    half the average hero fit, half the share of needs somebody covers (0..1)
+  gain        what one more hero adds: how well it fits, plus the missing needs it covers
   shares      how much the team looks like each comp, adding up to 1: its average hero fit
               divided by a typical hero's, cubed so the best match stands out. Without the
               division every team would read as Catch, because burst and mobile are common.
@@ -61,14 +61,14 @@ def _average_fit(team: Team, comp: str) -> float:
     return sum(hero_fit(tags, comp) for tags in team) / len(team)
 
 
-def team_fit(team: Team, comp: str) -> float:
-    """How complete the comp is (0..1). 0 for an empty team."""
-    if not team:
-        return 0.0
+def gain(team: Team, tags: tuple[str, ...], comp: str, typical: dict[str, float]) -> float:
+    """How much a hero with these tags adds to the comp: half how much better it fits than a
+    typical hero, half the share of needs it covers that nobody covered yet. Negative = it
+    doesn't fit and brings nothing new."""
     needs = NEEDS[comp]
-    gaps = missing(team, comp)
-    covered = sum(1 for t in needs if t not in gaps) + (needs[0] not in gaps)
-    return 0.5 * _average_fit(team, comp) + 0.5 * covered / (len(needs) + 1)
+    new = [t for t in missing(team, comp) if t in tags]
+    covers = (len(new) + (needs[0] in new)) / (len(needs) + 1)
+    return 0.5 * (hero_fit(tags, comp) - typical[comp]) + 0.5 * covers
 
 
 def shares(team: Team, typical: dict[str, float]) -> dict[str, float]:

@@ -34,6 +34,9 @@ class DraftFormat:
     # A pro duo needs this many games together before it counts as synergy. Below it, one or two
     # results swing the win rate too far.
     min_synergy_games: int = 10
+    # Multiplier on the team comp factors (comps.py). Strangers in ranked coordinate less, so a
+    # comp is worth less there.
+    comp_weight: float = 1.0
     # Which pro games to learn from: a key of PRO_SOURCES in data.py.
     pro_data: str = "mpl"
     # Test mode: offered in the UI apart from the main formats and not counted on the homepage.
@@ -57,7 +60,7 @@ def _load() -> dict[str, DraftFormat]:
         formats[fid] = DraftFormat(fid, f["name"], f["short"], f.get("description", ""), steps, pro_weight,
                                    float(f.get("enemy_pro_weight", pro_weight)),
                                    float(f.get("synergy_weight", pro_weight)),
-                                   int(f.get("min_synergy_games", 10)), f.get("pro_data", "mpl"),
+                                   int(f.get("min_synergy_games", 10)), float(f.get("comp_weight", 1.0)), f.get("pro_data", "mpl"),
                                    bool(f.get("test", False)))
     return formats
 

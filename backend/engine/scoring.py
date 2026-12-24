@@ -16,10 +16,17 @@ PICK score for team S choosing hero c:
                     pro_weight unless set; Ranked sets 1.0). A duo that
                     lost more than it won counts against c. Smaller samples are ignored:
                     a 3-0 duo is luck as often as it is synergy.
+  The three comp factors (comps.py explains the comps), all x the format's comp_weight:
+  plan            + how well c fits the comp S looks most like and fills its gaps, - if it
+                    doesn't fit. Counts little on the first pick, fully from the third.
+  wheel           + how far c moves S towards comps that beat the enemy's, - if towards ones
+                    that lose. Grows with enemy picks (full from 3): one pick says little.
+  flex            + per extra comp c fits well, on S's first two picks: it hides the plan.
 
 BAN score for team S banning hero c:
   threat          + sum of how much c beats S's current picks
   enemy_lane      + bonus if c would fill a lane the enemy still needs (only once they have picks)
+  enemy_plan      + how much c would add to the enemy's comp, x comp_weight
   meta            + ranked win rate above 50%, + pro presence (weighted higher for bans)
                     x the format's enemy_pro_weight: a ban denies the enemy, so it counts
                     how much the ENEMY drafts by the pro meta (same as pro_weight unless the
@@ -36,6 +43,7 @@ the other factors on that same scale. They're a first guess: tune them by playin
 """
 from dataclasses import dataclass, field
 
+from backend.engine import comps
 from backend.engine.data import GameData
 from backend.engine.draft import DraftState, current_step, other
 
@@ -51,7 +59,16 @@ WEIGHTS = {
     "threat": 1.0,         # per pp
     "enemy_lane": 1.0,     # flat bonus
     "synergy": 0.15,       # per % the duo won above 50 (a 70% duo = +3.0, like filling a lane)
+    "plan": 8.0,           # x gain (a hero that fits perfectly and fills a gap: about 0.4)
+    "wheel": 3.0,          # x change in wheel advantage (-2..+2)
+    "flex": 0.4,           # per comp it fits beyond the first
+    "enemy_plan": 4.0,     # x gain for the enemy's comp
 }
+
+PLAN_RAMP = (0.1, 0.5, 1.0)   # how much `plan` counts with 0, 1, 2+ allies
+ENEMY_RAMP = (0.0, 1 / 3, 2 / 3, 1.0)  # how far to trust the enemy's comp with 0, 1, 2, 3+ picks
+FLEX_FIT = 0.5                # a hero "fits" a comp from this hero fit
+FLEX_PICKS = 2                # flex only matters while the plan is still hidden
 
 LANES = ("EXP", "Jungle", "Mid", "Gold", "Roam")
 
@@ -100,6 +117,61 @@ def _meta(c: str, data: GameData, presence_weight: float, format_weight: float, 
                      "pro_presence": round(data.presence(c), 2), "pro_games": data.pro_games, "source": data.pro_label})
 
 
+def _ramp(ramp: tuple[float, ...], picks: int) -> float:
+    return ramp[min(picks, len(ramp) - 1)]
+
+
+def _completes(team: list[str], c: str, data: GameData) -> tuple[str, float, list[str]]:
+    """(the comp the team looks most like, how much c adds to it, the missing needs c brings)."""
+    before = data.tags(team)
+    tags = data.heroes[c].tags
+    comp = comps.best(comps.shares(before or [tags], data.typical_fit))
+    adds = [t for t in comps.missing(before, comp) if t in tags]
+    return comp, comps.gain(before, tags, comp, data.typical_fit), adds
+
+
+def _wheel(allies: list[str], enemies: list[str], c: str, data: GameData) -> tuple[float, dict | None]:
+    """(change in our wheel advantage if we pick c, the comp pair behind most of it)."""
+    typical = data.typical_fit
+    theirs = comps.shares(data.tags(enemies), typical)
+    before = comps.shares(data.tags(allies), typical)
+    after = comps.shares(data.tags(allies + [c]), typical)
+    change = comps.wheel(after, theirs) - comps.wheel(before, theirs)
+    enemy = comps.best(theirs)
+    # Which of our comps explains the change against their main comp? One we move towards if
+    # there is one ("Catch beats Engage" is clearer than "less Split").
+    moves = {a: (after[a] - before[a]) * comps.advantage(a, enemy) * (1 if change > 0 else -1) for a in comps.COMPS}
+    towards = {a: v if after[a] > before[a] else 0.0 for a, v in moves.items()}
+    comp = comps.best(towards if max(towards.values()) > 0 else moves)
+    if moves[comp] <= 0:
+        return change, None
+    return change, {"type": "wheel", "comp": comp, "enemy_comp": enemy, "advantage": comps.advantage(comp, enemy),
+                    "move": "towards" if after[comp] > before[comp] else "away"}
+
+
+def _comp_factors(allies: list[str], enemies: list[str], c: str, weight: float, data: GameData,
+                  factors: dict, evidence: list):
+    if not data.heroes[c].tags:
+        return
+    comp, gain, adds = _completes(allies, c, data)
+    factors["plan"] = round(WEIGHTS["plan"] * weight * _ramp(PLAN_RAMP, len(allies)) * gain, 2)
+    if factors["plan"]:
+        evidence.append({"type": "plan", "comp": comp, "adds": adds, "fits": "yes" if gain > 0 else "no"})
+
+    if enemies:
+        change, why = _wheel(allies, enemies, c, data)
+        points = round(WEIGHTS["wheel"] * weight * _ramp(ENEMY_RAMP, len(enemies)) * change, 2)
+        if points and why:  # no reason to show, no points
+            factors["wheel"] = points
+            evidence.append(why)
+
+    if len(allies) < FLEX_PICKS:
+        fits = [x for x in comps.COMPS if comps.hero_fit(data.heroes[c].tags, x) >= FLEX_FIT]
+        if len(fits) > 1:
+            factors["flex"] = round(WEIGHTS["flex"] * weight * (len(fits) - 1), 2)
+            evidence.append({"type": "flex", "comps": fits})
+
+
 def score_pick(state: DraftState, side: str, c: str, data: GameData) -> Suggestion:
     allies = state.heroes(side, "pick")
     enemies = state.heroes(other(side), "pick")
@@ -134,6 +206,8 @@ def score_pick(state: DraftState, side: str, c: str, data: GameData) -> Suggesti
                                    * sum(100 * wins / games - 50 for _, games, wins in duos), 2)
         evidence += [{"type": "synergy", "hero": a, "games": games, "wins": wins, "source": data.pro_label} for a, games, wins in duos]
 
+    _comp_factors(allies, enemies, c, state.format.comp_weight, data, factors, evidence)
+
     _meta(c, data, WEIGHTS["pro_presence_pick"], state.format.pro_weight, factors, evidence)
     return _finish(c, factors, evidence)
 
@@ -150,6 +224,13 @@ def score_ban(state: DraftState, side: str, c: str, data: GameData) -> Suggestio
     if enemies and _fills_lane(enemies, c, data):
         factors["enemy_lane"] = WEIGHTS["enemy_lane"]
         evidence.append({"type": "enemy_needs_lane", "lanes": list(data.heroes[c].lanes)})
+
+    if enemies and data.heroes[c].tags:
+        comp, gain, adds = _completes(enemies, c, data)
+        points = round(WEIGHTS["enemy_plan"] * state.format.comp_weight * _ramp(ENEMY_RAMP, len(enemies)) * gain, 2)
+        if points > 0:  # a hero that doesn't fit their comp is no reason to skip a ban
+            factors["enemy_plan"] = points
+            evidence.append({"type": "enemy_plan", "comp": comp, "adds": adds})
 
     _meta(c, data, WEIGHTS["pro_presence_ban"], state.format.enemy_pro_weight, factors, evidence)
     return _finish(c, factors, evidence)

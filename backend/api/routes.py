@@ -66,7 +66,8 @@ def health():
 @router.get("/heroes", response_model=list[HeroOut])
 def heroes(data: GameData = Depends(get_data)):
     return [HeroOut(slug=h.slug, name=h.name, roles=list(h.roles), lanes=list(h.lanes),
-                    win_rate=h.win_rate, peak_phase=h.peak_phase, weak_phase=h.weak_phase)
+                    win_rate=h.win_rate, peak_phase=h.peak_phase, weak_phase=h.weak_phase,
+                    tags=list(h.tags), tags_checked=h.tags_checked)
             for h in sorted(data.heroes.values(), key=lambda h: h.name)]
 
 

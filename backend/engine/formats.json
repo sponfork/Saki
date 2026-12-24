@@ -32,6 +32,7 @@
     "short": "RANKED",
     "pro_weight": 0.25,
     "synergy_weight": 1.0,
+    "comp_weight": 0.5,
     "description": "All 10 players ban at once (5 per team), bans are revealed together, then picks 1-2-2-2-2-1 (blue first, red last). Mixed-rank lobbies use the ban count of the highest-ranked player.",
     "steps": [
       {"side": "blue", "action": "ban", "simultaneous": true},
