@@ -1,6 +1,6 @@
 # Team comps: draft a plan, not five good heroes
 
-Status: waiting for the owner's approval. Date: 2026-12-24.
+Status: approved by the owner and built. Date: 2026-12-24.
 
 ## Why
 
@@ -47,9 +47,13 @@ or role alone. Heroes too new to know well get looked up; any still unclear are 
 
 ### Reading a comp
 
-1. **Hero fit** (0 to 1): the share of a comp's needs that the hero has.
-2. **Team fit** (0 to 1): half the average hero fit, half the share of needs covered by at least one hero.
-3. **Comp shares**: each comp's team fit compared with the others, adding up to 100%.
+1. **Hero fit** (0 to 1): the share of a comp's needs that the hero has. The first need counts twice.
+2. **Comp shares**: the team's average hero fit per comp, divided by a typical hero's, cubed, adding up to 100%.
+3. **Gain**: what one more hero adds: how much better than a typical hero it fits, plus the missing needs it covers.
+
+Changed while building: the first version (plain team fit) read almost every team as Catch, because
+burst and mobile are common tags. Dividing by a typical hero fixed that. These choices were made by
+checking that obvious comps are recognised, never by looking at who won.
 
 Flexible heroes spread the shares, so an early draft reads as "open". The UI names a comp only from the
 second pick, and only when it clearly leads. That is Lav's advice: hide the plan early, commit later.

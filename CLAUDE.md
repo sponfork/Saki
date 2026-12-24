@@ -14,6 +14,7 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 - Draft formats (Ranked, MPL) are **config data**, not hardcoded logic. They live in `backend/engine/formats.json`.
 - Every suggestion's `factors` must add up to its `score`, and each factor needs `evidence` behind it. That evidence is the only thing the LLM gets to explain.
 - Tune scoring through `WEIGHTS` in `scoring.py` (keep its docstring in sync) and per-format `pro_weight` / `synergy_weight` in `formats.json`. Pro data is MPL-only, so Ranked uses a low `pro_weight`.
+- Team comps (Engage, Poke, Split, Catch, Protect) come from `data/hero_tags.json` + the rules in `comps.py`. When the owner says a hero's tags are wrong, edit that hero, set `checked: true`, then run the parity + all tests (the homepage example in `frontend/src/home.ts` may need a refresh). A new hero needs tags too. The backtest shows no signal for the wheel, so the UI calls it coaching advice.
 - Engine functions are pure (draft state in, ranked suggestions + score breakdown out) and have unit tests.
 - The engine exists twice: Python (`backend/`, the reference) and its TypeScript port (`worker/src/`, what Cloudflare runs). Change both together, then `cd worker && npm run parity && npm test` (the parity test compares every number).
 - Secrets live only in `.env` (`GROQ_API_KEY`, `GROQ_MODEL`, `ALLOWED_ORIGINS`). All `*.env` files are gitignored. Keep `.env.example` in sync. Never print the key.
@@ -25,10 +26,11 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 scraper/      mlbbhub.py → parse.py (counters), liquipedia.py → liquipedia_parse.py (pro games),
               names.py (normalize_name), paths.py (all file locations)
 data/         committed clean JSON: heroes.json (from mlbbhub), pro_matches.json (MPL, from Liquipedia),
+              hero_tags.json (what each hero does; hand-kept, `checked` = the owner confirmed it),
               season_matches.json (tournaments since the last season reset; only 5-stack uses it)
 data/raw/     raw scrape dumps (gitignored; regenerate with the scrapers)
 research/     legacy fine-tune notebook, rag_assistant.py, training dataset — not used by the site
-backend/      engine/: formats.json (turn orders), data.py, draft.py, scoring.py (WEIGHTS)
+backend/      engine/: formats.json (turn orders), data.py, draft.py, scoring.py (WEIGHTS), comps.py (team comps)
               api/: schemas.py, routes.py under /api; llm/saki.py: prompt, fact sheet, number guard
               main.py: FastAPI app + CORS; config.py: settings from env/.env
 frontend/     React + Vite + TypeScript: src/api.ts (types mirror backend schemas), draft.ts,

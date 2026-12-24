@@ -64,6 +64,7 @@ from Google Fonts, so both see a visitor's IP address.
 | **Previewing a hero** | Hover (80 ms), keyboard focus or a 350 ms long press on a grid hero or a why row sets one `preview` in `App.tsx`, which drives three things together: the dock at the bottom (score, every factor, evidence), the lane-board hint, and `+4.1` / `−2.0` chips on drafted portraits. A tap or click still picks at once. The board asks for 20 suggestions (the API maximum) so the dock can explain them; heroes outside that use their hero-page counters, cached per hero. Those lists stop at ten, so the dock never says "no counters". |
 | **3D hero cards** | Hero pages show the portrait as a card that tilts towards the pointer (`HeroCard3D.tsx`, CSS 3D). A WebGL shader (`DepthPortrait.tsx`, no library) also moves near parts of the art more than far ones, using a depth map per hero made offline by `scripts/make_depth_maps.py` (Depth Anything V2 Small). The maps sit next to the portraits, gitignored, about 1 MB in total, and are uploaded with the build, so **deploy from a machine that has them**. Without a map, WebGL or motion, the plain portrait shows. Real game models were rejected: they are Moonton's files. Kept off the draft board, where speed matters. |
 | **Keyboard drafting** | Ctrl/Cmd+K jumps to the hero search, Enter picks the outlined first match, Ctrl/Cmd+Z undoes. Single-key shortcuts (1/2/3 to lock) were rejected: a stray key would commit a pick. |
+| **Team comps** | Each hero has hand-kept tags (`data/hero_tags.json`: initiator, burst, peel...). `engine/comps.py` turns them into five comps (Engage, Poke, Split, Catch, Protect) and a wheel of which beats which, after [Lav's video](https://www.youtube.com/watch?v=8I8pkqUY1kY). It adds the `plan`, `wheel` and `flex` pick factors and the `enemy_plan` ban factor, times the format's `comp_weight` (Tournament and 5-stack 1.0, Ranked 0.5). Tags were drafted by Claude and get corrected as the owner uses the engine. Design: `docs/superpowers/specs/2026-12-24-team-comps-design.md`. |
 | **Draft matchup** | Below the panels, "DRAFT MATCHUP" says whose draft is stronger and gives each side a game plan. It comes from the engine (`engine/matchup.py`, ported to `worker/src/engine/matchup.ts`): each side scores its picks with the same WEIGHTS as suggestions (counter edges into enemy picks, lane clashes, ranked win rate; no pro presence, since popularity isn't strength). A margin under 2 points is "even". Plan tips are facts from the data (peak/weak phases, biggest counter edges both ways, role mix such as Tank + Mage or 2+ Assassins); the frontend (`matchup.ts`) only words them. It is labelled a draft edge, not a win prediction. No LLM involved. |
 | **"Arena" look** | Dark esports-dashboard style taken from popular free Figma Community templates: indigo surfaces, violet brand gradient, true blue vs red sides, gold for Saki's picks, dashed orange for threats, Barlow Condensed headings, rounded cards and pill chips. Everything is driven by the tokens at the top of `styles.css`. Approved by the `design-head` reviewer (8.5/10). It was built in code, not Figma, because the Figma MCP's free Starter plan has a monthly call limit. |
 | **Motion with restraint** | Animations use `motion` (motion.dev) through `LazyMotion` + `m.*`, so the engine loads as a separate chunk after first paint. Signature moments: a pick locking into its hex (spring + team-colour flash) and a ban slamming in with a slash; smaller touches: turn hand-off, why-rows re-ranking (layout animation), score bars growing, Saki's headline revealing word by word, route fades. Picks register instantly: animation only decorates them. `MotionConfig reducedMotion="user"` plus CSS media queries honour reduced-motion settings. Only transform/opacity are animated. |
@@ -76,9 +77,10 @@ Edges are win-rate percentage points ("pp") gained in a matchup, typically 1.5 t
 - **Pick** for team S, candidate c: `counters` (+Σ how much c beats enemy picks) · `countered`
   (−Σ how much enemy picks beat c) · `exposure` (−0.5 × the strongest counter to c that is still
   available, while the enemy has picks left) · `lane` (+3 if c fills a lane S still needs, −4 if not;
-  dual-lane heroes count for either lane) · `meta` (+0.3 per % ranked win rate above 50, + pro presence).
+  dual-lane heroes count for either lane) · `plan` (fits our comp and fills its gaps) · `wheel` (moves us
+  towards comps that beat theirs) · `flex` (fits several comps, first two picks only) · `meta` (+0.3 per % ranked win rate above 50, + pro presence).
 - **Ban**: `threat` (+Σ how much c beats S's picks) · `enemy_lane` (+1 if the enemy still needs c's
-  lane) · `meta` (with pro presence weighted higher).
+  lane) · `enemy_plan` (would complete their comp) · `meta` (with pro presence weighted higher).
 - **Lane filter**: `suggest(..., lane="Jungle")` (API: `"lane"` in the request body; UI: the lane chips
   in "Why these picks") ranks only heroes who can play that lane. It never changes a score, it only
   narrows the list. ASK SAKI sends the lane too, and the server caches one answer per position + lane.
@@ -97,9 +99,11 @@ Result on December 24, 2026 (557 MPL Season 18 games):
 | Always guessing blue (all 557 games) | 54.4% ± 4.1 |
 | Counters, AUC (0.5 = coin flip) | 0.504 ± 0.048 |
 | Ranked win rate, AUC | 0.607 ± 0.048 |
+| Team comp wheel, AUC | 0.495 ± 0.048 |
 | Pro duos / presence, AUC (learned on the older half, tested on the newer) | 0.482 / 0.485 ± 0.068 |
 
 So the verdict shows no skill at pro level yet, and ranked win rate is the only part with a signal.
+The comp wheel shows none either, so the site calls it coaching advice and keeps it out of the verdict.
 Limits: team strength is ignored, hero stats are newer than the games, and it judges finished drafts
 rather than single suggestions.
 
