@@ -8,6 +8,7 @@
 import heroesJson from '../../data/heroes.json'
 import proJson from '../../data/pro_matches.json'
 import seasonJson from '../../data/season_matches.json'
+import tagsJson from '../../data/hero_tags.json'
 import { handleApi, type Deps } from './api'
 import { buildGameData } from './engine/data'
 import { GroqExplainer } from './llm/saki'
@@ -19,8 +20,8 @@ export interface Env {
 }
 
 // Built once per Worker instance and reused across requests (like lru_cache in Python).
-const data = buildGameData(heroesJson as never, proJson as never)
-const seasonData = buildGameData(heroesJson as never, seasonJson as never)
+const data = buildGameData(heroesJson as never, proJson as never, tagsJson as never)
+const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never)
 const cache = new Map<string, string>()
 
 export default {

@@ -3,7 +3,8 @@
  * The LLM never sees raw data and never chooses heroes. It gets a fact sheet built from
  * the engine's evidence and is told to use only those facts.
  */
-import type { GameData } from '../engine/data'
+import { report } from '../engine/comps'
+import { teamTags, type GameData } from '../engine/data'
 import { currentStep, formatOf, heroes, other, type DraftState } from '../engine/draft'
 import { pyFloat, roundHalfEven } from '../engine/pyround'
 import type { Evidence, Suggestion } from '../engine/scoring'
@@ -19,7 +20,9 @@ Rules:
   actually larger (+2.7pp is a bigger edge than +2.5pp).
 - Recommend the #1 option first, then briefly mention 1-2 alternatives and when you'd prefer them.
 - Explain in plain player language: who it counters, what lane it fills, which of our picks it
-  pairs with in pro play, what risk it carries.
+  pairs with in pro play, how it fits our team comp or beats theirs, what risk it carries.
+- The team comps are Engage, Poke, Split, Catch and Protect. They are coaching advice: never
+  say a comp guarantees a win.
 - "pp" means win-rate percentage points gained in that matchup in ranked games.
 - At most 100 words. No headings, no tables. Speak to the team as "we".
 `
@@ -33,6 +36,21 @@ export class LLMBusy extends Error {}
 export interface Explainer { complete(messages: Message[]): Promise<string> }
 
 const names = (slugs: string[], data: GameData) => slugs.map((s) => data.heroes.get(s)!.name).join(', ') || 'none'
+
+const TAG_WORDS: Record<string, string> = {
+  initiator: 'an initiator', long_cc: 'long CC', aoe: 'AoE', burst: 'burst', range: 'range',
+  spam: 'short cooldowns', mobile: 'mobility', early: 'early power', duelist: 'a duelist',
+  flanker: 'a flanker', objective: 'objective control', scaling: 'a late-game carry',
+  peel: 'peel', frontline: 'a frontline',
+}
+const tagList = (tags: string[]) => tags.map((t) => TAG_WORDS[t]).join(', ')
+const title = (comp: unknown) => { const s = comp as string; return s[0].toUpperCase() + s.slice(1) }
+
+function compLine(who: string, slugs: string[], data: GameData): string {
+  const r = report(teamTags(data, slugs), data.typicalFit)
+  if (!r.name) return `${who} comp: still open`
+  return `${who} comp: ${title(r.name)}${r.missing.length ? ` (missing ${tagList(r.missing)})` : ''}`
+}
 
 function evidenceLine(e: Evidence, data: GameData): string | null {
   const name = (s: unknown) => data.heroes.get(s as string)!.name
@@ -48,6 +66,20 @@ function evidenceLine(e: Evidence, data: GameData): string | null {
     case 'enemy_needs_lane': return `enemy still needs its lane (${lanes()})`
     case 'synergy':
       return `picked with our ${name(e.hero)} in ${e.games} ${e.source} games, won ${e.wins} (${roundHalfEven((100 * (e.wins as number)) / (e.games as number))}%)`
+    case 'plan':
+    case 'enemy_plan': {
+      const whose = e.type === 'plan' ? 'our' : "the enemy's"
+      if (e.fits === 'no') return `doesn't fit ${whose} ${title(e.comp)} comp`
+      const adds = e.adds as string[]
+      return `fits ${whose} ${title(e.comp)} comp${adds.length ? `, adds ${tagList(adds)}` : ''}`
+    }
+    case 'wheel': {
+      const adv = e.advantage as number
+      const size = Math.abs(adv) === 2 ? 'big' : 'slight'
+      const relation = adv > 0 ? `has a ${size} advantage over` : `is at a ${size} disadvantage to`
+      return `moves us ${e.move}${e.move === 'away' ? ' from' : ''} ${title(e.comp)}, which ${relation} their ${title(e.enemy_comp)}`
+    }
+    case 'flex': return `flexible, fits ${(e.comps as string[]).map(title).join(', ')}`
     case 'meta':
       return `ranked win rate ${pyFloat(e.win_rate as number)}%, picked/banned in ${roundHalfEven((e.pro_presence as number) * 100)}% of ${e.pro_games} ${e.source} games`
     default: return null
@@ -64,6 +96,8 @@ export function buildMessages(state: DraftState, suggestions: Suggestion[], data
     `Current turn: ${us} side ${step.action.toUpperCase()}`,
     `Our picks: ${names(heroes(state, us, 'pick'), data)}`,
     `Enemy picks: ${names(heroes(state, them, 'pick'), data)}`,
+    compLine('Our', heroes(state, us, 'pick'), data),
+    compLine('Enemy', heroes(state, them, 'pick'), data),
     `Our bans: ${names(heroes(state, us, 'ban'), data)}`,
   ]
   // Ranked bans are blind: don't let Saki talk about enemy bans we couldn't see yet.

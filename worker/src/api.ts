@@ -118,7 +118,7 @@ async function route(request: Request, deps: Deps): Promise<Response> {
     if (method === 'GET' && path === '/heroes') {
       const list = [...data.heroes.values()]
         .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
-        .map((h) => ({ slug: h.slug, name: h.name, roles: h.roles, lanes: h.lanes, win_rate: h.win_rate, peak_phase: h.peak_phase, weak_phase: h.weak_phase }))
+        .map((h) => ({ slug: h.slug, name: h.name, roles: h.roles, lanes: h.lanes, win_rate: h.win_rate, peak_phase: h.peak_phase, weak_phase: h.weak_phase, tags: h.tags, tags_checked: h.tags_checked }))
       return json(list)
     }
 

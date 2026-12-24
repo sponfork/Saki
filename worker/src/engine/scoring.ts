@@ -3,7 +3,8 @@
  * same WEIGHTS, same factors, same evidence, same numbers (see test/parity.test.ts).
  * Read the docstring in scoring.py for what each factor means.
  */
-import { duo, edge, presence, type GameData } from './data'
+import * as comps from './comps'
+import { duo, edge, presence, teamTags, type GameData } from './data'
 import { currentStep, formatOf, heroes, other, remaining, taken, type DraftState } from './draft'
 import type { Side } from './formats'
 import { round2 } from './pyround'
@@ -21,7 +22,17 @@ export const WEIGHTS = {
   threat: 1.0,
   enemy_lane: 1.0,
   synergy: 0.15,
+  plan: 8.0,
+  wheel: 3.0,
+  flex: 0.4,
+  enemy_plan: 4.0,
 }
+
+// See scoring.py for what these mean.
+const PLAN_RAMP = [0.1, 0.5, 1.0]
+const ENEMY_RAMP = [0.0, 1 / 3, 2 / 3, 1.0]
+const FLEX_FIT = 0.5
+const FLEX_PICKS = 2
 
 export type Evidence = Record<string, string | number | string[]>
 
@@ -65,6 +76,61 @@ function meta(c: string, data: GameData, presenceWeight: number, formatWeight: n
   evidence.push({ type: 'meta', win_rate: hero.win_rate, pro_presence: round2(presence(data, c)), pro_games: data.proGames, source: data.proLabel })
 }
 
+const ramp = (steps: number[], picks: number) => steps[Math.min(picks, steps.length - 1)]
+
+/** [the comp the team looks most like, how much c adds to it, the missing needs c brings]. */
+function completes(team: string[], c: string, data: GameData): [comps.Comp, number, string[]] {
+  const before = teamTags(data, team)
+  const tags = data.heroes.get(c)!.tags
+  const comp = comps.best(comps.shares(before.length ? before : [tags], data.typicalFit))
+  const adds = comps.missing(before, comp).filter((t) => tags.includes(t))
+  return [comp, comps.gain(before, tags, comp, data.typicalFit), adds]
+}
+
+/** [change in our wheel advantage if we pick c, the comp pair behind most of it]. */
+function wheelChange(allies: string[], enemies: string[], c: string, data: GameData): [number, Evidence | null] {
+  const typical = data.typicalFit
+  const theirs = comps.shares(teamTags(data, enemies), typical)
+  const before = comps.shares(teamTags(data, allies), typical)
+  const after = comps.shares(teamTags(data, [...allies, c]), typical)
+  const change = comps.wheel(after, theirs) - comps.wheel(before, theirs)
+  const enemy = comps.best(theirs)
+  const moves = {} as Record<comps.Comp, number>
+  const towards = {} as Record<comps.Comp, number>
+  for (const a of comps.COMPS) {
+    moves[a] = (after[a] - before[a]) * comps.advantage(a, enemy) * (change > 0 ? 1 : -1)
+    towards[a] = after[a] > before[a] ? moves[a] : 0
+  }
+  const comp = comps.best(Math.max(...Object.values(towards)) > 0 ? towards : moves)
+  if (moves[comp] <= 0) return [change, null]
+  return [change, { type: 'wheel', comp, enemy_comp: enemy, advantage: comps.advantage(comp, enemy), move: after[comp] > before[comp] ? 'towards' : 'away' }]
+}
+
+function compFactors(allies: string[], enemies: string[], c: string, weight: number, data: GameData, factors: Record<string, number>, evidence: Evidence[]) {
+  const tags = data.heroes.get(c)!.tags
+  if (!tags.length) return
+  const [comp, gain, adds] = completes(allies, c, data)
+  factors.plan = round2(WEIGHTS.plan * weight * ramp(PLAN_RAMP, allies.length) * gain)
+  if (factors.plan) evidence.push({ type: 'plan', comp, adds, fits: gain > 0 ? 'yes' : 'no' })
+
+  if (enemies.length) {
+    const [change, why] = wheelChange(allies, enemies, c, data)
+    const points = round2(WEIGHTS.wheel * weight * ramp(ENEMY_RAMP, enemies.length) * change)
+    if (points && why) {
+      factors.wheel = points
+      evidence.push(why)
+    }
+  }
+
+  if (allies.length < FLEX_PICKS) {
+    const fits = comps.COMPS.filter((x) => comps.heroFit(tags, x) >= FLEX_FIT)
+    if (fits.length > 1) {
+      factors.flex = round2(WEIGHTS.flex * weight * (fits.length - 1))
+      evidence.push({ type: 'flex', comps: fits })
+    }
+  }
+}
+
 export function scorePick(state: DraftState, side: Side, c: string, data: GameData): Suggestion {
   const allies = heroes(state, side, 'pick')
   const enemies = heroes(state, other(side), 'pick')
@@ -106,6 +172,8 @@ export function scorePick(state: DraftState, side: Side, c: string, data: GameDa
     for (const [a, games, wins] of duos) evidence.push({ type: 'synergy', hero: a, games, wins, source: data.proLabel })
   }
 
+  compFactors(allies, enemies, c, formatOf(state).comp_weight, data, factors, evidence)
+
   meta(c, data, WEIGHTS.pro_presence_pick, formatOf(state).pro_weight, factors, evidence)
   return finish(c, factors, evidence)
 }
@@ -123,6 +191,15 @@ export function scoreBan(state: DraftState, side: Side, c: string, data: GameDat
   if (enemies.length && fillsLane(enemies, c, data)) {
     factors.enemy_lane = WEIGHTS.enemy_lane
     evidence.push({ type: 'enemy_needs_lane', lanes: [...data.heroes.get(c)!.lanes] })
+  }
+
+  if (enemies.length && data.heroes.get(c)!.tags.length) {
+    const [comp, gain, adds] = completes(enemies, c, data)
+    const points = round2(WEIGHTS.enemy_plan * formatOf(state).comp_weight * ramp(ENEMY_RAMP, enemies.length) * gain)
+    if (points > 0) { // a hero that doesn't fit their comp is no reason to skip a ban
+      factors.enemy_plan = points
+      evidence.push({ type: 'enemy_plan', comp, adds })
+    }
   }
 
   // a ban denies the enemy, so it uses how much the enemy drafts by the pro meta

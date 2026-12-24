@@ -1,4 +1,5 @@
 /** heroes.json + pro_matches.json -> lookup tables the engine can query quickly (port of data.py). */
+import { COMPS, heroFit, type Comp, type Team } from './comps'
 import { round2 } from './pyround'
 
 export interface Hero {
@@ -10,6 +11,8 @@ export interface Hero {
   win_rate: number // overall ranked win rate, %
   peak_phase: string | null
   weak_phase: string | null
+  tags: string[] // what the hero does, see comps.ts
+  tags_checked: boolean // the owner confirmed them
 }
 
 export interface ProStats { picks: number; bans: number; wins: number }
@@ -21,7 +24,11 @@ export interface GameData {
   proGames: number
   proLabel: string // what evidence calls these games
   duos: Map<string, [number, number]> // key `${a}|${b}` with a < b: [games, wins] on the same pro team
+  typicalFit: Record<Comp, number> // the average hero's fit per comp
 }
+
+/** The tags of each hero, as comps.ts wants them. */
+export const teamTags = (d: GameData, slugs: string[]): Team => slugs.map((s) => d.heroes.get(s)!.tags)
 
 export const pairKey = (a: string, b: string) => `${a}|${b}`
 
@@ -38,21 +45,28 @@ export function presence(d: GameData, slug: string): number {
 }
 
 type EdgeJson = { slug: string; edge_pp: number }
-type HeroJson = Omit<Hero, 'title' | 'peak_phase' | 'weak_phase'> & {
+type HeroJson = Omit<Hero, 'title' | 'peak_phase' | 'weak_phase' | 'tags' | 'tags_checked'> & {
   title?: string; peak_phase?: string | null; weak_phase?: string | null
   countered_by: EdgeJson[]; strong_against: EdgeJson[]
 }
 type TeamJson = { picks: string[]; bans: string[] }
+type TagsJson = { heroes: Record<string, { tags: string[]; checked: boolean }> }
 type GameJson = { winner: string; blue: TeamJson; red: TeamJson }
 
-export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: { label?: string; games: GameJson[] }): GameData {
+export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: { label?: string; games: GameJson[] }, tagsJson?: TagsJson): GameData {
   const heroes = new Map<string, Hero>()
   for (const h of heroesJson.heroes) {
     heroes.set(h.slug, {
       slug: h.slug, name: h.name, title: h.title ?? '', roles: h.roles, lanes: h.lanes,
       win_rate: h.win_rate, peak_phase: h.peak_phase ?? null, weak_phase: h.weak_phase ?? null,
+      tags: tagsJson?.heroes[h.slug]?.tags ?? [], tags_checked: tagsJson?.heroes[h.slug]?.checked ?? false,
     })
   }
+  const typicalFit = Object.fromEntries(COMPS.map((c) => {
+    let total = 0
+    for (const h of heroes.values()) total += heroFit(h.tags, c)
+    return [c, total / heroes.size]
+  })) as Record<Comp, number>
 
   // A matchup can appear on both heroes' pages; average just in case (same as Python).
   const seen = new Map<string, number[]>()
@@ -86,5 +100,5 @@ export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: { la
       for (const slug of g[side].bans) stats(slug).bans++
     }
   }
-  return { heroes, beats, pro, proGames: games.length, proLabel: proJson?.label ?? 'MPL', duos }
+  return { heroes, beats, pro, proGames: games.length, proLabel: proJson?.label ?? 'MPL', duos, typicalFit }
 }

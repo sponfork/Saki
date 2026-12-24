@@ -3,7 +3,8 @@
  * Port of backend/engine/matchup.py (read its docstring for the rules); the parity
  * test checks both give the same numbers.
  */
-import { edge, type GameData } from './data'
+import { advantage, report as compReport, type CompReport } from './comps'
+import { edge, teamTags, type GameData } from './data'
 import { heroes, other, type DraftState } from './draft'
 import type { Side } from './formats'
 import { round2 } from './pyround'
@@ -19,6 +20,7 @@ export interface SideReport {
   factors: Record<string, number>
   evidence: Evidence[]
   plan: Tip[]
+  comp: CompReport
 }
 
 export interface Matchup {
@@ -26,6 +28,7 @@ export interface Matchup {
   red: SideReport
   margin: number // blue's score minus red's
   verdict: Side | 'even' | null // null until both sides have picked
+  comp_edge: number | null // blue's advantage on the comp wheel (-2..2), null until both comps are named
 }
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
@@ -89,7 +92,7 @@ export function matchup(state: DraftState, data: GameData): Matchup {
   const report = (side: Side): SideReport => {
     const picks = heroes(state, side, 'pick')
     const enemies = heroes(state, other(side), 'pick')
-    return { ...sideScore(picks, enemies, data), plan: plan(picks, enemies, data) }
+    return { ...sideScore(picks, enemies, data), plan: plan(picks, enemies, data), comp: compReport(teamTags(data, picks), data.typicalFit) }
   }
   const blue = report('blue')
   const red = report('red')
@@ -98,5 +101,6 @@ export function matchup(state: DraftState, data: GameData): Matchup {
   if (!(heroes(state, 'blue', 'pick').length && heroes(state, 'red', 'pick').length)) verdict = null
   else if (Math.abs(margin) < EVEN_MARGIN) verdict = 'even'
   else verdict = margin > 0 ? 'blue' : 'red'
-  return { blue, red, margin, verdict }
+  const comp_edge = blue.comp.name && red.comp.name ? advantage(blue.comp.name, red.comp.name) : null
+  return { blue, red, margin, verdict, comp_edge }
 }
