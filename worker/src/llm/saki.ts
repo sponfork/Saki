@@ -68,10 +68,10 @@ function evidenceLine(e: Evidence, data: GameData): string | null {
       return `picked with our ${name(e.hero)} in ${e.games} ${e.source} games, won ${e.wins} (${roundHalfEven((100 * (e.wins as number)) / (e.games as number))}%)`
     case 'plan':
     case 'enemy_plan': {
-      const whose = e.type === 'plan' ? 'our' : "the enemy's"
-      if (e.fits === 'no') return `doesn't fit ${whose} ${title(e.comp)} comp`
+      if (e.fits === 'no') return `doesn't fit our ${title(e.comp)} comp`
+      const start = e.type === 'plan' ? 'builds towards our' : "would help the enemy's"
       const adds = e.adds as string[]
-      return `fits ${whose} ${title(e.comp)} comp${adds.length ? `, adds ${tagList(adds)}` : ''}`
+      return `${start} ${title(e.comp)} comp${adds.length ? `, adds ${tagList(adds)}` : ''}`
     }
     case 'wheel': {
       const adv = e.advantage as number

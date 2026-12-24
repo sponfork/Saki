@@ -84,10 +84,10 @@ def _evidence_line(e: dict, data: GameData) -> str | None:
         return (f"picked with our {name(e['hero'])} in {e['games']} {e['source']} games, "
                 f"won {e['wins']} ({round(100 * e['wins'] / e['games'])}%)")
     if t in ("plan", "enemy_plan"):
-        whose = "our" if t == "plan" else "the enemy's"
         if e.get("fits") == "no":
-            return f"doesn't fit {whose} {e['comp'].title()} comp"
-        return f"fits {whose} {e['comp'].title()} comp" + (f", adds {_tag_list(e['adds'])}" if e["adds"] else "")
+            return f"doesn't fit our {e['comp'].title()} comp"
+        start = "builds towards our" if t == "plan" else "would help the enemy's"
+        return f"{start} {e['comp'].title()} comp" + (f", adds {_tag_list(e['adds'])}" if e["adds"] else "")
     if t == "wheel":
         size = "big" if abs(e["advantage"]) == 2 else "slight"
         relation = f"has a {size} advantage over" if e["advantage"] > 0 else f"is at a {size} disadvantage to"
