@@ -102,6 +102,7 @@ export function WhyPicks({ step, suggestions, nameOf, onPick, onPreview, stale, 
         <span><i className="seg-counter" />{step?.action === 'ban' ? 'threat' : 'counters'}</span>
         <span><i className="seg-lane" />lane</span>
         <span><i className="seg-meta" />meta</span>
+        <span><i className="seg-comp" />team comp</span>
         {step?.action === 'pick' && <span><i className="seg-synergy" />pro duo</span>}
         <span><i className="seg-risk" />risk</span>
       </div>

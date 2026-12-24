@@ -1,5 +1,6 @@
 // Turn the engine's evidence into short lines for the UI (mirrors backend/llm/saki.py).
 import type { Evidence, Suggestion } from './api'
+import { aComp, compTitle, tagList } from './comps'
 
 export type NameOf = (slug: string) => string
 
@@ -23,6 +24,15 @@ export function evidenceLine(e: Evidence, name: NameOf): string | null {
       return `with ${name(e.hero!)} ${e.wins}-${e.games! - e.wins!} in ${e.source ?? 'MPL'}`
     case 'enemy_needs_lane':
       return `enemy still needs ${e.lanes!.join('/')}`
+    case 'plan':
+      if (e.fits === 'no') return `doesn't fit our ${compTitle(e.comp!)} comp`
+      return e.adds!.length ? `adds ${tagList(e.adds!)} for ${aComp(e.comp!)} comp` : `fits ${aComp(e.comp!)} comp`
+    case 'enemy_plan':
+      return `helps their ${compTitle(e.comp!)} comp`
+    case 'wheel':
+      return `${e.move === 'away' ? 'less' : 'more'} ${compTitle(e.comp!)}, which ${e.advantage! > 0 ? 'beats' : 'loses to'} their ${compTitle(e.enemy_comp!)}`
+    case 'flex':
+      return `flexible: ${e.comps!.map(compTitle).join(', ')}`
     default:
       return null // meta is shown separately
   }
@@ -64,11 +74,13 @@ export const FACTOR_CLASS: Record<string, string> = {
   lane: 'seg-lane', enemy_lane: 'seg-lane',
   meta: 'seg-meta',
   synergy: 'seg-synergy',
+  plan: 'seg-comp', wheel: 'seg-comp', flex: 'seg-comp', enemy_plan: 'seg-comp',
 }
 
 const FACTOR_LABEL: Record<string, string> = {
   counters: 'Counters', countered: 'Countered', exposure: 'Exposure', lane: 'Lane',
   synergy: 'Pro duo', meta: 'Meta', threat: 'Threat', enemy_lane: 'Enemy lane',
+  plan: 'Plan', wheel: 'Wheel', flex: 'Flex', enemy_plan: 'Enemy plan',
 }
 
 export const signed = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n).toFixed(2)}`
@@ -96,6 +108,13 @@ export function explainFactor(s: Suggestion, key: string, name: NameOf): string 
       const [fills] = of('fills_lane')
       if (!fills) return 'Every lane this hero plays is already covered.'
       return `Plays ${fills.lanes!.join(' or ')}, which covers a lane the team still needs. That is a flat bonus.`
+    }
+    case 'plan':
+    case 'wheel':
+    case 'flex': {
+      const [e] = of(key)
+      const line = e && evidenceLine(e, name)
+      return line ? `${line[0].toUpperCase()}${line.slice(1)}.` : ''
     }
     case 'synergy':
       return `${of('synergy').map((e) => evidenceLine(e, name)).join(', ')}.`

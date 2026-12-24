@@ -11,6 +11,8 @@ export interface Hero {
   win_rate: number
   peak_phase: string | null
   weak_phase: string | null
+  tags: string[] // what the hero does: initiator, burst, ... (backend/engine/comps.py)
+  tags_checked: boolean // confirmed by the owner
 }
 
 export interface Step {
@@ -40,6 +42,13 @@ export interface Evidence {
   games?: number // synergy: pro games picked together
   source?: string // which pro games: "MPL" or e.g. "S43 pro"
   wins?: number
+  comp?: string // plan, enemy_plan, wheel: engage, poke, split, catch or protect
+  adds?: string[] // plan, enemy_plan: missing tags the hero brings
+  fits?: string // plan: "yes" or "no"
+  enemy_comp?: string // wheel
+  advantage?: number // wheel: comp against enemy_comp, -2..2
+  move?: string // wheel: "towards" or "away"
+  comps?: string[] // flex: comps the hero fits
 }
 
 export interface Suggestion {
@@ -62,11 +71,19 @@ export interface Tip {
   guards?: string[]
 }
 
+/** One side's team comp. name is null while it's still open. */
+export interface CompReport {
+  name: string | null
+  shares: Record<string, number>
+  missing: string[]
+}
+
 export interface SideReport {
   score: number
   factors: Record<string, number>
   evidence: Record<string, unknown>[]
   plan: Tip[]
+  comp: CompReport
 }
 
 /** Whose draft is stronger, and how each side should play. Mirrors MatchupOut. */
@@ -75,6 +92,7 @@ export interface Matchup {
   red: SideReport
   margin: number // blue's score minus red's
   verdict: Side | 'even' | null // null until both sides have picked
+  comp_edge: number | null // blue's advantage on the comp wheel, -2..2; null until both comps are named
 }
 
 export interface SuggestOut {

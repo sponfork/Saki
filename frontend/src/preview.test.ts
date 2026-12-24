@@ -4,7 +4,7 @@ import { edgeChips, profileEvidence } from './preview'
 import { searchHeroes } from './search'
 
 const hero = (name: string, role: string): Hero => ({
-  slug: name.toLowerCase(), name, roles: [role], lanes: [], win_rate: 50, peak_phase: null, weak_phase: null,
+  slug: name.toLowerCase(), name, roles: [role], lanes: [], win_rate: 50, peak_phase: null, weak_phase: null, tags: [], tags_checked: false,
 })
 const pool = [hero('Selina', 'Assassin'), hero('Ling', 'Assassin'), hero('X.Borg', 'Fighter'), hero('Yi Sun-shin', 'Marksman')]
 const names = (q: string, role = 'All') => searchHeroes(pool, q, role).map((h) => h.name)

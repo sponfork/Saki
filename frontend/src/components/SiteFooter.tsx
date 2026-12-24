@@ -4,7 +4,8 @@ export function SiteFooter() {
     <footer className="footer small muted">
       <span>
         Counter data: <a href="https://mlbbhub.com">mlbbhub.com</a> (ranked) · Pro data:{' '}
-        <a href="https://liquipedia.net/mobilelegends">Liquipedia</a> (CC-BY-SA 3.0)
+        <a href="https://liquipedia.net/mobilelegends">Liquipedia</a> (CC-BY-SA 3.0) · Team comp rules:{' '}
+        <a href="https://www.youtube.com/watch?v=8I8pkqUY1kY">Lav</a>
       </span>
       <span>
         Privacy: no accounts, no cookies, no tracking. Your draft stays in this tab; it is only sent to our

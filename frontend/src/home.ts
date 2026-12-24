@@ -33,39 +33,50 @@ export const EXAMPLE_CHOICES = [...Array<string>(6).fill(SKIP), 'tigreal', 'x-bo
  */
 export const EXAMPLE_PICKS: Suggestion[] = [
   {
-    slug: 'moskov', name: 'Moskov', score: 6.51,
-    factors: { counters: 4.1, exposure: -1.05, lane: 3.0, meta: 0.46 },
+    slug: 'moskov', name: 'Moskov', score: 7.08,
+    factors: { counters: 4.1, exposure: -1.05, lane: 3.0, plan: 1.11, wheel: -0.54, meta: 0.46 },
     evidence: [
       { type: 'counters', hero: 'joy', edge_pp: 4.1 },
       { type: 'open_counter', hero: 'hanabi', edge_pp: 2.1 },
       { type: 'fills_lane', lanes: ['Gold'] },
+      { type: 'plan', comp: 'protect', adds: [], fits: 'yes' },
+      { type: 'wheel', comp: 'protect', enemy_comp: 'poke', advantage: -2, move: 'towards' },
       { type: 'meta', win_rate: 50.0, pro_presence: 0.23, pro_games: 557, source: 'MPL' },
     ],
   },
   {
-    slug: 'paquito', name: 'Paquito', score: 6.51,
-    factors: { counters: 3.3, exposure: -1.45, lane: 3.0, meta: 1.66 },
+    slug: 'bruno', name: 'Bruno', score: 6.32,
+    factors: { counters: 2.8, exposure: -1.65, lane: 3.0, plan: 1.11, wheel: -0.49, meta: 1.55 },
     evidence: [
-      { type: 'counters', hero: 'x-borg', edge_pp: 3.3 },
-      { type: 'open_counter', hero: 'esmeralda', edge_pp: 2.9 },
-      { type: 'fills_lane', lanes: ['EXP', 'Jungle'] },
-      { type: 'meta', win_rate: 49.9, pro_presence: 0.85, pro_games: 557, source: 'MPL' },
+      { type: 'counters', hero: 'joy', edge_pp: 2.8 },
+      { type: 'open_counter', hero: 'lesley', edge_pp: 3.3 },
+      { type: 'fills_lane', lanes: ['Gold'] },
+      { type: 'plan', comp: 'protect', adds: [], fits: 'yes' },
+      { type: 'wheel', comp: 'protect', enemy_comp: 'poke', advantage: -2, move: 'towards' },
+      { type: 'meta', win_rate: 54.6, pro_presence: 0.08, pro_games: 557, source: 'MPL' },
     ],
   },
   {
-    slug: 'benedetta', name: 'Benedetta', score: 5.96,
-    factors: { counters: 4.1, exposure: -1.7, lane: 3.0, meta: 0.56 },
+    slug: 'melissa', name: 'Melissa', score: 6.23,
+    factors: { counters: 2.7, exposure: -1.2, lane: 3.0, plan: 1.11, wheel: -0.54, meta: 1.16 },
     evidence: [
-      { type: 'counters', hero: 'x-borg', edge_pp: 4.1 },
-      { type: 'open_counter', hero: 'phoveus', edge_pp: 3.4 },
-      { type: 'fills_lane', lanes: ['EXP'] },
-      { type: 'meta', win_rate: 51.8, pro_presence: 0.01, pro_games: 557, source: 'MPL' },
+      { type: 'counters', hero: 'joy', edge_pp: 2.7 },
+      { type: 'open_counter', hero: 'belerick', edge_pp: 2.4 },
+      { type: 'fills_lane', lanes: ['Gold'] },
+      { type: 'plan', comp: 'protect', adds: [], fits: 'yes' },
+      { type: 'wheel', comp: 'protect', enemy_comp: 'poke', advantage: -2, move: 'towards' },
+      { type: 'meta', win_rate: 50.9, pro_presence: 0.45, pro_games: 557, source: 'MPL' },
     ],
   },
 ]
 
 /** Display names the example needs before the hero list loads. */
 export const EXAMPLE_NAMES: Record<string, string> = {
-  tigreal: 'Tigreal', ling: 'Ling', 'x-borg': 'X.Borg', joy: 'Joy',
-  hanabi: 'Hanabi', esmeralda: 'Esmeralda', phoveus: 'Phoveus',
+  'tigreal': 'Tigreal',
+  'ling': 'Ling',
+  'x-borg': 'X.Borg',
+  'joy': 'Joy',
+  'belerick': 'Belerick',
+  'hanabi': 'Hanabi',
+  'lesley': 'Lesley',
 }

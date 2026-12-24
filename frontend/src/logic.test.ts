@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { DraftFormat, Side, Suggestion } from './api'
 import { banPhaseEnd, heroesFor, phases, pickRun, SKIP, slotCount } from './draft'
+import { compEdgeLine, compLine } from './comps'
 import { evidenceLine, headline, splitFactors } from './evidence'
 import { tipLine, verdictLine } from './matchup'
 import { assignLanes } from './lanes'
@@ -91,7 +92,8 @@ describe('evidence', () => {
 
 describe('matchup wording', () => {
   const nameOf = (s: string) => s[0].toUpperCase() + s.slice(1)
-  const side = { score: 0, factors: {}, evidence: [], plan: [] }
+  const comp = (name: string | null, missing: string[] = []) => ({ name, shares: { [name ?? 'catch']: 0.456 }, missing })
+  const side = { score: 0, factors: {}, evidence: [], plan: [], comp: comp(null) }
 
   it('phrases tips from the engine facts only', () => {
     expect(tipLine({ type: 'timing', phase: 'early', heroes: ['tank', 'mage'], enemies_weak: ['sin'] }, nameOf)).toEqual({
@@ -104,8 +106,27 @@ describe('matchup wording', () => {
     expect(tipLine({ type: 'something_new' }, nameOf)).toBeNull()
   })
 
+  it('names comps, what they miss, and who has the edge', () => {
+    expect(compLine(comp('catch', ['burst', 'long_cc']))).toEqual({ title: 'Catch comp', text: 'Looks 46% Catch, missing burst, long CC.' })
+    expect(compLine(comp(null)).title).toBe('Comp still open')
+    const m = (blue: string | null, red: string | null, comp_edge: number | null) =>
+      compEdgeLine({ blue: { ...side, comp: comp(blue) }, red: { ...side, comp: comp(red) }, margin: 0, verdict: 'even', comp_edge })
+    expect(m('catch', 'engage', 2)).toBe('Catch has a big advantage over Engage.')
+    expect(m('engage', 'protect', -1)).toBe('Protect has a slight advantage over Engage.')
+    expect(m('poke', 'poke', 0)).toBe('Both sides are building Poke: no comp advantage.')
+    expect(m('catch', null, null)).toBeNull()
+  })
+
+  it('phrases the comp factors', () => {
+    const line = (e: object) => evidenceLine({ type: '', ...e }, nameOf)
+    expect(line({ type: 'plan', comp: 'engage', adds: ['burst'], fits: 'yes' })).toBe('adds burst for an Engage comp')
+    expect(line({ type: 'plan', comp: 'catch', adds: [], fits: 'no' })).toBe("doesn't fit our Catch comp")
+    expect(line({ type: 'wheel', comp: 'catch', enemy_comp: 'engage', advantage: 2, move: 'towards' })).toBe('more Catch, which beats their Engage')
+    expect(line({ type: 'wheel', comp: 'split', enemy_comp: 'engage', advantage: -2, move: 'away' })).toBe('less Split, which loses to their Engage')
+  })
+
   it('states the verdict', () => {
-    expect(verdictLine({ blue: side, red: side, margin: 0, verdict: null })).toBe('Waiting for both sides to pick.')
-    expect(verdictLine({ blue: side, red: side, margin: -8.63, verdict: 'red' })).toBe('RED has the stronger draft (+8.6).')
+    expect(verdictLine({ blue: side, red: side, margin: 0, verdict: null, comp_edge: null })).toBe('Waiting for both sides to pick.')
+    expect(verdictLine({ blue: side, red: side, margin: -8.63, verdict: 'red', comp_edge: null })).toBe('RED has the stronger draft (+8.6).')
   })
 })

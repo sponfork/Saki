@@ -1,5 +1,6 @@
 import type { Action, Evidence, Hero, Suggestion } from '../api'
 import { evidenceLine, factorRows, type NameOf } from '../evidence'
+import { tagList } from '../comps'
 import type { Lane } from '../lanes'
 import { Portrait } from './Portrait'
 
@@ -43,6 +44,8 @@ export function HeroDock({ hero, action, suggestion, rank, evidence, topCount, l
             <span className="small">{loading ? 'Scoring this position…' : outside}</span>
           )}
           {lines && <span className="dock-lines small">{lines}</span>}
+          {/* The tags behind the comp scores, so a wrong one is easy to spot. */}
+          {hero.tags.length > 0 && <span className="dock-lines dock-tags small">Brings {tagList(hero.tags)}</span>}
         </div>
       </div>
       {held && <button type="button" className="btn btn-ghost cut-sm dock-close" onClick={onClose} aria-label="Close hero details">✕</button>}

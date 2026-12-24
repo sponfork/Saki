@@ -24,6 +24,7 @@
   --seg-lane: #a9b8d2;
   --seg-meta: #6c7fa3;
   --seg-synergy: #5fb88a; /* pro duos: the one factor about our own picks working together */
+  --seg-comp: #4fb3bf; /* team comp: does the hero fit our plan and beat theirs */
   --display: 'Barlow Condensed', system-ui, sans-serif;
   --body: 'Barlow', system-ui, sans-serif;
   --glow-blue: rgba(61, 132, 245, 0.35);
@@ -199,6 +200,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .seg-lane { background: var(--seg-lane); }
 .seg-meta { background: var(--seg-meta); }
 .seg-synergy { background: var(--seg-synergy); }
+.seg-comp { background: var(--seg-comp); }
 .seg-risk { background: var(--risk); }
 .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--text-2); }
 .legend span { display: flex; align-items: center; gap: 6px; }
@@ -253,6 +255,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .mu-bar { position: relative; height: 10px; border-radius: 1px; background: var(--red); overflow: hidden; }
 .mu-bar-blue { position: absolute; inset: 0 auto 0 0; background: var(--blue); }
 .mu-bar-mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; background: var(--text); transform: translateX(-1px); }
+.mu-comp { margin: 0; font-size: 15px; line-height: 1.45; }
 .mu-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .mu-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .mu-side-head { display: flex; justify-content: space-between; align-items: baseline; }
@@ -490,7 +493,7 @@ html:has(.hero-dock) { scroll-padding-bottom: 88px; } /* tabbing to a hero never
   .find-key { display: none; }
   .has-dock { padding-bottom: 96px; }
   .hero-dock { display: none; }
-  .hero-dock.is-held { display: block; bottom: 72px; height: auto; max-height: 132px; overflow: hidden; }
+  .hero-dock.is-held { display: block; bottom: 72px; height: auto; max-height: 184px; overflow: hidden; }
   .dock-body, .is-held .dock-body { height: auto; padding: 8px 16px; flex-wrap: wrap; gap: 4px 10px; }
   .dock-portrait { width: 40px; height: 40px; }
   .dock-who { flex: 1 1 0; }
@@ -501,14 +504,20 @@ html:has(.hero-dock) { scroll-padding-bottom: 88px; } /* tabbing to a hero never
   .dock-close { top: 6px; right: 12px; transform: none; }
   .dock-close:active:not(:disabled) { transform: scale(0.97); }
 }
+@media (min-width: 641px) and (max-width: 1280px) {
+  /* All the factors don't fit on one line here: let them wrap, in a taller dock. */
+  .hero-dock { height: 100px; }
+  .has-dock { padding-bottom: 124px; }
+  html:has(.hero-dock) { scroll-padding-bottom: 116px; }
+  .dock-factors { flex-wrap: wrap; gap: 0 12px; }
+}
 @media (min-width: 641px) and (max-width: 900px) {
-  /* Five factors don't fit on one line here: let them wrap, in a slightly taller dock. */
-  .hero-dock { height: 96px; }
-  .has-dock { padding-bottom: 120px; }
-  html:has(.hero-dock) { scroll-padding-bottom: 112px; }
+  .hero-dock { height: 120px; }
+  .has-dock { padding-bottom: 144px; }
+  html:has(.hero-dock) { scroll-padding-bottom: 136px; }
   .dock-body { gap: 10px; }
   .dock-who { flex-basis: 150px; }
-  .dock-factors { flex-wrap: wrap; gap: 0 10px; }
+  .dock-factors { gap: 0 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dock-body, .edge-chip, .ex-seg, .ex-slot-try .ex-portrait { animation: none; }

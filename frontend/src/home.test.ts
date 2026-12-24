@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import formats from '../../backend/engine/formats.json'
 import heroes from '../../data/heroes.json'
 import pro from '../../data/pro_matches.json'
+import tags from '../../data/hero_tags.json'
 import { buildGameData } from '../../worker/src/engine/data'
 import { apply, currentStep, newDraft } from '../../worker/src/engine/draft'
 import { suggest } from '../../worker/src/engine/scoring'
@@ -18,7 +19,7 @@ describe('homepage facts', () => {
   })
 
   it('example picks are exactly what the engine suggests', () => {
-    const data = buildGameData(heroes, pro)
+    const data = buildGameData(heroes, pro, tags)
     const state = EXAMPLE_CHOICES.reduce((s, c) => apply(s, c, data), newDraft(EXAMPLE.format))
     expect(currentStep(state)).toMatchObject({ side: 'blue', action: 'pick' })
     const { heroes: known } = data
