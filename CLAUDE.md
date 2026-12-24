@@ -38,6 +38,7 @@ tests/        pytest; fixtures/ holds sample raw pages so tests run without data
 worker/       Cloudflare Worker (TypeScript): src/engine/* + src/llm/saki.ts + src/api.ts = port of backend/;
               src/index.ts serves /api and frontend/dist; wrangler.jsonc; test/ (vitest, parity.test.ts)
 scripts/      make_parity_fixtures.py: records Python engine output to worker/test/fixtures/parity.json
+              backtest.py: checks the engine against real pro results
 ```
 File paths go through `scraper/paths.py`. Never use bare relative filenames.
 
@@ -51,6 +52,7 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   - Current-season games: add `--season` to both (re-run while M8 is on; pages and cutoff are in `scraper/liquipedia.py`)
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
+- Backtest: `python -m scripts.backtest` (`--source season` for current-season games). Run before and after changing `WEIGHTS` or scoring; results are in PROJECT_OVERVIEW.md
 - Tests: `pytest`, `cd frontend && npm test` and `cd worker && npm test`. Run all three before pushing code changes.
 - Deploy: **Cloudflare Workers** free plan: `cd worker && npm run deploy` (secret: `npx wrangler secret put GROQ_API_KEY`; local secrets in `worker/.dev.vars`, gitignored). Guide: PROJECT_OVERVIEW.md → Deployment
 - Old host: `vercel.json` only redirects https://saki-mocha.vercel.app to the Cloudflare site (keeps old links working). Don't add services back. `requirements.txt` = server deps for the Python API (Docker/local); keep Playwright/pytest in `requirements-dev.txt`. `Dockerfile` = fallback for Docker hosts.

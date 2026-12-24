@@ -83,7 +83,25 @@ Edges are win-rate percentage points ("pp") gained in a matchup, typically 1.5 t
   in "Why these picks") ranks only heroes who can play that lane. It never changes a score, it only
   narrows the list. ASK SAKI sends the lane too, and the server caches one answer per position + lane.
 
-The weights in `WEIGHTS` are a tuned first guess. Change them by playing drafts and comparing.
+The weights in `WEIGHTS` are a first guess, not fitted to results. Compare before and after a change
+with the backtest below.
+
+### Backtest (scripts/backtest.py)
+
+`python -m scripts.backtest` scores real pro drafts with the matchup engine and checks who won.
+Result on December 24, 2026 (557 MPL Season 18 games):
+
+| Check | Result |
+|---|---|
+| Engine's favourite won (390 games that weren't "even") | 53.6% ± 4.9 |
+| Always guessing blue (all 557 games) | 54.4% ± 4.1 |
+| Counters, AUC (0.5 = coin flip) | 0.504 ± 0.048 |
+| Ranked win rate, AUC | 0.607 ± 0.048 |
+| Pro duos / presence, AUC (learned on the older half, tested on the newer) | 0.482 / 0.485 ± 0.068 |
+
+So the verdict shows no skill at pro level yet, and ranked win rate is the only part with a signal.
+Limits: team strength is ignored, hero stats are newer than the games, and it judges finished drafts
+rather than single suggestions.
 
 ## 3. Data sources
 
