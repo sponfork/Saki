@@ -23,6 +23,7 @@ import json
 import math
 from datetime import datetime
 
+from backend.engine.comps import shares, wheel
 from backend.engine.data import PRO_SOURCES, GameData, build_game_data, load_game_data
 from backend.engine.formats import FORMATS
 from backend.engine.matchup import EVEN_MARGIN, _side_score
@@ -75,6 +76,12 @@ def pro_leads(game: dict, data: GameData, min_games: int) -> dict[str, float]:
     return {"duos": duos(blue) - duos(red), "presence": presence(blue) - presence(red)}
 
 
+def comp_lead(game: dict, data: GameData) -> float:
+    """Blue's comp advantage on the wheel (comps.py), -2 to +2."""
+    blue, red = (shares(data.tags(game[s]["picks"]), data.typical_fit) for s in ("blue", "red"))
+    return wheel(blue, red)
+
+
 def verdict_hits(leads: list[float], blue_won: list[bool]) -> list[bool]:
     """For each game with a clear favourite (not "even"): did the favourite win?"""
     return [(x > 0) == w for x, w in zip(leads, blue_won) if abs(x) >= EVEN_MARGIN]
@@ -108,6 +115,9 @@ def main():
     print("\nEach part of the matchup score")
     for name in ("counters", "meta", "lane", "total"):
         print_auc(name, [x[name] for x in leads], blue_won)
+
+    print("\nTeam comps (not part of the matchup score)")
+    print_auc("wheel", [comp_lead(g, data) for g in games], blue_won)
 
     half = len(games) // 2
     heroes = json.loads(HEROES.read_text(encoding="utf-8"))

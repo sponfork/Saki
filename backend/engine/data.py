@@ -1,9 +1,10 @@
-"""Load heroes.json + pro_matches.json into a structure the engine can query quickly."""
+"""Load heroes.json + hero_tags.json + pro_matches.json into a structure the engine can query quickly."""
 import json
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from scraper.paths import HEROES, PRO_MATCHES, SEASON_MATCHES
+from backend.engine.comps import COMPS, hero_fit
+from scraper.paths import HERO_TAGS, HEROES, PRO_MATCHES, SEASON_MATCHES
 
 # Which pro games a format learns from (`pro_data` in formats.json).
 PRO_SOURCES = {"mpl": PRO_MATCHES, "season": SEASON_MATCHES}
@@ -19,6 +20,8 @@ class Hero:
     peak_phase: str | None = None
     weak_phase: str | None = None
     title: str = ""
+    tags: tuple[str, ...] = ()   # what the hero does, see comps.py
+    tags_checked: bool = False   # the owner confirmed them
 
 
 @dataclass(frozen=True)
@@ -42,6 +45,12 @@ class GameData:
     pro_label: str = "MPL"  # what evidence calls these games
     # duos[(a, b)] = [games, wins] for heroes a < b picked on the same team in pro games.
     duos: dict[tuple[str, str], list[int]] = field(default_factory=dict)
+    # typical_fit[comp] = the average hero's fit. Some comps ask for common tags, so a team is
+    # judged against this (see comps.shares).
+    typical_fit: dict[str, float] = field(default_factory=dict)
+
+    def tags(self, slugs: list[str]) -> list[tuple[str, ...]]:
+        return [self.heroes[s].tags for s in slugs]
 
     def edge(self, a: str, b: str) -> float:
         """How much a beats b, in pp. 0.0 when the pair was not measured."""
@@ -56,12 +65,16 @@ class GameData:
         return self.pro.get(slug, ProStats()).presence(self.pro_games)
 
 
-def build_game_data(heroes_json: dict, pro_json: dict | None = None) -> GameData:
+def build_game_data(heroes_json: dict, pro_json: dict | None = None,
+                    tags_json: dict | None = None) -> GameData:
+    tags = (tags_json or {}).get("heroes", {})
     heroes = {
         h["slug"]: Hero(h["slug"], h["name"], tuple(h["roles"]), tuple(h["lanes"]),
-                        h["win_rate"], h.get("peak_phase"), h.get("weak_phase"), h.get("title", ""))
+                        h["win_rate"], h.get("peak_phase"), h.get("weak_phase"), h.get("title", ""),
+                        tuple(tags.get(h["slug"], {}).get("tags", ())), tags.get(h["slug"], {}).get("checked", False))
         for h in heroes_json["heroes"]
     }
+    typical_fit = {c: sum(hero_fit(h.tags, c) for h in heroes.values()) / len(heroes) for c in COMPS}
 
     # Each matchup can appear twice: on the loser's page (countered_by) and on the
     # winner's page (strong_against). Same snapshot -> same number; average just in case.
@@ -93,7 +106,7 @@ def build_game_data(heroes_json: dict, pro_json: dict | None = None) -> GameData
     pro = {slug: ProStats(**c) for slug, c in counts.items()}
 
     return GameData(heroes=heroes, beats=beats, pro=pro, pro_games=len(games),
-                    pro_label=(pro_json or {}).get("label", "MPL"), duos=duos)
+                    pro_label=(pro_json or {}).get("label", "MPL"), duos=duos, typical_fit=typical_fit)
 
 
 @lru_cache(maxsize=None)
@@ -103,4 +116,6 @@ def load_game_data(source: str = "mpl") -> GameData:
         heroes_json = json.load(f)
     with open(PRO_SOURCES[source], encoding="utf-8") as f:
         pro_json = json.load(f)
-    return build_game_data(heroes_json, pro_json)
+    with open(HERO_TAGS, encoding="utf-8") as f:
+        tags_json = json.load(f)
+    return build_game_data(heroes_json, pro_json, tags_json)
