@@ -48,9 +48,9 @@ File paths go through `scraper/paths.py`. Never use bare relative filenames.
 
 ## Commands
 Run everything from the repo root. Scripts are modules (`python -m scraper.x`) so that `from scraper...` imports work.
-- Setup: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements-dev.txt && playwright install chromium`
+- Setup: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements-dev.txt`
 - Parse data: `python -m scraper.parse`
-- Fill missing mlbbhub pages: `python -m scraper.mlbbhub` (full re-scrape after a patch: `--all`, then re-parse)
+- Fill missing mlbbhub pages: `python -m scraper.mlbbhub` (full re-scrape after a patch or for a new hero: `--all`, ~4 min, then re-parse; heroes must share one snapshot date)
 - Hero portraits (Moonton art, gitignored, never commit): `cd frontend && npm run portraits` (`-- --force` after a patch)
 - Depth maps for the 3D hero cards (gitignored, optional, run after new portraits): see `scripts/make_depth_maps.py`
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
@@ -60,7 +60,7 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Backtest: `python -m scripts.backtest` (`--source season` for current-season games). Run before and after changing `WEIGHTS` or scoring; results are in PROJECT_OVERVIEW.md
 - Tests: `pytest`, `cd frontend && npm test` and `cd worker && npm test`. Run all three before pushing code changes.
 - Deploy: **Cloudflare Workers** free plan: `cd worker && npm run deploy` (secret: `npx wrangler secret put GROQ_API_KEY`; local secrets in `worker/.dev.vars`, gitignored). Guide: PROJECT_OVERVIEW.md → Deployment
-- Old host: `vercel.json` only redirects https://saki-mocha.vercel.app to the Cloudflare site (keeps old links working). Don't add services back. `requirements.txt` = server deps for the Python API (Docker/local); keep Playwright/pytest in `requirements-dev.txt`. `Dockerfile` = fallback for Docker hosts.
+- Old host: `vercel.json` only redirects https://saki-mocha.vercel.app to the Cloudflare site (keeps old links working). Don't add services back. `requirements.txt` = server deps for the Python API (Docker/local); keep requests/pytest in `requirements-dev.txt`. `Dockerfile` = fallback for Docker hosts.
 - Backend: `uvicorn backend.main:app --reload`, with docs at http://127.0.0.1:8000/docs
 - Frontend dev: run the backend on :8000, then `cd frontend && npm run dev` (Vite proxies /api)
 - Frontend tests/build: `cd frontend && npm test && npm run build`. A built `frontend/dist` is served by FastAPI at `/`

@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"  # gitignored: large scrape dumps
 
-MLBBHUB_RAW = RAW_DIR / "mlbb_raw_stats.json"
+MLBBHUB_RAW = RAW_DIR / "mlbbhub_pages.json"
 HEROES = DATA_DIR / "heroes.json"
 PRO_MATCHES = DATA_DIR / "pro_matches.json"
 SEASON_MATCHES = DATA_DIR / "season_matches.json"  # tournament games since the last season reset

@@ -2,7 +2,6 @@
 -r requirements.txt
 
 # Data pipeline (scraper/)
-playwright==1.64.1   # after install, run: playwright install chromium
 requests==2.34.2
 
 # Dev

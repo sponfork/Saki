@@ -1,20 +1,22 @@
-"""Scrape mlbbhub.com counter pages into data/raw/mlbb_raw_stats.json.
+"""Scrape mlbbhub.com counter pages into data/raw/mlbbhub_pages.json.
 
-The hero list comes from the site's sitemap (the /counter index page does not link
-every hero). Pages are rendered with Playwright because the content is built by JavaScript.
+The hero list comes from the site's sitemap (the /counter index page does not link every hero).
+The site is a Next.js app: each page carries its data as JSON inside "self.__next_f.push" script
+tags (the "flight" data), so a plain download is enough and no browser is needed. We keep that and
+the visible text; scraper/parse.py reads both.
 
 Run from the repo root:
     python -m scraper.mlbbhub          # scrape only heroes missing from the raw file
-    python -m scraper.mlbbhub --all    # re-scrape everything (do this after a game patch)
+    python -m scraper.mlbbhub --all    # re-scrape everything (after a game patch or a new hero)
 Then re-run:  python -m scraper.parse
 """
 import argparse
+import html
 import json
 import re
 import time
 
 import requests
-from playwright.sync_api import sync_playwright
 
 from scraper.paths import MLBBHUB_RAW
 
@@ -40,22 +42,28 @@ def load_existing() -> dict[str, dict]:
         return {item["hero"]: item for item in json.load(f)}
 
 
+def split_page(page: str) -> tuple[str, str]:
+    """(visible text on one line, flight data) of a page's HTML."""
+    # Each push holds a piece of the data as a JavaScript string; decoded and joined they are the whole.
+    pieces = re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', page)
+    flight = "".join(json.loads(f'"{p}"') for p in pieces)
+    text = re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.DOTALL)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    return re.sub(r"\s+", " ", text), flight
+
+
 def scrape(slugs: list[str]) -> list[dict]:
     results = []
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        page = browser.new_page()
-        for idx, slug in enumerate(slugs, 1):
-            url = f"{BASE_URL}/{slug}"
-            print(f"[{idx}/{len(slugs)}] {url}")
-            try:
-                page.goto(url, wait_until="networkidle", timeout=30000)
-                page.wait_for_selector("text=PROVEN COUNTERS", timeout=10000)
-                results.append({"hero": slug, "raw_text": page.locator("body").inner_text()})
-            except Exception as e:
-                print(f"[!] Failed {slug}: {e}")
-            time.sleep(DELAY_SECONDS)
-        browser.close()
+    for idx, slug in enumerate(slugs, 1):
+        print(f"[{idx}/{len(slugs)}] {slug}", flush=True)
+        try:
+            res = requests.get(f"{BASE_URL}/{slug}", timeout=30)
+            res.raise_for_status()
+            text, flight = split_page(res.content.decode("utf-8"))
+            results.append({"hero": slug, "text": text, "flight": flight})
+        except (requests.RequestException, ValueError) as e:
+            print(f"[!] Failed {slug}: {e}")
+        time.sleep(DELAY_SECONDS)
     return results
 
 
@@ -74,7 +82,7 @@ def main():
 
     MLBBHUB_RAW.parent.mkdir(parents=True, exist_ok=True)
     with open(MLBBHUB_RAW, "w", encoding="utf-8") as f:
-        json.dump([existing[s] for s in sorted(existing)], f, indent=4)
+        json.dump([existing[s] for s in sorted(existing)], f)
     missing = sorted(set(all_slugs) - set(existing))
     print(f"[+] Saved {len(existing)} heroes to {MLBBHUB_RAW}")
     if missing:

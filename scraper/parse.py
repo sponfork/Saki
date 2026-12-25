@@ -1,26 +1,17 @@
-"""Parse raw mlbbhub counter pages (data/raw/mlbb_raw_stats.json) into data/heroes.json.
+"""Parse raw mlbbhub counter pages (data/raw/mlbbhub_pages.json) into data/heroes.json.
 
-Each page's text is the browser's rendering of mlbbhub.com/counter/<slug>. The parts we use:
+Each raw page has two parts (see scraper/mlbbhub.py):
 
-    SILVANNA COUNTER PICKS IN MOBILE LEGENDS
-    Imperial Knightess          <- title
-    Fighter                     <- role (1 or 2 lines)
-    51.3% WR                    <- overall win rate
-    ...
-    The best Silvanna counters in Mobile Legends right now: ...   <- display name
-    ...
-    PROVEN COUNTERS             <- heroes that beat this one
-    17                          <- how many the site says it measured
-    ...
-    1                           <- rank
-    Khufra                      <- hero name, always on its own line
-                                <- blank, blurb, blank
-    win rate edge of 3.4 percentage points
-    ...
-    HEROES SILVANNA IS STRONG AGAINST   <- heroes this one beats (same entry format)
-
-Skipped on purpose: "KIT MATCHUPS" (the site says these are not measured) and the
-per-role/per-lane sections (they repeat entries from PROVEN COUNTERS).
+  flight  the page's data. One object in it holds the matchup lists:
+              {"heroName": "Dori", "real": [...], "estimated": [...], "beats": [...]}
+          real       heroes with a measured win-rate edge against this one  -> countered_by
+          beats      heroes this one has a measured edge against            -> strong_against
+          estimated  "likely counters" without a measured edge: skipped on purpose
+          Every entry also names that hero's own lanes.
+  text    the visible text on one line. The parts we use:
+              Dori Counter Picks in Mobile Legends Shepherd of Smiles Mage 47.3 % WR
+              Updated December 25, 2026 ... Counters 31 Strong against 55
+              Early Game 0-10 min Dori dips here Mid Game 10-16 min ... Late Game 16+ min ...
 
 Run from the repo root:  python -m scraper.parse
 """
@@ -31,142 +22,111 @@ from functools import cache
 from scraper.names import normalize_name, slugify
 from scraper.paths import HEROES, LANE_OVERRIDES, MLBBHUB_RAW
 
-EDGE_RE = re.compile(r"^win rate edge of (-?[\d.]+) percentage points$")
-SECTION_ENDS = ("KIT MATCHUPS", "HEROES ", "COUNTERS FOR ", "WHEN TO FIGHT ")
+ROLES = ("Fighter", "Mage", "Assassin", "Tank", "Marksman", "Support")
+LANES = ("EXP", "Jungle", "Roam", "Mid", "Gold")
 
 
 class ParseError(ValueError):
     pass
 
 
-def _section(text: str, start_marker: str) -> str:
-    """Return the text from start_marker up to the next known section header."""
-    start = text.find(start_marker)
-    if start == -1:
-        raise ParseError(f"section not found: {start_marker!r}")
-    body_start = start + len(start_marker)
-    ends = [i for m in SECTION_ENDS if (i := text.find("\n" + m, body_start)) != -1]
-    return text[body_start : min(ends) if ends else len(text)]
+def parse_lists(slug: str, flight: str) -> dict:
+    """The object with the matchup lists: {"heroName", "real", "estimated", "beats", ...}."""
+    start = re.search(r'"heroName":"[^"]+","real":\[', flight)
+    if not start:
+        raise ParseError(f"{slug}: matchup lists not found; has the site layout changed?")
+    decoder = json.JSONDecoder()
+    # Read the fields one by one from here, since the object's opening brace is far away.
+    out, pos = {}, start.start()
+    while flight[pos] == '"':
+        key, pos = decoder.raw_decode(flight, pos)
+        out[key], pos = decoder.raw_decode(flight, pos + 1)  # + 1: the colon
+        if flight[pos] != ",":
+            break
+        pos += 1
+    if not {"heroName", "real", "estimated", "beats"} <= out.keys():
+        raise ParseError(f"{slug}: expected real, estimated and beats lists, found {sorted(out)}")
+    return out
 
 
-def parse_ranked_list(section: str) -> tuple[int, list[dict]]:
-    """Parse a measured list (its header already cut off). Returns (count the site states, entries in page order)."""
-    m = re.match(r"\n(\d+)\n", section)
-    if not m:
-        raise ParseError("no stated count under the section header")
-    stated = int(m.group(1))
-
-    lines = section[m.end():].split("\n")
-    entries = []
-    i = 0
-    while i < len(lines):
-        # An entry starts with a rank number followed by a non-empty name line.
-        if lines[i].isdigit() and i + 1 < len(lines) and lines[i + 1].strip():
-            name = lines[i + 1].strip()
-            # Walk forward to this entry's edge line; stop if the next entry starts first.
-            j = i + 2
-            while j < len(lines) and not EDGE_RE.match(lines[j]):
-                if lines[j].isdigit():
-                    raise ParseError(f"entry {name!r} has no edge line")
-                j += 1
-            if j == len(lines):
-                raise ParseError(f"entry {name!r} has no edge line")
-            entries.append({"name": name, "edge_pp": float(EDGE_RE.match(lines[j]).group(1))})
-            i = j + 1
-        else:
-            i += 1
-    return stated, entries
+def _edges(entries: list[dict], name_key: str) -> list[dict]:
+    edges = [{"name": e[name_key], "edge_pp": round(e["advantagePp"], 1)} for e in entries]
+    return sorted(edges, key=lambda e: -e["edge_pp"])  # the site lists "wins most" heroes first
 
 
 @cache
 def lane_overrides() -> dict[str, list[str]]:
-    """Hand-kept lanes (scraper/lane_overrides.json) for heroes whose page names no lane."""
+    """Hand-kept lanes (scraper/lane_overrides.json) for heroes no page gives lanes for."""
     with open(LANE_OVERRIDES, encoding="utf-8") as f:
         return {k: v for k, v in json.load(f).items() if not k.startswith("_")}
 
 
-LANE_NAMES = {"exp": "EXP", "jungle": "Jungle", "roam": "Roam", "mid": "Mid", "gold": "Gold"}
+def collect_lanes(pages: list[dict]) -> dict[str, list[str]]:
+    """{normalized hero name: lanes}, from the entries about that hero on all the other pages."""
+    lanes: dict[str, list[str]] = {}
+    for p in pages:
+        lists = parse_lists(p["hero"], p["flight"])
+        for e in lists["real"] + lists["estimated"] + lists["beats"]:
+            if not isinstance(e["lane"], list) or not e["lane"]:
+                continue  # "$6a:props:..." points at a copy of the same list elsewhere on the page
+            name = e.get("name") or e["heroName"]
+            if lanes.setdefault(normalize_name(name), e["lane"]) != e["lane"]:
+                raise ParseError(f"{p['hero']}: conflicting lanes for {name}: {e['lane']}")
+    return lanes
 
 
-def parse_lanes(slug: str, text: str) -> list[str]:
-    """The hero's lane(s), e.g. ["Jungle", "EXP"].
-
-    Best source: "Also in Bane's lane (Jungle / EXP): ..." gives every lane, in order. The site only
-    writes it when a same-lane hero counters this one, so other pages need the smaller hints below,
-    each naming one lane: the intro ("In Roam lane: Marcel."), "No Gold lane hero has an edge over ...",
-    and the per-lane headers ("BEST EXP LANE COUNTERS FOR BANE"). If the page names no lane at all,
-    the hero must be in scraper/lane_overrides.json, otherwise this fails loudly.
-    """
-    full = set(re.findall(r"'s lane \(([^)]+)\)", text))
-    if len(full) > 1:
-        raise ParseError(f"{slug}: conflicting lane statements {full}")
-    if full:
-        return [lane.strip() for lane in full.pop().split("/")]
-
-    hints = (re.findall(r"right now: [^\n]*?In (\w+) lane:", text)
-             + re.findall(r"\nNo (\w+) lane hero has an edge over ", text)
-             + re.findall(r"\nBEST (\w+) LANE COUNTERS FOR ", text))
-    lanes = sorted({LANE_NAMES[h.lower()] for h in hints if h.lower() in LANE_NAMES})
-    if lanes:
-        return lanes
-    if slug in lane_overrides():
-        return list(lane_overrides()[slug])
-    raise ParseError(f"{slug}: page names no lane; add it to scraper/lane_overrides.json")
-
-
-def parse_page(slug: str, text: str) -> dict:
+def parse_page(slug: str, text: str, flight: str, lanes: dict[str, list[str]]) -> dict:
     """Parse one hero's page into a dict. Matchup entries still hold display names."""
-    # Display name with real capitalisation, e.g. "Yi Sun-shin", "X.Borg".
-    m = re.search(r"The best (.+?) counters in Mobile Legends right now", text)
-    if not m:
-        raise ParseError(f"{slug}: display name not found")
-    name = m.group(1)
+    lists = parse_lists(slug, flight)
+    name = lists["heroName"]
 
-    # Title, 1-2 role lines, then "NN.N% WR".
-    m = re.search(r"COUNTER PICKS IN MOBILE LEGENDS\n(.+)\n((?:.+\n){1,2}?)([\d.]+)% WR\n", text)
+    role = "|".join(ROLES)
+    m = re.search(rf"{re.escape(name)} Counter Picks in Mobile Legends (.{{1,60}}?) ((?:(?:{role}) ){{1,2}})([\d.]+) ?% WR", text)
     if not m:
         raise ParseError(f"{slug}: hero info block not found")
     title, roles, win_rate = m.group(1), m.group(2).split(), float(m.group(3))
 
-    lanes = parse_lanes(slug, text)
+    own_lanes = lanes.get(normalize_name(name)) or lane_overrides().get(slug)
+    if not own_lanes or not set(own_lanes) <= set(LANES):
+        raise ParseError(f"{slug}: no usable lanes ({own_lanes}); add it to scraper/lane_overrides.json")
 
-    # Game phases: each of EARLY/MID/LATE is followed by its range line, then e.g. "Silvanna peaks here".
-    phases = {}
-    for phase, verdict in re.findall(r"(EARLY|MID|LATE)\s+GAME\n[^\n]+\n\n([^\n]+)", text, re.IGNORECASE):
-        phases[phase.lower()] = verdict
-    # Use search, not endswith: ad text is sometimes glued on ("Kagura peaks hereTry Action Games").
-    peak = next((p for p, v in phases.items() if re.search(r"\speaks here", v)), None)
-    weak = next((p for p, v in phases.items() if re.search(r"\sdips here", v)), None)
-    if len(phases) != 3:
-        raise ParseError(f"{slug}: expected 3 game phases, found {list(phases)}")
+    # Each phase is followed by its minutes, then e.g. "Dori peaks here".
+    phases = re.search(r"Early Game 0-10 min (.+?) Mid Game 10-16 min (.+?) Late Game 16\+ min (.+?) (?:Compares|Shape)", text)
+    if not phases:
+        raise ParseError(f"{slug}: game phases not found")
+    verdicts = dict(zip(("early", "mid", "late"), phases.groups()))
+    peak = next((p for p, v in verdicts.items() if v.endswith("peaks here")), None)
+    weak = next((p for p, v in verdicts.items() if v.endswith("dips here")), None)
 
-    updated = re.search(r"\nUpdated\n(.+)\n", text)
+    updated = re.search(r"Updated ([A-Z][a-z]+ \d+, \d{4})", text)
 
-    counters_stated, countered_by = parse_ranked_list(_section(text, "PROVEN COUNTERS"))
-    strong_stated, strong_against = parse_ranked_list(_section(text, " IS STRONG AGAINST"))
-    for label, stated, got in (("countered_by", counters_stated, countered_by),
-                               ("strong_against", strong_stated, strong_against)):
-        if stated != len(got):
-            raise ParseError(f"{slug}: {label} site says {stated}, parsed {len(got)}")
+    # The page states its own totals; ours must match.
+    stated = re.search(r"Counters (\d+) Strong against (\d+)", text)
+    if not stated:
+        raise ParseError(f"{slug}: stated counts not found")
+    got = (len(lists["real"]) + len(lists["estimated"]), len(lists["beats"]))
+    if (int(stated.group(1)), int(stated.group(2))) != got:
+        raise ParseError(f"{slug}: site says {stated.groups()}, parsed {got}")
 
     return {
         "slug": slug,
         "name": name,
         "title": title,
         "roles": roles,
-        "lanes": lanes,
+        "lanes": own_lanes,
         "win_rate": win_rate,
         "peak_phase": peak,
         "weak_phase": weak,
         "data_updated": updated.group(1) if updated else None,
-        "countered_by": countered_by,
-        "strong_against": strong_against,
+        "countered_by": _edges(lists["real"], "name"),
+        "strong_against": _edges(lists["beats"], "heroName"),
     }
 
 
 def build_heroes(raw_pages: list[dict]) -> dict:
     """Parse all pages and replace display names in matchups with slugs."""
-    heroes = [parse_page(p["hero"], p["raw_text"]) for p in raw_pages]
+    lanes = collect_lanes(raw_pages)
+    heroes = [parse_page(p["hero"], p["text"], p["flight"], lanes) for p in raw_pages]
 
     # Map every known spelling to its slug.
     by_key = {}
