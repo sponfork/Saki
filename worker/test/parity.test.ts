@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import heroesJson from '../../data/heroes.json'
 import proJson from '../../data/pro_matches.json'
 import seasonJson from '../../data/season_matches.json'
+import seasonRates from '../../data/season_win_rates.json'
 import tagsJson from '../../data/hero_tags.json'
 import parity from './fixtures/parity.json'
 import { buildGameData } from '../src/engine/data'
@@ -15,7 +16,7 @@ import { suggest } from '../src/engine/scoring'
 import { buildMessages } from '../src/llm/saki'
 
 const mplData = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never)
-const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never, [proJson, seasonJson] as never)
+const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never, [seasonJson] as never, seasonRates)
 
 type Position = { format: string; choices: string[]; suggestions: unknown[]; fact_sheet?: string; lane?: string; matchup: unknown }
 

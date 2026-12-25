@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 
 from backend.engine.comps import COMPS, hero_fit
-from scraper.paths import HERO_TAGS, HEROES, PRO_MATCHES, SEASON_MATCHES
+from scraper.paths import HERO_TAGS, HEROES, PRO_MATCHES, SEASON_MATCHES, SEASON_RATES
 
 # Which pro games a format learns from (`pro_data` in formats.json).
 PRO_SOURCES = {"mpl": PRO_MATCHES, "season": SEASON_MATCHES}
@@ -56,8 +56,8 @@ class GameData:
     # typical_fit[comp] = the average hero's fit. Some comps ask for common tags, so a team is
     # judged against this (see comps.shares).
     typical_fit: dict[str, float] = field(default_factory=dict)
-    # Picks + bans per hero over ALL our pro games (every PRO_SOURCES file), to spot heroes pros
-    # don't touch. One source is too small: 72 season games miss plenty of heroes MPL teams play.
+    # Picks + bans per hero, to spot heroes pros don't touch. "mpl" counts all our pro games;
+    # "season" counts only games after the reset, like everything else it uses.
     seen: dict[str, int] = field(default_factory=dict)
     seen_games: int = 0
 
@@ -93,12 +93,18 @@ def played_lanes(lanes: list[str], slug: str, pro_json: dict | None) -> tuple[st
 
 
 def build_game_data(heroes_json: dict, pro_json: dict | None = None,
-                    tags_json: dict | None = None, all_pro: Sequence[dict] = ()) -> GameData:
+                    tags_json: dict | None = None, all_pro: Sequence[dict] = (),
+                    season_rates: dict | None = None) -> GameData:
+    """season_rates: season_win_rates.json, to use nothing measured before the season reset. Its win
+    rates replace mlbbhub's older ones; counter edges and game phases have no post-reset version, so
+    they are left out."""
     tags = (tags_json or {}).get("heroes", {})
     heroes = {
         h["slug"]: Hero(h["slug"], h["name"], tuple(h["roles"]),
                         played_lanes(h["lanes"], h["slug"], pro_json),
-                        h["win_rate"], h.get("peak_phase"), h.get("weak_phase"), h.get("title", ""),
+                        season_rates["win_rates"][h["slug"]] if season_rates else h["win_rate"],
+                        None if season_rates else h.get("peak_phase"),
+                        None if season_rates else h.get("weak_phase"), h.get("title", ""),
                         tuple(tags.get(h["slug"], {}).get("tags", ())), tags.get(h["slug"], {}).get("checked", False),
                         tuple(h["lanes"]))
         for h in heroes_json["heroes"]
@@ -113,7 +119,7 @@ def build_game_data(heroes_json: dict, pro_json: dict | None = None,
             seen.setdefault((e["slug"], h["slug"]), []).append(e["edge_pp"])
         for e in h["strong_against"]:
             seen.setdefault((h["slug"], e["slug"]), []).append(e["edge_pp"])
-    beats = {pair: round(sum(v) / len(v), 2) for pair, v in seen.items()}
+    beats = {} if season_rates else {pair: round(sum(v) / len(v), 2) for pair, v in seen.items()}
 
     counts: dict[str, dict[str, int]] = {}
     duos: dict[tuple[str, str], list[int]] = {}
@@ -153,4 +159,7 @@ def load_game_data(source: str = "mpl") -> GameData:
             pro[name] = json.load(f)
     with open(HERO_TAGS, encoding="utf-8") as f:
         tags_json = json.load(f)
+    if source == "season":
+        with open(SEASON_RATES, encoding="utf-8") as f:
+            return build_game_data(heroes_json, pro[source], tags_json, [pro[source]], json.load(f))
     return build_game_data(heroes_json, pro[source], tags_json, list(pro.values()))

@@ -1,4 +1,6 @@
 """Engine tests. Most use a tiny made-up dataset so expected results are easy to reason about."""
+import json
+
 import pytest
 
 from backend.engine import SKIP, DraftError, hero_profile, FORMATS, apply, current_step, load_game_data, new_draft, suggest
@@ -297,15 +299,32 @@ def _stack_picks(data, *picks):
 
 def test_heroes_pros_never_use_are_not_tournament_picks():
     """Argus counters Guinevere, but pros picked him twice in 629 games."""
+    mpl = load_game_data()
+    argus = score_pick(DraftState("mpl", (SKIP,) * 6 + ("guinevere",)), "red", "argus", mpl)
+    assert argus.factors["counters"] > 0 and argus.factors["untested"] < -4
     data = load_game_data("season")
     state = _stack_picks(data, "guinevere")
     argus = score_pick(state, "red", "argus", data)
-    assert argus.factors["counters"] > 0 and argus.factors["untested"] < -4
+    assert argus.factors["untested"] == -6 and argus.evidence[-1] == {"type": "untested", "seen": 0, "games": data.pro_games}
     assert argus.score == round(sum(argus.factors.values()), 2)
     assert "argus" not in [s.slug for s in suggest(state, data, 20)]
-    assert "untested" not in score_pick(state, "red", "khufra", data).factors   # 15 appearances: proven
+    assert "untested" not in score_pick(state, "red", "khufra", data).factors   # 4 season appearances: proven
     ranked = DraftState("ranked", state.choices)
     assert "untested" not in score_pick(ranked, "red", "argus", load_game_data()).factors
+
+
+def test_stack_uses_nothing_from_before_the_reset():
+    from scraper.liquipedia import SEASON_FROM
+    from scraper.paths import SEASON_RATES
+    rates = json.loads(SEASON_RATES.read_text(encoding="utf-8"))
+    assert rates["from"] >= SEASON_FROM
+    data, mpl = load_game_data("season"), load_game_data()
+    assert {s: h.win_rate for s, h in data.heroes.items()} == rates["win_rates"]
+    assert not data.beats and mpl.beats                      # the counter edges we have are from December 14
+    assert all(h.peak_phase is None and h.weak_phase is None for h in data.heroes.values())
+    assert data.seen_games == data.pro_games < mpl.seen_games
+    old = {"counters", "countered", "exposure", "threat"}
+    assert not any(old & s.factors.keys() for s in suggest(_stack_picks(data, "guinevere"), data, 20))
 
 
 def test_no_lane_conflicts_are_suggested():
@@ -341,7 +360,7 @@ def test_stack_learns_from_games_after_the_season_reset():
     assert (stack.pro_data, FORMATS["mpl"].pro_data, FORMATS["ranked"].pro_data) == ("season", "mpl", "mpl")
     season, mpl = load_game_data(stack.pro_data), load_game_data()
     assert 0 < season.pro_games < mpl.pro_games
-    assert season.heroes.keys() == mpl.heroes.keys() and season.beats == mpl.beats  # counters don't change
+    assert season.heroes.keys() == mpl.heroes.keys()
     meta = [e for e in suggest(new_draft("ranked_stack"), season, 1)[0].evidence if e["type"] == "meta"][0]
     assert (meta["source"], meta["pro_games"]) == (season.pro_label, season.pro_games)
     five = _duo_data(5, 4)

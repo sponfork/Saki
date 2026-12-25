@@ -31,7 +31,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Only what the server needs: code, clean data, and the built site. (No secrets, no raw scrapes.)
 COPY --chown=user backend/ backend/
 COPY --chown=user scraper/ scraper/
-COPY --chown=user data/heroes.json data/pro_matches.json data/season_matches.json data/
+COPY --chown=user data/heroes.json data/pro_matches.json data/season_matches.json data/season_win_rates.json data/hero_tags.json data/
 COPY --chown=user --from=frontend /build/frontend/dist frontend/dist
 
 USER user

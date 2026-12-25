@@ -58,7 +58,7 @@ export function MatchupPanel({ matchup, nameOf, stale }: Props) {
     <section className={`panel cut matchup ${stale ? 'is-stale' : ''}`} aria-label="Draft matchup" aria-busy={stale}>
       <div className="panel-head">
         <h2 className="panel-title">DRAFT MATCHUP</h2>
-        <span className="muted small">draft edge from counter data, not a win prediction</span>
+        <span className="muted small">draft edge, not a win prediction</span>
       </div>
       <p className="mu-verdict" aria-live="polite">{verdictLine(matchup)}</p>
       {matchup.verdict !== null && (

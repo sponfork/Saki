@@ -5,12 +5,13 @@ import proJson from '../../data/pro_matches.json'
 import tagsJson from '../../data/hero_tags.json'
 import { handleApi, type Deps } from '../src/api'
 import seasonJson from '../../data/season_matches.json'
+import seasonRates from '../../data/season_win_rates.json'
 import { buildGameData } from '../src/engine/data'
 import type { Explainer, Message } from '../src/llm/saki'
 import { LLMBusy } from '../src/llm/saki'
 
 const data = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never)
-const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never, [proJson, seasonJson] as never)
+const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never, [seasonJson] as never, seasonRates)
 
 class Fake implements Explainer {
   calls: Message[][] = []

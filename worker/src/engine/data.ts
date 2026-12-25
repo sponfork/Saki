@@ -26,7 +26,7 @@ export interface GameData {
   proLabel: string // what evidence calls these games
   duos: Map<string, [number, number]> // key `${a}|${b}` with a < b: [games, wins] on the same pro team
   typicalFit: Record<Comp, number> // the average hero's fit per comp
-  seen: Map<string, number> // picks + bans per hero over ALL our pro games (see data.py)
+  seen: Map<string, number> // picks + bans per hero in pro games (which ones: see data.py)
   seenGames: number
 }
 
@@ -77,12 +77,14 @@ function playedLanes(lanes: string[], slug: string, proJson?: ProJson): string[]
   return played.length ? played : lanes
 }
 
-export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: ProJson, tagsJson?: TagsJson, allPro: ProJson[] = []): GameData {
+/** seasonRates: use nothing measured before the season reset. See build_game_data in data.py. */
+export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: ProJson, tagsJson?: TagsJson, allPro: ProJson[] = [], seasonRates?: { win_rates: Record<string, number> }): GameData {
   const heroes = new Map<string, Hero>()
   for (const h of heroesJson.heroes) {
     heroes.set(h.slug, {
       slug: h.slug, name: h.name, title: h.title ?? '', roles: h.roles, lanes: playedLanes(h.lanes, h.slug, proJson), all_lanes: h.lanes,
-      win_rate: h.win_rate, peak_phase: h.peak_phase ?? null, weak_phase: h.weak_phase ?? null,
+      win_rate: seasonRates ? seasonRates.win_rates[h.slug] : h.win_rate,
+      peak_phase: seasonRates ? null : h.peak_phase ?? null, weak_phase: seasonRates ? null : h.weak_phase ?? null,
       tags: tagsJson?.heroes[h.slug]?.tags ?? [], tags_checked: tagsJson?.heroes[h.slug]?.checked ?? false,
     })
   }
@@ -100,7 +102,7 @@ export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: ProJ
     for (const e of h.strong_against) add(pairKey(h.slug, e.slug), e.edge_pp)
   }
   const beats = new Map<string, number>()
-  for (const [k, v] of seen) beats.set(k, round2(v.reduce((a, b) => a + b, 0) / v.length))
+  if (!seasonRates) for (const [k, v] of seen) beats.set(k, round2(v.reduce((a, b) => a + b, 0) / v.length))
 
   const pro = new Map<string, ProStats>()
   const duos = new Map<string, [number, number]>()

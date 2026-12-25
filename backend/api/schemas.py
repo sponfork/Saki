@@ -84,6 +84,8 @@ class FormatOut(BaseModel):
     description: str
     steps: list[StepOut]
     lanes: dict[str, list[str]]  # heroes this format plays in fewer lanes than /heroes lists
+    win_rates: dict[str, float]  # heroes whose win rate differs from /heroes (current season only)
+    counters: bool               # False when this format has no counter data to trust
 
 
 class Edge(BaseModel):

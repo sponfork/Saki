@@ -15,6 +15,7 @@ Saki is an MLBB (Mobile Legends: Bang Bang) live draft simulator with an AI coac
 - Every suggestion's `factors` must add up to its `score`, and each factor needs `evidence` behind it. That evidence is the only thing the LLM gets to explain.
 - Tune scoring through `WEIGHTS` in `scoring.py` (keep its docstring in sync) and per-format `pro_weight` / `synergy_weight` in `formats.json`. Pro data is MPL-only, so Ranked uses a low `pro_weight`.
 - Team comps (Engage, Poke, Split, Catch, Protect) come from `data/hero_tags.json` + the rules in `comps.py`. When the owner says a hero's tags are wrong, edit that hero, set `checked: true`, then run the parity + all tests (the homepage example in `frontend/src/home.ts` may need a refresh). A new hero needs tags too. The backtest shows no signal for the wheel, so the UI calls it coaching advice.
+- **5-stack uses only data from after the last season reset** (owner's rule): season games + `season_win_rates.json`, no counter edges. Don't add older data to it.
 - Engine functions are pure (draft state in, ranked suggestions + score breakdown out) and have unit tests.
 - The engine exists twice: Python (`backend/`, the reference) and its TypeScript port (`worker/src/`, what Cloudflare runs). Change both together, then `cd worker && npm run parity && npm test` (the parity test compares every number).
 - Secrets live only in `.env` (`GROQ_API_KEY`, `GROQ_MODEL`, `ALLOWED_ORIGINS`). All `*.env` files are gitignored. Keep `.env.example` in sync. Never print the key.
@@ -28,6 +29,7 @@ scraper/      mlbbhub.py → parse.py (counters), liquipedia.py → liquipedia_p
 data/         committed clean JSON: heroes.json (from mlbbhub), pro_matches.json (MPL, from Liquipedia),
               hero_tags.json (what each hero does; hand-kept, `checked` = the owner confirmed it),
               season_matches.json (tournaments since the last season reset; only 5-stack uses it)
+              season_win_rates.json (ranked win rates since that reset; only 5-stack uses it)
 data/raw/     raw scrape dumps (gitignored; regenerate with the scrapers)
 research/     legacy fine-tune notebook, rag_assistant.py, training dataset — not used by the site
 backend/      engine/: formats.json (turn orders), data.py, draft.py, scoring.py (WEIGHTS), comps.py (team comps)
@@ -54,6 +56,7 @@ Run everything from the repo root. Scripts are modules (`python -m scraper.x`) s
 - Pro matches: `python -m scraper.liquipedia` (fetch) then `python -m scraper.liquipedia_parse`
   - Current-season games: add `--season` to both (re-run while M8 is on; pages and cutoff are in `scraper/liquipedia.py`)
   (Liquipedia aliases like `yss`/`val` resolve via their Module:HeroNames table, never guessed)
+- Current-season win rates: `python -m scraper.season_rates` (weekly; refuses pre-reset data)
 - Backtest: `python -m scripts.backtest` (`--source season` for current-season games). Run before and after changing `WEIGHTS` or scoring; results are in PROJECT_OVERVIEW.md
 - Tests: `pytest`, `cd frontend && npm test` and `cd worker && npm test`. Run all three before pushing code changes.
 - Deploy: **Cloudflare Workers** free plan: `cd worker && npm run deploy` (secret: `npx wrangler secret put GROQ_API_KEY`; local secrets in `worker/.dev.vars`, gitignored). Guide: PROJECT_OVERVIEW.md → Deployment

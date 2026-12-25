@@ -135,6 +135,8 @@ async function route(request: Request, deps: Deps): Promise<Response> {
         id: f.id, name: f.name, short: f.short, test: f.test, description: f.description,
         steps: f.steps.map((s, index) => ({ index, side: s.side, action: s.action, simultaneous: s.simultaneous })),
         lanes: Object.fromEntries([...draftData(deps, f.id).heroes.values()].filter((h) => h.lanes.length !== h.all_lanes.length).map((h) => [h.slug, h.lanes])),
+        win_rates: Object.fromEntries([...draftData(deps, f.id).heroes.values()].filter((h) => h.win_rate !== data.heroes.get(h.slug)!.win_rate).map((h) => [h.slug, h.win_rate])),
+        counters: draftData(deps, f.id).beats.size > 0,
       })))
     }
 

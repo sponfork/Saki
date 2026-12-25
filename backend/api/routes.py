@@ -84,7 +84,10 @@ def formats():
                       steps=[StepOut(index=i, side=s.side, action=s.action, simultaneous=s.simultaneous)
                              for i, s in enumerate(f.steps)],
                       lanes={h.slug: list(h.lanes) for h in load_game_data(f.pro_data).heroes.values()
-                             if h.lanes != h.all_lanes})
+                             if h.lanes != h.all_lanes},
+                      win_rates={h.slug: h.win_rate for h in load_game_data(f.pro_data).heroes.values()
+                                 if h.win_rate != load_game_data().heroes[h.slug].win_rate},
+                      counters=bool(load_game_data(f.pro_data).beats))
             for f in FORMATS.values()]
 
 

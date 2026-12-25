@@ -41,6 +41,8 @@ class DraftFormat:
     untested_weight: float = 0.0
     # Same for bans: would the ENEMY pick such a hero? Missing means "same as untested_weight".
     enemy_untested_weight: float = 0.0
+    # Picks + bans in pro games from which a hero counts as tested. Lower for a small sample.
+    untested_below: int = 10
     # Which pro games to learn from: a key of PRO_SOURCES in data.py.
     pro_data: str = "mpl"
     # Test mode: offered in the UI apart from the main formats and not counted on the homepage.
@@ -66,7 +68,8 @@ def _load() -> dict[str, DraftFormat]:
                                    float(f.get("synergy_weight", pro_weight)),
                                    int(f.get("min_synergy_games", 10)), float(f.get("comp_weight", 1.0)),
                                    float(f.get("untested_weight", 0.0)),
-                                   float(f.get("enemy_untested_weight", f.get("untested_weight", 0.0))), f.get("pro_data", "mpl"),
+                                   float(f.get("enemy_untested_weight", f.get("untested_weight", 0.0))),
+                                   int(f.get("untested_below", 10)), f.get("pro_data", "mpl"),
                                    bool(f.get("test", False)))
     return formats
 

@@ -66,10 +66,11 @@
     "enemy_pro_weight": 0.25,
     "untested_weight": 1.0,
     "enemy_untested_weight": 0.0,
+    "untested_below": 3,
     "synergy_weight": 0.5,
     "min_synergy_games": 5,
     "pro_data": "season",
-    "description": "A pro team queuing ranked as a 5-stack to practise drafting. Same ranked order (5 blind bans each, then picks 1-2-2-2-2-1), but your side is scored with the current pro meta (tournament games since the Season 43 reset, a small sample) and the enemy like a normal ranked team.",
+    "description": "A pro team queuing ranked as a 5-stack to practise drafting. Same ranked order (5 blind bans each, then picks 1-2-2-2-2-1), but your side is scored with the current pro meta and the enemy like a normal ranked team. It only uses data from after the Season 43 reset: tournament games (a small sample) and ranked win rates. Hero counters are left out until post-reset ones exist.",
     "steps": [
       {"side": "blue", "action": "ban", "simultaneous": true},
       {"side": "blue", "action": "ban", "simultaneous": true},

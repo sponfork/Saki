@@ -32,7 +32,6 @@ export const WEIGHTS = {
 // See scoring.py for what these mean.
 const PLAN_RAMP = [0.1, 0.5, 1.0]
 const ENEMY_RAMP = [0.0, 1 / 3, 2 / 3, 1.0]
-const UNTESTED_BELOW = 10
 const FLEX_FIT = 0.5
 const FLEX_PICKS = 2
 
@@ -141,10 +140,10 @@ function compFactors(allies: string[], enemies: string[], c: string, weight: num
   }
 }
 
-function untested(c: string, data: GameData, weight: number, factors: Record<string, number>, evidence: Evidence[]) {
+function untested(c: string, data: GameData, weight: number, below: number, factors: Record<string, number>, evidence: Evidence[]) {
   const seen = data.seen.get(c) ?? 0
-  if (!weight || !data.seenGames || seen >= UNTESTED_BELOW) return
-  factors.untested = round2(WEIGHTS.untested * weight * (1 - seen / UNTESTED_BELOW))
+  if (!weight || !data.seenGames || seen >= below) return
+  factors.untested = round2(WEIGHTS.untested * weight * (1 - seen / below))
   evidence.push({ type: 'untested', seen, games: data.seenGames })
 }
 
@@ -193,7 +192,7 @@ export function scorePick(state: DraftState, side: Side, c: string, data: GameDa
   compFactors(allies, enemies, c, formatOf(state).comp_weight, data, factors, evidence)
 
   meta(c, data, WEIGHTS.pro_presence_pick, formatOf(state).pro_weight, factors, evidence)
-  untested(c, data, formatOf(state).untested_weight, factors, evidence)
+  untested(c, data, formatOf(state).untested_weight, formatOf(state).untested_below, factors, evidence)
   return finish(c, factors, evidence)
 }
 
@@ -224,7 +223,7 @@ export function scoreBan(state: DraftState, side: Side, c: string, data: GameDat
 
   // a ban denies the enemy, so it uses how much the enemy drafts by the pro meta
   meta(c, data, WEIGHTS.pro_presence_ban, formatOf(state).enemy_pro_weight, factors, evidence)
-  untested(c, data, formatOf(state).enemy_untested_weight, factors, evidence)
+  untested(c, data, formatOf(state).enemy_untested_weight, formatOf(state).untested_below, factors, evidence)
   return finish(c, factors, evidence)
 }
 

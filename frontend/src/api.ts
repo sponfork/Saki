@@ -30,6 +30,8 @@ export interface DraftFormat {
   description: string
   steps: Step[]
   lanes?: Record<string, string[]> // heroes this format plays in fewer lanes than Hero.lanes
+  win_rates?: Record<string, number> // heroes whose win rate differs from Hero.win_rate (current season only)
+  counters?: boolean // false: this format has no counter data to trust
 }
 
 export interface Evidence {

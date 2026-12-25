@@ -102,7 +102,8 @@ export default function App() {
   }
 
   const format = formats.find((f) => f.id === formatId)
-  const heroMap = useMemo(() => new Map(heroes.map((h) => [h.slug, h])), [heroes])
+  // A format can bring its own win rates (5-stack: current season only).
+  const heroMap = useMemo(() => new Map(heroes.map((h) => [h.slug, { ...h, win_rate: format?.win_rates?.[h.slug] ?? h.win_rate }])), [heroes, format])
   const nameOf = useCallback((slug: string) => heroMap.get(slug)?.name ?? slug, [heroMap])
 
   // Waiting for the engine's answer to the latest move or lane filter (the old answer is for
@@ -174,7 +175,7 @@ export default function App() {
   const dockIndex = ranked.findIndex((s) => s.slug === dockSlug)
   const dockSuggestion = ranked[dockIndex]
   // Outside the top 20, look the hero's counters up on its own page (once per hero).
-  const needsProfile = previewSlug && !loading && !dockSuggestion && !profiles.has(previewSlug) ? previewSlug : null
+  const needsProfile = previewSlug && format?.counters !== false && !loading && !dockSuggestion && !profiles.has(previewSlug) ? previewSlug : null
   useEffect(() => {
     if (!needsProfile) return
     const ctrl = new AbortController()
@@ -190,6 +191,7 @@ export default function App() {
     if (!previewSlug || !format || !turn) return []
     const s = suggestions.find((x) => x.slug === previewSlug)
     if (s) return s.evidence
+    if (format.counters === false) return []
     const p = profiles.get(previewSlug)
     const picks = (side: 'blue' | 'red') => heroesFor(format, choices, side, 'pick')
     return p ? profileEvidence(p, turn.action, picks(turn.side), picks(turn.side === 'blue' ? 'red' : 'blue')) : []

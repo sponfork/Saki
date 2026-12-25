@@ -16,8 +16,8 @@ PICK score for team S choosing hero c:
                     pro_weight unless set; Ranked sets 1.0). A duo that
                     lost more than it won counts against c. Smaller samples are ignored:
                     a 3-0 duo is luck as often as it is synergy.
-  untested        - for a hero pros hardly touch (under UNTESTED_BELOW picks + bans in all our pro
-                    games), x the format's untested_weight. A good ranked counter isn't
+  untested        - for a hero pros hardly touch (under the format's untested_below picks + bans
+                    in pro games), x the format's untested_weight. A good ranked counter isn't
                     automatically a tournament pick. Off in Ranked.
   The three comp factors (comps.py explains the comps), all x the format's comp_weight:
   plan            + how well c fits the comp S looks most like and fills its gaps, - if it
@@ -41,6 +41,8 @@ LANE CONFLICTS: without a lane filter, suggest() only offers picks that take an 
 
 PRO DATA: `data` decides which pro games presence and duos come from. Callers load the format's
 pro_data ("mpl", or "season" = tournament games since the last ranked season reset).
+"season" also swaps in post-reset ranked win rates and has no counter edges (none are known to be
+post-reset), so counters, countered, exposure and threat stay out of 5-stack scores.
 With "season", a hero also loses the lanes pros never play them in (data.py: played_lanes).
 
 LANE FILTER: suggest(..., lane="Jungle") ranks only heroes who can play that lane.
@@ -71,12 +73,11 @@ WEIGHTS = {
     "wheel": 3.0,          # x change in wheel advantage (-2..+2)
     "flex": 0.4,           # per comp it fits beyond the first
     "enemy_plan": 4.0,     # x gain for the enemy's comp
-    "untested": -6.0,      # a hero pros never touch; shrinks to 0 at UNTESTED_BELOW
+    "untested": -6.0,      # a hero pros never touch; shrinks to 0 at the format's untested_below
 }
 
 PLAN_RAMP = (0.1, 0.5, 1.0)   # how much `plan` counts with 0, 1, 2+ allies
 ENEMY_RAMP = (0.0, 1 / 3, 2 / 3, 1.0)  # how far to trust the enemy's comp with 0, 1, 2, 3+ picks
-UNTESTED_BELOW = 10           # picks + bans in all our pro games; from here a hero counts as proven
 FLEX_FIT = 0.5                # a hero "fits" a comp from this hero fit
 FLEX_PICKS = 2                # flex only matters while the plan is still hidden
 
@@ -138,11 +139,11 @@ def _meta(c: str, data: GameData, presence_weight: float, format_weight: float, 
                      "pro_presence": round(data.presence(c), 2), "pro_games": data.pro_games, "source": data.pro_label})
 
 
-def _untested(c: str, data: GameData, weight: float, factors: dict, evidence: list):
+def _untested(c: str, data: GameData, weight: float, below: int, factors: dict, evidence: list):
     seen = data.seen.get(c, 0)
-    if not weight or not data.seen_games or seen >= UNTESTED_BELOW:
+    if not weight or not data.seen_games or seen >= below:
         return
-    factors["untested"] = round(WEIGHTS["untested"] * weight * (1 - seen / UNTESTED_BELOW), 2)
+    factors["untested"] = round(WEIGHTS["untested"] * weight * (1 - seen / below), 2)
     evidence.append({"type": "untested", "seen": seen, "games": data.seen_games})
 
 
@@ -238,7 +239,7 @@ def score_pick(state: DraftState, side: str, c: str, data: GameData) -> Suggesti
     _comp_factors(allies, enemies, c, state.format.comp_weight, data, factors, evidence)
 
     _meta(c, data, WEIGHTS["pro_presence_pick"], state.format.pro_weight, factors, evidence)
-    _untested(c, data, state.format.untested_weight, factors, evidence)
+    _untested(c, data, state.format.untested_weight, state.format.untested_below, factors, evidence)
     return _finish(c, factors, evidence)
 
 
@@ -263,7 +264,7 @@ def score_ban(state: DraftState, side: str, c: str, data: GameData) -> Suggestio
             evidence.append({"type": "enemy_plan", "comp": comp, "adds": adds})
 
     _meta(c, data, WEIGHTS["pro_presence_ban"], state.format.enemy_pro_weight, factors, evidence)
-    _untested(c, data, state.format.enemy_untested_weight, factors, evidence)
+    _untested(c, data, state.format.enemy_untested_weight, state.format.untested_below, factors, evidence)
     return _finish(c, factors, evidence)
 
 
