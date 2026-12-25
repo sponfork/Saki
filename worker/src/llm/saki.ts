@@ -80,6 +80,7 @@ function evidenceLine(e: Evidence, data: GameData): string | null {
       return `moves us ${e.move}${e.move === 'away' ? ' from' : ''} ${title(e.comp)}, which ${relation} their ${title(e.enemy_comp)}`
     }
     case 'flex': return `flexible, fits ${(e.comps as string[]).map(title).join(', ')}`
+    case 'untested': return `risk: pros hardly use it, picked/banned ${e.seen} times in ${e.games} pro games`
     case 'meta':
       return `ranked win rate ${pyFloat(e.win_rate as number)}%, picked/banned in ${roundHalfEven((e.pro_presence as number) * 100)}% of ${e.pro_games} ${e.source} games`
     default: return null

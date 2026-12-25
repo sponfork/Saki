@@ -57,6 +57,13 @@ describe('lane assignment', () => {
     expect(assignLanes([{ slug: 'aulus', lanes: ['Jungle', 'EXP'] }])).toEqual({ Jungle: 'aulus' })
   })
 
+  it('puts a hero outside the lanes pros use only when it has to', () => {
+    const lukas = { slug: 'lukas', lanes: ['Jungle', 'EXP'] }
+    const aulus = { slug: 'aulus', lanes: ['Jungle', 'EXP'], main: ['Jungle'] }
+    expect(assignLanes([lukas, aulus])).toEqual({ Jungle: 'aulus', EXP: 'lukas' })
+    expect(assignLanes([aulus, { slug: 'fanny', lanes: ['Jungle'] }])).toEqual({ Jungle: 'fanny', EXP: 'aulus' })
+  })
+
   it('leaves the extra hero out when two share one lane', () => {
     const lanes = assignLanes([{ slug: 'a', lanes: ['Mid'] }, { slug: 'b', lanes: ['Mid'] }])
     expect(Object.keys(lanes)).toEqual(['Mid'])

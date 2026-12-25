@@ -83,6 +83,7 @@ class FormatOut(BaseModel):
     test: bool  # a test mode, shown apart from the main formats
     description: str
     steps: list[StepOut]
+    lanes: dict[str, list[str]]  # heroes this format plays in fewer lanes than /heroes lists
 
 
 class Edge(BaseModel):

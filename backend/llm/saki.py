@@ -94,6 +94,8 @@ def _evidence_line(e: dict, data: GameData) -> str | None:
         return f"moves us {e['move']}{' from' if e['move'] == 'away' else ''} {e['comp'].title()}, which {relation} their {e['enemy_comp'].title()}"
     if t == "flex":
         return f"flexible, fits {', '.join(c.title() for c in e['comps'])}"
+    if t == "untested":
+        return f"risk: pros hardly use it, picked/banned {e['seen']} times in {e['games']} pro games"
     if t == "meta":
         return f"ranked win rate {e['win_rate']}%, picked/banned in {round(e['pro_presence'] * 100)}% of {e['pro_games']} {e['source']} games"
     return None

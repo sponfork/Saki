@@ -8,7 +8,7 @@ import { edge, teamTags, type GameData } from './data'
 import { heroes, other, type DraftState } from './draft'
 import type { Side } from './formats'
 import { round2 } from './pyround'
-import { lanesCovered, WEIGHTS, type Evidence } from './scoring'
+import { lanesCovered, teamLanes, WEIGHTS, type Evidence } from './scoring'
 
 export const EVEN_MARGIN = 2.0 // points; closer than this and neither draft is clearly ahead
 const PHASES = ['early', 'mid', 'late'] as const
@@ -42,7 +42,7 @@ function sideScore(picks: string[], enemies: string[], data: GameData) {
   factors.counters = round2(WEIGHTS.counters * sum(edges.map(([, , x]) => x)))
   for (const [a, e, x] of edges) evidence.push({ type: 'counters', hero: a, target: e, edge_pp: x })
 
-  const missing = picks.length - lanesCovered(picks.map((h) => hero(h).lanes))
+  const missing = picks.length - lanesCovered(teamLanes(picks, data))
   factors.lane = WEIGHTS.lane_duplicate * missing
   if (missing) evidence.push({ type: 'lane_clash', picks_without_lane: missing })
 

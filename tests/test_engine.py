@@ -4,7 +4,7 @@ import pytest
 from backend.engine import SKIP, DraftError, hero_profile, FORMATS, apply, current_step, load_game_data, new_draft, suggest
 from backend.engine.data import build_game_data
 from backend.engine.draft import DraftState
-from backend.engine.scoring import lanes_covered, score_pick
+from backend.engine.scoring import lanes_covered, score_pick, team_lanes
 
 
 def hero(slug, lanes, wr=50.0, countered_by=(), strong_against=()):
@@ -289,6 +289,50 @@ def test_stack_does_not_suggest_aulus_for_exp():
     jungle = [s.slug for s in suggest(new_draft("ranked_stack"), data, len(data.heroes), lane="Jungle")]
     assert "aulus" not in exp and "aulus" in jungle
     assert load_game_data().heroes["aulus"].lanes == ("Jungle", "EXP")  # other formats keep the ranked lanes
+
+
+def _stack_picks(data, *picks):
+    return DraftState("ranked_stack", (SKIP,) * 10 + picks)
+
+
+def test_heroes_pros_never_use_are_not_tournament_picks():
+    """Argus counters Guinevere, but pros picked him twice in 629 games."""
+    data = load_game_data("season")
+    state = _stack_picks(data, "guinevere")
+    argus = score_pick(state, "red", "argus", data)
+    assert argus.factors["counters"] > 0 and argus.factors["untested"] < -4
+    assert argus.score == round(sum(argus.factors.values()), 2)
+    assert "argus" not in [s.slug for s in suggest(state, data, 20)]
+    assert "untested" not in score_pick(state, "red", "khufra", data).factors   # 15 appearances: proven
+    ranked = DraftState("ranked", state.choices)
+    assert "untested" not in score_pick(ranked, "red", "argus", load_game_data()).factors
+
+
+def test_no_lane_conflicts_are_suggested():
+    for fid, fmt in FORMATS.items():
+        data = load_game_data(fmt.pro_data)
+        state = new_draft(fid)
+        while (step := current_step(state)) is not None:
+            top = suggest(state, data, 15)
+            if step.action == "pick":
+                assert all(s.factors["lane"] > 0 for s in top)
+            state = apply(state, top[0].slug, data)
+
+
+def test_fills_lane_names_only_the_open_lanes():
+    data = load_game_data("season")
+    state = _stack_picks(data, "aulus", "freya", "sora")          # blue has a jungler
+    lukas = score_pick(state, "blue", "lukas", data)              # EXP/Jungle
+    assert [e["lanes"] for e in lukas.evidence if e["type"] == "fills_lane"] == [["EXP"]]
+
+
+def test_a_forced_off_lane_pick_counts_in_that_lane():
+    """Aulus + Fanny drafted anyway: Aulus must be EXP, so EXP isn't open any more."""
+    data = load_game_data("season")
+    assert team_lanes(["aulus"], data) == [("Jungle",)]
+    assert team_lanes(["aulus", "fanny"], data) == [("Jungle", "EXP"), ("Jungle",)]
+    state = _stack_picks(data, "aulus", "freya", "sora", "fanny")
+    assert score_pick(state, "blue", "masha", data).factors["lane"] < 0
 
 
 def test_stack_learns_from_games_after_the_season_reset():

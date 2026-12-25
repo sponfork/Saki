@@ -26,11 +26,13 @@ export const WEIGHTS = {
   wheel: 3.0,
   flex: 0.4,
   enemy_plan: 4.0,
+  untested: -6.0,
 }
 
 // See scoring.py for what these mean.
 const PLAN_RAMP = [0.1, 0.5, 1.0]
 const ENEMY_RAMP = [0.0, 1 / 3, 2 / 3, 1.0]
+const UNTESTED_BELOW = 10
 const FLEX_FIT = 0.5
 const FLEX_PICKS = 2
 
@@ -56,9 +58,17 @@ export function lanesCovered(laneOptions: string[][]): number {
   return best(0, new Set())
 }
 
-function fillsLane(team: string[], candidate: string, data: GameData): boolean {
+/** The lanes each picked hero can take: the ones pros use if the whole team fits, else every lane they have. */
+export function teamLanes(team: string[], data: GameData): string[][] {
   const options = team.map((h) => data.heroes.get(h)!.lanes)
-  return lanesCovered([...options, data.heroes.get(candidate)!.lanes]) > lanesCovered(options)
+  return lanesCovered(options) === team.length ? options : team.map((h) => data.heroes.get(h)!.all_lanes)
+}
+
+/** The candidate's lanes that the team still needs. Empty = picking it is a lane conflict. */
+function openLanes(team: string[], candidate: string, data: GameData): string[] {
+  const options = teamLanes(team, data)
+  const covered = lanesCovered(options)
+  return data.heroes.get(candidate)!.lanes.filter((l) => lanesCovered([...options, [l]]) > covered)
 }
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
@@ -131,6 +141,13 @@ function compFactors(allies: string[], enemies: string[], c: string, weight: num
   }
 }
 
+function untested(c: string, data: GameData, weight: number, factors: Record<string, number>, evidence: Evidence[]) {
+  const seen = data.seen.get(c) ?? 0
+  if (!weight || !data.seenGames || seen >= UNTESTED_BELOW) return
+  factors.untested = round2(WEIGHTS.untested * weight * (1 - seen / UNTESTED_BELOW))
+  evidence.push({ type: 'untested', seen, games: data.seenGames })
+}
+
 export function scorePick(state: DraftState, side: Side, c: string, data: GameData): Suggestion {
   const allies = heroes(state, side, 'pick')
   const enemies = heroes(state, other(side), 'pick')
@@ -158,9 +175,10 @@ export function scorePick(state: DraftState, side: Side, c: string, data: GameDa
     }
   }
 
-  if (fillsLane(allies, c, data)) {
+  const open = openLanes(allies, c, data)
+  if (open.length) {
     factors.lane = WEIGHTS.lane_fill
-    evidence.push({ type: 'fills_lane', lanes: [...data.heroes.get(c)!.lanes] })
+    evidence.push({ type: 'fills_lane', lanes: open })
   } else {
     factors.lane = WEIGHTS.lane_duplicate
     evidence.push({ type: 'lane_taken', lanes: [...data.heroes.get(c)!.lanes] })
@@ -175,6 +193,7 @@ export function scorePick(state: DraftState, side: Side, c: string, data: GameDa
   compFactors(allies, enemies, c, formatOf(state).comp_weight, data, factors, evidence)
 
   meta(c, data, WEIGHTS.pro_presence_pick, formatOf(state).pro_weight, factors, evidence)
+  untested(c, data, formatOf(state).untested_weight, factors, evidence)
   return finish(c, factors, evidence)
 }
 
@@ -188,9 +207,10 @@ export function scoreBan(state: DraftState, side: Side, c: string, data: GameDat
   factors.threat = round2(WEIGHTS.threat * sum(edges.map(([, x]) => x)))
   for (const [a, x] of edges) evidence.push({ type: 'threatens', hero: a, edge_pp: x })
 
-  if (enemies.length && fillsLane(enemies, c, data)) {
+  const open = enemies.length ? openLanes(enemies, c, data) : []
+  if (open.length) {
     factors.enemy_lane = WEIGHTS.enemy_lane
-    evidence.push({ type: 'enemy_needs_lane', lanes: [...data.heroes.get(c)!.lanes] })
+    evidence.push({ type: 'enemy_needs_lane', lanes: open })
   }
 
   if (enemies.length && data.heroes.get(c)!.tags.length) {
@@ -204,6 +224,7 @@ export function scoreBan(state: DraftState, side: Side, c: string, data: GameDat
 
   // a ban denies the enemy, so it uses how much the enemy drafts by the pro meta
   meta(c, data, WEIGHTS.pro_presence_ban, formatOf(state).enemy_pro_weight, factors, evidence)
+  untested(c, data, formatOf(state).enemy_untested_weight, factors, evidence)
   return finish(c, factors, evidence)
 }
 
@@ -227,5 +248,7 @@ export function suggest(state: DraftState, data: GameData, n = 5, lane: string |
     .map((c) => score(state, step.side, c, data))
   // Higher score first; slug breaks ties (code-point order, like Python) -> deterministic.
   ranked.sort((a, b) => b.score - a.score || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0))
-  return ranked.slice(0, n)
+  // Never offer a lane conflict while something else fits. With a lane filter the user asked for that lane.
+  const fitting = step.action === 'pick' && lane === null ? ranked.filter((s) => s.factors.lane > 0) : []
+  return (fitting.length ? fitting : ranked).slice(0, n)
 }

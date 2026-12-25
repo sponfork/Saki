@@ -11,20 +11,20 @@ interface Props {
   heroes: Map<string, Hero>
 }
 
-function teamLanes(slugs: string[], heroes: Map<string, Hero>) {
-  return assignLanes(slugs.map((s) => ({ slug: s, lanes: heroes.get(s)?.lanes ?? [] })))
+function teamLanes(slugs: string[], heroes: Map<string, Hero>, format: DraftFormat) {
+  return assignLanes(slugs.map((s) => ({ slug: s, lanes: heroes.get(s)?.lanes ?? [], main: format.lanes?.[s] })))
 }
 
 export function LaneBoard({ format, choices, step, hintSlug, heroes }: Props) {
   const lanes: Record<Side, Partial<Record<Lane, string>>> = {
-    blue: teamLanes(heroesFor(format, choices, 'blue', 'pick'), heroes),
-    red: teamLanes(heroesFor(format, choices, 'red', 'pick'), heroes),
+    blue: teamLanes(heroesFor(format, choices, 'blue', 'pick'), heroes, format),
+    red: teamLanes(heroesFor(format, choices, 'red', 'pick'), heroes, format),
   }
 
   // Where would this hero go? Re-assign with it added and see which lane it lands in.
   let hint: { side: Side; lane: Lane } | null = null
   if (step?.action === 'pick' && hintSlug) {
-    const withTop = teamLanes([...heroesFor(format, choices, step.side, 'pick'), hintSlug], heroes)
+    const withTop = teamLanes([...heroesFor(format, choices, step.side, 'pick'), hintSlug], heroes, format)
     const lane = LANES.find((l) => withTop[l] === hintSlug)
     if (lane) hint = { side: step.side, lane }
   }

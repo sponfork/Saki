@@ -1,5 +1,7 @@
 """Load heroes.json + hero_tags.json + pro_matches.json into a structure the engine can query quickly."""
 import json
+from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from functools import lru_cache
 
@@ -20,13 +22,14 @@ class Hero:
     slug: str
     name: str
     roles: tuple[str, ...]
-    lanes: tuple[str, ...]
+    lanes: tuple[str, ...]       # the lanes to suggest the hero for (see played_lanes)
     win_rate: float              # overall ranked win rate, %
     peak_phase: str | None = None
     weak_phase: str | None = None
     title: str = ""
     tags: tuple[str, ...] = ()   # what the hero does, see comps.py
     tags_checked: bool = False   # the owner confirmed them
+    all_lanes: tuple[str, ...] = ()  # every lane mlbbhub lists, also ones pros never use
 
 
 @dataclass(frozen=True)
@@ -53,6 +56,10 @@ class GameData:
     # typical_fit[comp] = the average hero's fit. Some comps ask for common tags, so a team is
     # judged against this (see comps.shares).
     typical_fit: dict[str, float] = field(default_factory=dict)
+    # Picks + bans per hero over ALL our pro games (every PRO_SOURCES file), to spot heroes pros
+    # don't touch. One source is too small: 72 season games miss plenty of heroes MPL teams play.
+    seen: dict[str, int] = field(default_factory=dict)
+    seen_games: int = 0
 
     def tags(self, slugs: list[str]) -> list[tuple[str, ...]]:
         return [self.heroes[s].tags for s in slugs]
@@ -86,13 +93,14 @@ def played_lanes(lanes: list[str], slug: str, pro_json: dict | None) -> tuple[st
 
 
 def build_game_data(heroes_json: dict, pro_json: dict | None = None,
-                    tags_json: dict | None = None) -> GameData:
+                    tags_json: dict | None = None, all_pro: Sequence[dict] = ()) -> GameData:
     tags = (tags_json or {}).get("heroes", {})
     heroes = {
         h["slug"]: Hero(h["slug"], h["name"], tuple(h["roles"]),
                         played_lanes(h["lanes"], h["slug"], pro_json),
                         h["win_rate"], h.get("peak_phase"), h.get("weak_phase"), h.get("title", ""),
-                        tuple(tags.get(h["slug"], {}).get("tags", ())), tags.get(h["slug"], {}).get("checked", False))
+                        tuple(tags.get(h["slug"], {}).get("tags", ())), tags.get(h["slug"], {}).get("checked", False),
+                        tuple(h["lanes"]))
         for h in heroes_json["heroes"]
     }
     typical_fit = {c: sum(hero_fit(h.tags, c) for h in heroes.values()) / len(heroes) for c in COMPS}
@@ -126,7 +134,11 @@ def build_game_data(heroes_json: dict, pro_json: dict | None = None,
                 counts.setdefault(slug, {"picks": 0, "bans": 0, "wins": 0})["bans"] += 1
     pro = {slug: ProStats(**c) for slug, c in counts.items()}
 
-    return GameData(heroes=heroes, beats=beats, pro=pro, pro_games=len(games),
+    all_games = [g for p in all_pro for g in p["games"]]
+    appearances = Counter(slug for g in all_games for side in ("blue", "red") for kind in ("picks", "bans")
+                          for slug in g[side][kind])
+
+    return GameData(heroes=heroes, seen=dict(appearances), seen_games=len(all_games), beats=beats, pro=pro, pro_games=len(games),
                     pro_label=(pro_json or {}).get("label", "MPL"), duos=duos, typical_fit=typical_fit)
 
 
@@ -135,8 +147,10 @@ def load_game_data(source: str = "mpl") -> GameData:
     """Heroes + one set of pro games (a PRO_SOURCES key). Each is loaded once per process (lru_cache)."""
     with open(HEROES, encoding="utf-8") as f:
         heroes_json = json.load(f)
-    with open(PRO_SOURCES[source], encoding="utf-8") as f:
-        pro_json = json.load(f)
+    pro = {}
+    for name, path in PRO_SOURCES.items():
+        with open(path, encoding="utf-8") as f:
+            pro[name] = json.load(f)
     with open(HERO_TAGS, encoding="utf-8") as f:
         tags_json = json.load(f)
-    return build_game_data(heroes_json, pro_json, tags_json)
+    return build_game_data(heroes_json, pro[source], tags_json, list(pro.values()))

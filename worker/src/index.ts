@@ -20,8 +20,8 @@ export interface Env {
 }
 
 // Built once per Worker instance and reused across requests (like lru_cache in Python).
-const data = buildGameData(heroesJson as never, proJson as never, tagsJson as never)
-const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never)
+const data = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never)
+const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never, [proJson, seasonJson] as never)
 const cache = new Map<string, string>()
 
 export default {

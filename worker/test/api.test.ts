@@ -9,8 +9,8 @@ import { buildGameData } from '../src/engine/data'
 import type { Explainer, Message } from '../src/llm/saki'
 import { LLMBusy } from '../src/llm/saki'
 
-const data = buildGameData(heroesJson as never, proJson as never, tagsJson as never)
-const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never)
+const data = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never)
+const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never, [proJson, seasonJson] as never)
 
 class Fake implements Explainer {
   calls: Message[][] = []

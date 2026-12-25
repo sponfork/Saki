@@ -14,8 +14,8 @@ import { heroProfile } from '../src/engine/profile'
 import { suggest } from '../src/engine/scoring'
 import { buildMessages } from '../src/llm/saki'
 
-const mplData = buildGameData(heroesJson as never, proJson as never, tagsJson as never)
-const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never)
+const mplData = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never)
+const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never, [proJson, seasonJson] as never)
 
 type Position = { format: string; choices: string[]; suggestions: unknown[]; fact_sheet?: string; lane?: string; matchup: unknown }
 

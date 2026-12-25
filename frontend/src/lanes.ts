@@ -8,6 +8,7 @@ export type Lane = (typeof LANES)[number]
 export interface LaneHero {
   slug: string
   lanes: string[]
+  main?: string[] // the lanes pros use, when that's fewer; the others are a last resort
 }
 
 /** Returns lane -> hero slug for the lanes that can be filled. */
@@ -29,7 +30,7 @@ export function assignLanes(team: LaneHero[]): Partial<Record<Lane, string>> {
     hero.lanes.forEach((lane, pref) => {
       if (LANES.includes(lane as Lane) && !used[lane as Lane]) {
         used[lane as Lane] = hero.slug
-        walk(i + 1, used, count + 1, penalty + pref)
+        walk(i + 1, used, count + 1, penalty + pref + (hero.main && !hero.main.includes(lane) ? 5 : 0))
         delete used[lane as Lane]
       }
     })

@@ -7,7 +7,8 @@ export interface Hero {
   name: string
   title: string
   roles: string[]
-  lanes: string[]
+  lanes: string[] // the lanes to suggest the hero for (see playedLanes)
+  all_lanes: string[] // every lane mlbbhub lists, also ones pros never use
   win_rate: number // overall ranked win rate, %
   peak_phase: string | null
   weak_phase: string | null
@@ -25,6 +26,8 @@ export interface GameData {
   proLabel: string // what evidence calls these games
   duos: Map<string, [number, number]> // key `${a}|${b}` with a < b: [games, wins] on the same pro team
   typicalFit: Record<Comp, number> // the average hero's fit per comp
+  seen: Map<string, number> // picks + bans per hero over ALL our pro games (see data.py)
+  seenGames: number
 }
 
 /** The tags of each hero, as comps.ts wants them. */
@@ -45,7 +48,7 @@ export function presence(d: GameData, slug: string): number {
 }
 
 type EdgeJson = { slug: string; edge_pp: number }
-type HeroJson = Omit<Hero, 'title' | 'peak_phase' | 'weak_phase' | 'tags' | 'tags_checked'> & {
+type HeroJson = Omit<Hero, 'title' | 'all_lanes' | 'peak_phase' | 'weak_phase' | 'tags' | 'tags_checked'> & {
   title?: string; peak_phase?: string | null; weak_phase?: string | null
   countered_by: EdgeJson[]; strong_against: EdgeJson[]
 }
@@ -74,11 +77,11 @@ function playedLanes(lanes: string[], slug: string, proJson?: ProJson): string[]
   return played.length ? played : lanes
 }
 
-export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: ProJson, tagsJson?: TagsJson): GameData {
+export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: ProJson, tagsJson?: TagsJson, allPro: ProJson[] = []): GameData {
   const heroes = new Map<string, Hero>()
   for (const h of heroesJson.heroes) {
     heroes.set(h.slug, {
-      slug: h.slug, name: h.name, title: h.title ?? '', roles: h.roles, lanes: playedLanes(h.lanes, h.slug, proJson),
+      slug: h.slug, name: h.name, title: h.title ?? '', roles: h.roles, lanes: playedLanes(h.lanes, h.slug, proJson), all_lanes: h.lanes,
       win_rate: h.win_rate, peak_phase: h.peak_phase ?? null, weak_phase: h.weak_phase ?? null,
       tags: tagsJson?.heroes[h.slug]?.tags ?? [], tags_checked: tagsJson?.heroes[h.slug]?.checked ?? false,
     })
@@ -121,5 +124,12 @@ export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: ProJ
       for (const slug of g[side].bans) stats(slug).bans++
     }
   }
-  return { heroes, beats, pro, proGames: games.length, proLabel: proJson?.label ?? 'MPL', duos, typicalFit }
+  const allGames = allPro.flatMap((p) => p.games)
+  const appearances = new Map<string, number>()
+  for (const g of allGames) {
+    for (const side of ['blue', 'red'] as const) {
+      for (const slug of [...g[side].picks, ...g[side].bans]) appearances.set(slug, (appearances.get(slug) ?? 0) + 1)
+    }
+  }
+  return { heroes, seen: appearances, seenGames: allGames.length, beats, pro, proGames: games.length, proLabel: proJson?.label ?? 'MPL', duos, typicalFit }
 }

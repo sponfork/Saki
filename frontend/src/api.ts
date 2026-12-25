@@ -29,6 +29,7 @@ export interface DraftFormat {
   test: boolean // test mode: shown apart from the main formats
   description: string
   steps: Step[]
+  lanes?: Record<string, string[]> // heroes this format plays in fewer lanes than Hero.lanes
 }
 
 export interface Evidence {
@@ -40,6 +41,7 @@ export interface Evidence {
   pro_presence?: number
   pro_games?: number
   games?: number // synergy: pro games picked together
+  seen?: number // untested: picks + bans in `games` pro games
   source?: string // which pro games: "MPL" or e.g. "S43 pro"
   wins?: number
   comp?: string // plan, enemy_plan, wheel: engage, poke, split, catch or protect

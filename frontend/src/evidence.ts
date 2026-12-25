@@ -31,6 +31,8 @@ export function evidenceLine(e: Evidence, name: NameOf): string | null {
       return `helps their ${compTitle(e.comp!)} comp`
     case 'wheel':
       return `${e.move === 'away' ? 'less' : 'more'} ${compTitle(e.comp!)}, which ${e.advantage! > 0 ? 'beats' : 'loses to'} their ${compTitle(e.enemy_comp!)}`
+    case 'untested':
+      return `rare in pro play (${e.seen} of ${e.games} games)`
     case 'flex':
       return `flexible: ${e.comps!.map(compTitle).join(', ')}`
     default:
@@ -80,7 +82,7 @@ export const FACTOR_CLASS: Record<string, string> = {
 const FACTOR_LABEL: Record<string, string> = {
   counters: 'Counters', countered: 'Countered', exposure: 'Exposure', lane: 'Lane',
   synergy: 'Pro duo', meta: 'Meta', threat: 'Threat', enemy_lane: 'Enemy lane',
-  plan: 'Plan', wheel: 'Wheel', flex: 'Flex', enemy_plan: 'Enemy plan',
+  plan: 'Plan', wheel: 'Wheel', flex: 'Flex', enemy_plan: 'Enemy plan', untested: 'Untested',
 }
 
 export const signed = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n).toFixed(2)}`
@@ -115,6 +117,10 @@ export function explainFactor(s: Suggestion, key: string, name: NameOf): string 
       const [e] = of(key)
       const line = e && evidenceLine(e, name)
       return line ? `${line[0].toUpperCase()}${line.slice(1)}.` : ''
+    }
+    case 'untested': {
+      const [e] = of('untested')
+      return e ? `Pros picked or banned this hero ${e.seen} times in ${e.games} games. A good ranked counter isn't always a tournament pick.` : ''
     }
     case 'synergy':
       return `${of('synergy').map((e) => evidenceLine(e, name)).join(', ')}.`

@@ -82,7 +82,9 @@ def hero(slug: str, data: GameData = Depends(get_data)):
 def formats():
     return [FormatOut(id=f.id, name=f.name, short=f.short, test=f.test, description=f.description,
                       steps=[StepOut(index=i, side=s.side, action=s.action, simultaneous=s.simultaneous)
-                             for i, s in enumerate(f.steps)])
+                             for i, s in enumerate(f.steps)],
+                      lanes={h.slug: list(h.lanes) for h in load_game_data(f.pro_data).heroes.values()
+                             if h.lanes != h.all_lanes})
             for f in FORMATS.values()]
 
 

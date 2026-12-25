@@ -27,7 +27,7 @@ GAME PLAN for side S: a list of tips, each one a fact from the data (the UI word
 from backend.engine import comps
 from backend.engine.data import GameData
 from backend.engine.draft import DraftState, other
-from backend.engine.scoring import WEIGHTS, lanes_covered
+from backend.engine.scoring import WEIGHTS, lanes_covered, team_lanes
 
 EVEN_MARGIN = 2.0   # points; closer than this and neither draft is clearly ahead
 PHASES = ("early", "mid", "late")
@@ -40,7 +40,7 @@ def _side_score(picks: list[str], enemies: list[str], data: GameData) -> dict:
     factors["counters"] = round(WEIGHTS["counters"] * sum(x for _, _, x in edges), 2)
     evidence += [{"type": "counters", "hero": a, "target": e, "edge_pp": x} for a, e, x in edges]
 
-    missing = len(picks) - lanes_covered([data.heroes[h].lanes for h in picks])
+    missing = len(picks) - lanes_covered(team_lanes(picks, data))
     factors["lane"] = WEIGHTS["lane_duplicate"] * missing
     if missing:
         evidence.append({"type": "lane_clash", "picks_without_lane": missing})

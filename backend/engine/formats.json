@@ -3,6 +3,7 @@
     "name": "Tournament (MPL)",
     "short": "TOURNAMENT",
     "pro_weight": 1.0,
+    "untested_weight": 1.0,
     "description": "Ban 3 each (blue first), picks 1-2-2-1 (blue first), ban 2 each (red first), picks 1-2-1 (red has last pick).",
     "steps": [
       {"side": "blue", "action": "ban"},
@@ -63,6 +64,8 @@
     "test": true,
     "pro_weight": 1.0,
     "enemy_pro_weight": 0.25,
+    "untested_weight": 1.0,
+    "enemy_untested_weight": 0.0,
     "synergy_weight": 0.5,
     "min_synergy_games": 5,
     "pro_data": "season",

@@ -21,11 +21,13 @@ export interface DraftFormat {
   synergy_weight: number // multiplier on MPL duo synergy for picks; defaults to pro_weight
   min_synergy_games: number // a pro duo needs this many games together to count
   comp_weight: number // multiplier on the team comp factors (comps.ts)
+  untested_weight: number // penalty for picking a hero pros don't use; 0 = off
+  enemy_untested_weight: number // same for bans; defaults to untested_weight
   pro_data: string // which pro games to learn from: "mpl" or "season" (since the last season reset)
   test: boolean // test mode: shown apart from the main formats, not counted on the homepage
 }
 
-type RawFormat = { name: string; short?: string; description?: string; pro_weight?: number; enemy_pro_weight?: number; synergy_weight?: number; min_synergy_games?: number; comp_weight?: number; pro_data?: string; test?: boolean; steps: { side: string; action: string; simultaneous?: boolean }[] }
+type RawFormat = { name: string; short?: string; description?: string; pro_weight?: number; enemy_pro_weight?: number; synergy_weight?: number; min_synergy_games?: number; comp_weight?: number; untested_weight?: number; enemy_untested_weight?: number; pro_data?: string; test?: boolean; steps: { side: string; action: string; simultaneous?: boolean }[] }
 
 function load(): Record<string, DraftFormat> {
   const out: Record<string, DraftFormat> = {}
@@ -43,7 +45,7 @@ function load(): Record<string, DraftFormat> {
     }
     if (!f.short) throw new Error(`format ${id}: needs a short label for the UI`)
     const pro_weight = f.pro_weight ?? 1.0
-    out[id] = { id, name: f.name, short: f.short, description: f.description ?? '', steps, pro_weight, enemy_pro_weight: f.enemy_pro_weight ?? pro_weight, synergy_weight: f.synergy_weight ?? pro_weight, min_synergy_games: f.min_synergy_games ?? 10, comp_weight: f.comp_weight ?? 1.0, pro_data: f.pro_data ?? 'mpl', test: f.test ?? false }
+    out[id] = { id, name: f.name, short: f.short, description: f.description ?? '', steps, pro_weight, enemy_pro_weight: f.enemy_pro_weight ?? pro_weight, synergy_weight: f.synergy_weight ?? pro_weight, min_synergy_games: f.min_synergy_games ?? 10, comp_weight: f.comp_weight ?? 1.0, untested_weight: f.untested_weight ?? 0, enemy_untested_weight: f.enemy_untested_weight ?? f.untested_weight ?? 0, pro_data: f.pro_data ?? 'mpl', test: f.test ?? false }
   }
   return out
 }

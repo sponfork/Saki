@@ -37,6 +37,10 @@ class DraftFormat:
     # Multiplier on the team comp factors (comps.py). Strangers in ranked coordinate less, so a
     # comp is worth less there.
     comp_weight: float = 1.0
+    # Multiplier on the penalty for picking a hero pros don't use. 0 = no penalty (solo ranked).
+    untested_weight: float = 0.0
+    # Same for bans: would the ENEMY pick such a hero? Missing means "same as untested_weight".
+    enemy_untested_weight: float = 0.0
     # Which pro games to learn from: a key of PRO_SOURCES in data.py.
     pro_data: str = "mpl"
     # Test mode: offered in the UI apart from the main formats and not counted on the homepage.
@@ -60,7 +64,9 @@ def _load() -> dict[str, DraftFormat]:
         formats[fid] = DraftFormat(fid, f["name"], f["short"], f.get("description", ""), steps, pro_weight,
                                    float(f.get("enemy_pro_weight", pro_weight)),
                                    float(f.get("synergy_weight", pro_weight)),
-                                   int(f.get("min_synergy_games", 10)), float(f.get("comp_weight", 1.0)), f.get("pro_data", "mpl"),
+                                   int(f.get("min_synergy_games", 10)), float(f.get("comp_weight", 1.0)),
+                                   float(f.get("untested_weight", 0.0)),
+                                   float(f.get("enemy_untested_weight", f.get("untested_weight", 0.0))), f.get("pro_data", "mpl"),
                                    bool(f.get("test", False)))
     return formats
 
