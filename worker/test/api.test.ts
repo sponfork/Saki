@@ -31,7 +31,7 @@ describe('api', () => {
   it('health, heroes, formats', async () => {
     expect(await (await get('/health')).json()).toEqual({ ok: true, llm_configured: false })
     const heroes = (await (await get('/heroes')).json()) as { name: string }[]
-    expect(heroes.length).toBe(133)
+    expect(heroes.length).toBe(134)
     expect(heroes.map((h) => h.name)).toEqual([...heroes.map((h) => h.name)].sort((a, b) => (a < b ? -1 : 1)))
     const formats = (await (await get('/formats')).json()) as { id: string; short: string; test: boolean }[]
     expect(formats.map((f) => f.id)).toEqual(['mpl', 'ranked', 'ranked_stack'])

@@ -320,7 +320,7 @@ def test_stack_uses_nothing_from_before_the_reset():
     assert rates["from"] >= SEASON_FROM
     data, mpl = load_game_data("season"), load_game_data()
     assert {s: h.win_rate for s, h in data.heroes.items()} == rates["win_rates"]
-    assert not data.beats and mpl.beats                      # the counter edges we have are from December 14
+    assert not data.beats and mpl.beats                      # mlbbhub doesn't say which days its edges cover
     assert all(h.peak_phase is None and h.weak_phase is None for h in data.heroes.values())
     assert data.seen_games == data.pro_games < mpl.seen_games
     old = {"counters", "countered", "exposure", "threat"}

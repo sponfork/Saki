@@ -49,6 +49,7 @@
     "clint": {"tags": ["burst", "range", "early"], "checked": false},
     "cyclops": {"tags": ["long_cc", "burst", "spam"], "checked": false},
     "diggie": {"tags": ["range", "spam", "early", "peel"], "checked": false},
+    "dori": {"tags": ["aoe", "burst", "range"], "checked": false},
     "dyrroth": {"tags": ["burst", "early", "duelist", "objective"], "checked": false},
     "edith": {"tags": ["initiator", "long_cc", "aoe", "frontline"], "checked": false},
     "esmeralda": {"tags": ["aoe", "duelist", "flanker", "frontline"], "checked": false},

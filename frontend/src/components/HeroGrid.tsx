@@ -24,7 +24,7 @@ interface Props {
   onNext: (slug: string | null) => void // the hero Enter would choose, while searching
 }
 
-/** memo: previewing a hero re-renders the board, but these 133 buttons don't need to. */
+/** memo: previewing a hero re-renders the board, but these 134 buttons don't need to. */
 export const HeroGrid = memo(function HeroGrid({ heroes, taken, ranks, threat, disabled, action, onPick, onPreview, onNext }: Props) {
   const [role, setRole] = useState('All')
   const [query, setQuery] = useState('')

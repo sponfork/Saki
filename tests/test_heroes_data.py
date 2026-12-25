@@ -43,9 +43,9 @@ def test_fields_valid(data):
 
 
 def test_expected_size(data):
-    # 133 heroes on mlbbhub as of Nov 2026. Update when new heroes release.
-    assert len(data["heroes"]) >= 133
-    assert sum(len(h["countered_by"]) for h in data["heroes"]) >= 900
+    # 134 heroes on mlbbhub as of Dec 2026 (Dori is the newest). Update when new heroes release.
+    assert len(data["heroes"]) >= 134
+    assert sum(len(h["countered_by"]) for h in data["heroes"]) >= 1800
 
 
 def test_single_snapshot_and_lists_agree(data):

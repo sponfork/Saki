@@ -27,7 +27,7 @@ const slugOf = (target: EventTarget) => (target as Element).closest<HTMLElement>
 /**
  * Preview heroes inside a container: mouse hover, keyboard focus, or a long press on touch.
  * Spread the result on the container and put data-slug on each hero. One set of listeners on the
- * parent (event delegation) instead of six on each of the 133 heroes. A normal tap or click is
+ * parent (event delegation) instead of six on each of the 134 heroes. A normal tap or click is
  * never delayed: this only watches.
  */
 export function usePreviewEvents(onPreview: OnPreview) {
