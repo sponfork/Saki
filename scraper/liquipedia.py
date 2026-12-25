@@ -27,7 +27,8 @@ PAGES = [(f"{code}_rs", code, f"MPL/{name}/Season_{SEASON}/Regular_Season", None
 # Current ranked season, for the 5-Stack experiment: tier 1-3 tournaments with games after the reset.
 # Season 43 and patch 2.2.38 went live during December 16, 2026, so counting starts on the 17th.
 # Same tuple shape as PAGES, but the second field is the event. M8 pages fill up until January 23, 2027.
-# Left out: tier 4-5 (small community cups) and EPL SEA (the wiki doesn't record which side teams were on).
+# EPL SEA is the level just below MPL. MDL Indonesia/Philippines belong here too once their next seasons start.
+# Left out: tier 4-5 (small community cups).
 RANKED_SEASON = 43
 SEASON_FROM = "2026-12-17"
 SEASON_PAGES = [
@@ -38,6 +39,8 @@ SEASON_PAGES = [
     ("s_iesf_playoffs", "IESF", "IESF/World Esports Championship/2026/Playoffs", None),
     ("s_iesf_women", "IESF Women", "IESF/World Esports Championship/2026/Women", None),
     ("s_mlms_playoffs", "ML Masters", "ML Masters Series/Season 2/Playoffs", None),
+    ("s_epl_sea_groups", "EPL SEA", "EPL/World Series/Southeast Asia/Season 1/Group Stage", None),
+    ("s_epl_sea_playoffs", "EPL SEA", "EPL/World Series/Southeast Asia/Season 1/Playoffs", None),
 ]
 HERO_ALIASES_PAGE = "Module:HeroNames"  # Lua table: ['alias'] = 'Display Name'
 

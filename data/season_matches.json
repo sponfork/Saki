@@ -2738,6 +2738,1678 @@
           "harley"
         ]
       }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 21, 2026 - 13:00",
+      "length": "16:06",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "sora",
+          "paquito",
+          "eudora",
+          "chou",
+          "rafaela"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "bruno",
+          "carmilla",
+          "barats"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "xavier",
+          "clint",
+          "atlas"
+        ],
+        "bans": [
+          "esmeralda",
+          "zhuxin",
+          "fanny",
+          "marcel",
+          "minotaur"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 21, 2026 - 13:00",
+      "length": "09:44",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "uranus",
+          "suyou",
+          "xavier",
+          "bruno",
+          "carmilla"
+        ],
+        "bans": [
+          "esmeralda",
+          "kalea",
+          "atlas",
+          "gloo",
+          "belerick"
+        ]
+      },
+      "red": {
+        "picks": [
+          "sora",
+          "aulus",
+          "selena",
+          "clint",
+          "chou"
+        ],
+        "bans": [
+          "freya",
+          "fanny",
+          "marcel",
+          "paquito",
+          "rafaela"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 21, 2026 - 16:00",
+      "length": "11:38",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "valentina",
+          "hirara",
+          "xavier",
+          "claude",
+          "atlas"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "aulus",
+          "melissa",
+          "mathilda"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "sora",
+          "yi-sun-shin",
+          "zhuxin",
+          "paquito",
+          "chip"
+        ],
+        "bans": [
+          "esmeralda",
+          "carmilla",
+          "marcel",
+          "uranus",
+          "lukas"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 21, 2026 - 16:00",
+      "length": "14:25",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "lukas",
+          "lunox",
+          "novaria",
+          "clint",
+          "belerick"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "aulus",
+          "valentina",
+          "barats"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "lapu-lapu",
+          "suyou",
+          "xavier",
+          "bruno",
+          "marcel"
+        ],
+        "bans": [
+          "esmeralda",
+          "hirara",
+          "carmilla",
+          "chou",
+          "eudora"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 21, 2026 - 17:30",
+      "length": "23:12",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "sora",
+          "aulus",
+          "valentina",
+          "moskov",
+          "atlas"
+        ],
+        "bans": [
+          "phoveus",
+          "paquito",
+          "bruno",
+          "uranus",
+          "hanabi"
+        ]
+      },
+      "red": {
+        "picks": [
+          "masha",
+          "fanny",
+          "zhuxin",
+          "clint",
+          "hylos"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "marcel",
+          "valir",
+          "esmeralda"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 21, 2026 - 17:30",
+      "length": "25:32",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "uranus",
+          "hirara",
+          "lunox",
+          "paquito",
+          "marcel"
+        ],
+        "bans": [
+          "kalea",
+          "bruno",
+          "freya",
+          "gloo",
+          "belerick"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "fanny",
+          "zhuxin",
+          "moskov",
+          "hilda"
+        ],
+        "bans": [
+          "esmeralda",
+          "atlas",
+          "phoveus",
+          "barats",
+          "selena"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 22, 2026 - 13:00",
+      "length": "15:15",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "sora",
+          "aulus",
+          "pharsa",
+          "bruno",
+          "atlas"
+        ],
+        "bans": [
+          "phoveus",
+          "carmilla",
+          "esmeralda",
+          "clint",
+          "lesley"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "hirara",
+          "xavier",
+          "harith",
+          "valentina"
+        ],
+        "bans": [
+          "marcel",
+          "kalea",
+          "freya",
+          "alice",
+          "barats"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 22, 2026 - 13:00",
+      "length": "15:59",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "arlott",
+          "fanny",
+          "zhuxin",
+          "bruno",
+          "belerick"
+        ],
+        "bans": [
+          "kalea",
+          "freya",
+          "atlas",
+          "selena",
+          "valir"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "hirara",
+          "valentina",
+          "clint",
+          "gatotkaca"
+        ],
+        "bans": [
+          "marcel",
+          "xavier",
+          "carmilla",
+          "alice",
+          "barats"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 22, 2026 - 13:00",
+      "length": "17:24",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "sora",
+          "aulus",
+          "valentina",
+          "melissa",
+          "atlas"
+        ],
+        "bans": [
+          "eudora",
+          "phoveus",
+          "xavier",
+          "selena",
+          "zhuxin"
+        ]
+      },
+      "red": {
+        "picks": [
+          "lapu-lapu",
+          "hirara",
+          "valir",
+          "bruno",
+          "belerick"
+        ],
+        "bans": [
+          "kalea",
+          "freya",
+          "marcel",
+          "lesley",
+          "harith"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 22, 2026 - 14:30",
+      "length": "10:56",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "lukas",
+          "aulus",
+          "yve",
+          "clint",
+          "belerick"
+        ],
+        "bans": [
+          "kalea",
+          "marcel",
+          "carmilla",
+          "lancelot",
+          "hirara"
+        ]
+      },
+      "red": {
+        "picks": [
+          "valentina",
+          "alice",
+          "zhuxin",
+          "bruno",
+          "mathilda"
+        ],
+        "bans": [
+          "freya",
+          "atlas",
+          "valir",
+          "esmeralda",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 22, 2026 - 14:30",
+      "length": "11:15",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "freya",
+          "suyou",
+          "valir",
+          "bruno",
+          "masha"
+        ],
+        "bans": [
+          "esmeralda",
+          "atlas",
+          "aulus",
+          "belerick",
+          "rafaela"
+        ]
+      },
+      "red": {
+        "picks": [
+          "uranus",
+          "paquito",
+          "lylia",
+          "clint",
+          "carmilla"
+        ],
+        "bans": [
+          "marcel",
+          "zhuxin",
+          "kalea",
+          "hirara",
+          "mathilda"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 22, 2026 - 16:00",
+      "length": "15:21",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "barats",
+          "aulus",
+          "novaria",
+          "melissa",
+          "mathilda"
+        ],
+        "bans": [
+          "freya",
+          "uranus",
+          "bruno",
+          "lancelot",
+          "hirara"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "harley",
+          "xavier",
+          "clint",
+          "carmilla"
+        ],
+        "bans": [
+          "fanny",
+          "kalea",
+          "atlas",
+          "minotaur",
+          "marcel"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 22, 2026 - 16:00",
+      "length": "10:53",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "sora",
+          "paquito",
+          "eudora",
+          "melissa",
+          "rafaela"
+        ],
+        "bans": [
+          "freya",
+          "bruno",
+          "kalea",
+          "gloo",
+          "carmilla"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "selena",
+          "brody",
+          "belerick"
+        ],
+        "bans": [
+          "fanny",
+          "esmeralda",
+          "valir",
+          "chou",
+          "lukas"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 22, 2026 - 17:30",
+      "length": "10:42",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "uranus",
+          "lunox",
+          "xavier",
+          "clint",
+          "minotaur"
+        ],
+        "bans": [
+          "esmeralda",
+          "hirara",
+          "marcel",
+          "lylia",
+          "zetian"
+        ]
+      },
+      "red": {
+        "picks": [
+          "lukas",
+          "aulus",
+          "pharsa",
+          "melissa",
+          "carmilla"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "atlas",
+          "paquito",
+          "alice"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 22, 2026 - 17:30",
+      "length": "21:11",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "alice",
+          "suyou",
+          "xavier",
+          "bruno",
+          "valentina"
+        ],
+        "bans": [
+          "hirara",
+          "marcel",
+          "atlas",
+          "sora",
+          "claude"
+        ]
+      },
+      "red": {
+        "picks": [
+          "yu-zhong",
+          "aulus",
+          "lylia",
+          "melissa",
+          "minotaur"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "carmilla",
+          "mathilda",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 13:00",
+      "length": "23:50",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "barats",
+          "aulus",
+          "valir",
+          "bruno",
+          "gloo"
+        ],
+        "bans": [
+          "marcel",
+          "atlas",
+          "fanny",
+          "carmilla",
+          "cici"
+        ]
+      },
+      "red": {
+        "picks": [
+          "benedetta",
+          "baxia",
+          "xavier",
+          "beatrix",
+          "franco"
+        ],
+        "bans": [
+          "freya",
+          "hirara",
+          "kalea",
+          "mathilda",
+          "rafaela"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 13:00",
+      "length": "22:37",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "barats",
+          "fanny",
+          "yve",
+          "ixia",
+          "minotaur"
+        ],
+        "bans": [
+          "marcel",
+          "freya",
+          "kalea",
+          "khufra",
+          "badang"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "belerick",
+          "aulus",
+          "xavier",
+          "bruno",
+          "franco"
+        ],
+        "bans": [
+          "esmeralda",
+          "hirara",
+          "valir",
+          "zhuxin",
+          "kimmy"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 14:30",
+      "length": "13:42",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "freya",
+          "paquito",
+          "yve",
+          "melissa",
+          "gloo"
+        ],
+        "bans": [
+          "esmeralda",
+          "uranus",
+          "bruno",
+          "minotaur",
+          "marcel"
+        ]
+      },
+      "red": {
+        "picks": [
+          "phoveus",
+          "aulus",
+          "xavier",
+          "moskov",
+          "atlas"
+        ],
+        "bans": [
+          "fanny",
+          "kalea",
+          "hirara",
+          "novaria",
+          "alice"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 14:30",
+      "length": "16:51",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "esmeralda",
+          "hirara",
+          "novaria",
+          "melissa",
+          "valentina"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "bruno",
+          "selena",
+          "valir"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "lukas",
+          "paquito",
+          "zhuxin",
+          "clint",
+          "marcel"
+        ],
+        "bans": [
+          "fanny",
+          "eudora",
+          "xavier",
+          "atlas",
+          "belerick"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 14:30",
+      "length": "13:43",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "barats",
+          "paquito",
+          "eudora",
+          "bruno",
+          "rafaela"
+        ],
+        "bans": [
+          "esmeralda",
+          "kalea",
+          "valir",
+          "xavier",
+          "yve"
+        ]
+      },
+      "red": {
+        "picks": [
+          "lukas",
+          "lunox",
+          "lylia",
+          "clint",
+          "marcel"
+        ],
+        "bans": [
+          "fanny",
+          "freya",
+          "zhuxin",
+          "arlott",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 16:00",
+      "length": "18:23",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "barats",
+          "hirara",
+          "xavier",
+          "lesley",
+          "mathilda"
+        ],
+        "bans": [
+          "marcel",
+          "atlas",
+          "aulus",
+          "lylia",
+          "esmeralda"
+        ]
+      },
+      "red": {
+        "picks": [
+          "kalea",
+          "harley",
+          "selena",
+          "bruno",
+          "carmilla"
+        ],
+        "bans": [
+          "freya",
+          "fanny",
+          "uranus",
+          "harith",
+          "belerick"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 16:00",
+      "length": "14:09",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "uranus",
+          "hirara",
+          "novaria",
+          "bruno",
+          "minotaur"
+        ],
+        "bans": [
+          "marcel",
+          "freya",
+          "kalea",
+          "eudora",
+          "lunox"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "aulus",
+          "pharsa",
+          "melissa",
+          "atlas"
+        ],
+        "bans": [
+          "fanny",
+          "xavier",
+          "valir",
+          "mathilda",
+          "selena"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 17:30",
+      "length": "13:40",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "sora",
+          "hirara",
+          "selena",
+          "melissa",
+          "atlas"
+        ],
+        "bans": [
+          "carmilla",
+          "uranus",
+          "aulus",
+          "belerick",
+          "paquito"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "harley",
+          "lylia",
+          "bruno",
+          "minotaur"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "marcel",
+          "esmeralda",
+          "alice"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 17:30",
+      "length": "20:30",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "cici",
+          "aulus",
+          "zhuxin",
+          "clint",
+          "marcel"
+        ],
+        "bans": [
+          "kalea",
+          "uranus",
+          "freya",
+          "carmilla",
+          "gloo"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "hirara",
+          "eudora",
+          "brody",
+          "minotaur"
+        ],
+        "bans": [
+          "esmeralda",
+          "atlas",
+          "phoveus",
+          "selena",
+          "zetian"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 19:00",
+      "length": "15:42",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "uranus",
+          "suyou",
+          "xavier",
+          "bruno",
+          "minotaur"
+        ],
+        "bans": [
+          "freya",
+          "hirara",
+          "kalea",
+          "sora",
+          "lukas"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "aulus",
+          "valentina",
+          "lesley",
+          "atlas"
+        ],
+        "bans": [
+          "esmeralda",
+          "fanny",
+          "marcel",
+          "belerick",
+          "carmilla"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 23, 2026 - 19:00",
+      "length": "10:54",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "lukas",
+          "bane",
+          "luo-yi",
+          "melissa",
+          "kalea"
+        ],
+        "bans": [
+          "hirara",
+          "xavier",
+          "fanny",
+          "alice",
+          "claude"
+        ]
+      },
+      "red": {
+        "picks": [
+          "cici",
+          "barats",
+          "valentina",
+          "harith",
+          "valir"
+        ],
+        "bans": [
+          "freya",
+          "bruno",
+          "marcel",
+          "lylia",
+          "uranus"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 24, 2026 - 13:00",
+      "length": "14:27",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "lukas",
+          "paquito",
+          "valentina",
+          "bruno",
+          "tigreal"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "xavier",
+          "barats",
+          "carmilla"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "hirara",
+          "lunox",
+          "clint",
+          "atlas"
+        ],
+        "bans": [
+          "esmeralda",
+          "marcel",
+          "valir",
+          "mathilda",
+          "gatotkaca"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 24, 2026 - 13:00",
+      "length": "12:44",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "lukas",
+          "paquito",
+          "valentina",
+          "bruno",
+          "minotaur"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "xavier",
+          "barats",
+          "phoveus"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "lunox",
+          "clint",
+          "atlas"
+        ],
+        "bans": [
+          "esmeralda",
+          "marcel",
+          "valir",
+          "mathilda",
+          "gatotkaca"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 24, 2026 - 13:00",
+      "length": "22:52",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "uranus",
+          "lunox",
+          "lylia",
+          "beatrix",
+          "atlas"
+        ],
+        "bans": [
+          "esmeralda",
+          "bruno",
+          "aulus",
+          "arlott",
+          "melissa"
+        ]
+      },
+      "red": {
+        "picks": [
+          "sora",
+          "hirara",
+          "zhuxin",
+          "claude",
+          "minotaur"
+        ],
+        "bans": [
+          "marcel",
+          "freya",
+          "kalea",
+          "clint",
+          "valir"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 24, 2026 - 14:30",
+      "length": "12:34",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "barats",
+          "lancelot",
+          "valir",
+          "bruno",
+          "rafaela"
+        ],
+        "bans": [
+          "marcel",
+          "freya",
+          "aulus",
+          "melissa",
+          "cici"
+        ]
+      },
+      "red": {
+        "picks": [
+          "lapu-lapu",
+          "hirara",
+          "xavier",
+          "hanabi",
+          "atlas"
+        ],
+        "bans": [
+          "kalea",
+          "uranus",
+          "fanny",
+          "mathilda",
+          "belerick"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 24, 2026 - 14:30",
+      "length": "16:34",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "esmeralda",
+          "aulus",
+          "xavier",
+          "bruno",
+          "belerick"
+        ],
+        "bans": [
+          "marcel",
+          "freya",
+          "kalea",
+          "sora",
+          "lunox"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "alice",
+          "hirara",
+          "selena",
+          "clint",
+          "atlas"
+        ],
+        "bans": [
+          "barats",
+          "uranus",
+          "fanny",
+          "mathilda",
+          "rafaela"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 24, 2026 - 16:00",
+      "length": "13:35",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "esmeralda",
+          "aulus",
+          "lylia",
+          "clint",
+          "kalea"
+        ],
+        "bans": [
+          "valir",
+          "atlas",
+          "uranus",
+          "harley",
+          "suyou"
+        ]
+      },
+      "red": {
+        "picks": [
+          "lukas",
+          "baxia",
+          "xavier",
+          "bruno",
+          "marcel"
+        ],
+        "bans": [
+          "freya",
+          "hirara",
+          "carmilla",
+          "eudora",
+          "zetian"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 24, 2026 - 16:00",
+      "length": "17:38",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "uranus",
+          "lunox",
+          "xavier",
+          "melissa",
+          "gatotkaca"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "carmilla",
+          "harley",
+          "fanny"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "esmeralda",
+          "fredrinn",
+          "yve",
+          "bruno",
+          "atlas"
+        ],
+        "bans": [
+          "hirara",
+          "valir",
+          "aulus",
+          "belerick",
+          "minotaur"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 24, 2026 - 17:30",
+      "length": "10:11",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "lukas",
+          "alice",
+          "xavier",
+          "bruno",
+          "mathilda"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "hirara",
+          "lesley",
+          "clint"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "novaria",
+          "brody",
+          "rafaela"
+        ],
+        "bans": [
+          "marcel",
+          "atlas",
+          "fanny",
+          "paquito",
+          "minotaur"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 24, 2026 - 17:30",
+      "length": "13:30",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "uranus",
+          "fanny",
+          "lylia",
+          "melissa",
+          "gloo"
+        ],
+        "bans": [
+          "esmeralda",
+          "aulus",
+          "kalea",
+          "mathilda",
+          "rafaela"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "paquito",
+          "eudora",
+          "brody",
+          "belerick"
+        ],
+        "bans": [
+          "marcel",
+          "freya",
+          "atlas",
+          "carmilla",
+          "bruno"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 25, 2026 - 13:00",
+      "length": "25:34",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "lukas",
+          "aulus",
+          "lunox",
+          "bruno",
+          "belerick"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "marcel",
+          "yu-zhong",
+          "barats"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "arlott",
+          "hirara",
+          "zhuxin",
+          "lesley",
+          "atlas"
+        ],
+        "bans": [
+          "phoveus",
+          "valir",
+          "carmilla",
+          "uranus",
+          "sora"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 25, 2026 - 13:00",
+      "length": "16:54",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "alice",
+          "aulus",
+          "zetian",
+          "bruno",
+          "atlas"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "marcel",
+          "lesley",
+          "brody"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "barats",
+          "hirara",
+          "eudora",
+          "hanabi",
+          "mathilda"
+        ],
+        "bans": [
+          "carmilla",
+          "valir",
+          "uranus",
+          "lylia",
+          "belerick"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 25, 2026 - 15:00",
+      "length": "12:46",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "uranus",
+          "lunox",
+          "valentina",
+          "melissa",
+          "mathilda"
+        ],
+        "bans": [
+          "aulus",
+          "fanny",
+          "atlas",
+          "paquito",
+          "minotaur"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "hirara",
+          "xavier",
+          "bruno",
+          "rafaela"
+        ],
+        "bans": [
+          "marcel",
+          "kalea",
+          "freya",
+          "lylia",
+          "valir"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 25, 2026 - 15:00",
+      "length": "13:49",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "benedetta",
+          "fredrinn",
+          "xavier",
+          "claude",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "aulus",
+          "mathilda",
+          "fanny",
+          "lylia"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "lancelot",
+          "novaria",
+          "bruno",
+          "atlas"
+        ],
+        "bans": [
+          "marcel",
+          "lukas",
+          "lunox",
+          "esmeralda",
+          "yu-zhong"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 25, 2026 - 16:00",
+      "length": "13:23",
+      "winner": "red",
+      "blue": {
+        "picks": [
+          "uranus",
+          "aulus",
+          "xavier",
+          "melissa",
+          "minotaur"
+        ],
+        "bans": [
+          "phoveus",
+          "atlas",
+          "hirara",
+          "mathilda",
+          "rafaela"
+        ]
+      },
+      "red": {
+        "picks": [
+          "sora",
+          "alice",
+          "valir",
+          "bruno",
+          "badang"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "marcel",
+          "carmilla",
+          "belerick"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 25, 2026 - 16:00",
+      "length": "13:02",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "barats",
+          "harley",
+          "xavier",
+          "bruno",
+          "badang"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "marcel",
+          "carmilla",
+          "melissa"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "yu-zhong",
+          "hirara",
+          "lunox",
+          "clint",
+          "gloo"
+        ],
+        "bans": [
+          "esmeralda",
+          "valir",
+          "atlas",
+          "belerick",
+          "mathilda"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 25, 2026 - 17:30",
+      "length": "11:57",
+      "winner": "blue",
+      "red": {
+        "picks": [
+          "benedetta",
+          "baxia",
+          "novaria",
+          "clint",
+          "selena"
+        ],
+        "bans": [
+          "freya",
+          "kalea",
+          "marcel",
+          "atlas",
+          "gloo"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "uranus",
+          "hirara",
+          "rafaela",
+          "bruno",
+          "chou"
+        ],
+        "bans": [
+          "esmeralda",
+          "valir",
+          "xavier",
+          "lesley",
+          "yi-sun-shin"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 25, 2026 - 17:30",
+      "length": "18:48",
+      "winner": "blue",
+      "blue": {
+        "picks": [
+          "alice",
+          "suyou",
+          "xavier",
+          "lesley",
+          "atlas"
+        ],
+        "bans": [
+          "esmeralda",
+          "hirara",
+          "uranus",
+          "belerick",
+          "rafaela"
+        ]
+      },
+      "red": {
+        "picks": [
+          "barats",
+          "harley",
+          "selena",
+          "bruno",
+          "minotaur"
+        ],
+        "bans": [
+          "freya",
+          "marcel",
+          "kalea",
+          "sora",
+          "carmilla"
+        ]
+      }
+    },
+    {
+      "region": "EPL SEA",
+      "date": "December 25, 2026 - 17:30",
+      "length": "17:48",
+      "winner": "red",
+      "red": {
+        "picks": [
+          "alice",
+          "suyou",
+          "lunox",
+          "clint",
+          "kalea"
+        ],
+        "bans": [
+          "freya",
+          "hirara",
+          "aulus",
+          "sora",
+          "barats"
+        ]
+      },
+      "blue": {
+        "picks": [
+          "yu-zhong",
+          "harley",
+          "xavier",
+          "claude",
+          "carmilla"
+        ],
+        "bans": [
+          "esmeralda",
+          "valir",
+          "uranus",
+          "bruno",
+          "selena"
+        ]
+      }
     }
   ]
 }
