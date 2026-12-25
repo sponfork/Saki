@@ -62,6 +62,17 @@ describe('draft state', () => {
 })
 
 describe('scoring', () => {
+  it('drops lanes pros never play, when picks are in lane order', () => {
+    const json = { heroes: [hero('flex', ['Jungle', 'EXP']), hero('rare', ['Jungle', 'EXP']), ...['a', 'b', 'c', 'd'].map((x) => hero(x, ['Gold']))] }
+    const game = (jungler: string) => ({ winner: 'blue', blue: { picks: ['a', jungler, 'b', 'c', 'd'], bans: [] }, red: { picks: [], bans: [] } })
+    const games = [...Array(10).fill(game('flex')), ...Array(9).fill(game('rare'))]
+    const lanes = (pro: object, slug: string) => buildGameData(json as never, pro as never).heroes.get(slug)!.lanes
+    expect(lanes({ picks_in_lane_order: true, games }, 'flex')).toEqual(['Jungle'])
+    expect(lanes({ picks_in_lane_order: true, games }, 'rare')).toEqual(['Jungle', 'EXP']) // 9 picks: too few to say
+    expect(lanes({ picks_in_lane_order: true, games }, 'a')).toEqual(['Gold']) // never seen in a listed lane: keep the list
+    expect(lanes({ games }, 'flex')).toEqual(['Jungle', 'EXP'])
+  })
+
   it('counts lanes with flex heroes', () => {
     expect(lanesCovered([['EXP', 'Roam'], ['EXP']])).toBe(2)
   })

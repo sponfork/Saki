@@ -53,11 +53,32 @@ type TeamJson = { picks: string[]; bans: string[] }
 type TagsJson = { heroes: Record<string, { tags: string[]; checked: boolean }> }
 type GameJson = { winner: string; blue: TeamJson; red: TeamJson }
 
-export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: { label?: string; games: GameJson[] }, tagsJson?: TagsJson): GameData {
+type ProJson = { label?: string; picks_in_lane_order?: boolean; games: GameJson[] }
+
+// Liquipedia lists a team's picks lane by lane, in this order. Only trusted for files that say so.
+const PICK_ORDER = ['EXP', 'Jungle', 'Mid', 'Gold', 'Roam']
+const MIN_LANE_GAMES = 10 // with fewer pro picks, a lane nobody played proves nothing
+
+/** The hero's lanes minus those pros never used, e.g. Aulus: Jungle/EXP -> Jungle (see data.py). */
+function playedLanes(lanes: string[], slug: string, proJson?: ProJson): string[] {
+  if (!proJson?.picks_in_lane_order) return lanes
+  const seen: string[] = []
+  for (const g of proJson.games) {
+    for (const side of ['blue', 'red'] as const) {
+      const i = g[side].picks.indexOf(slug)
+      if (i >= 0) seen.push(PICK_ORDER[i])
+    }
+  }
+  if (seen.length < MIN_LANE_GAMES) return lanes
+  const played = lanes.filter((l) => seen.includes(l))
+  return played.length ? played : lanes
+}
+
+export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: ProJson, tagsJson?: TagsJson): GameData {
   const heroes = new Map<string, Hero>()
   for (const h of heroesJson.heroes) {
     heroes.set(h.slug, {
-      slug: h.slug, name: h.name, title: h.title ?? '', roles: h.roles, lanes: h.lanes,
+      slug: h.slug, name: h.name, title: h.title ?? '', roles: h.roles, lanes: playedLanes(h.lanes, h.slug, proJson),
       win_rate: h.win_rate, peak_phase: h.peak_phase ?? null, weak_phase: h.weak_phase ?? null,
       tags: tagsJson?.heroes[h.slug]?.tags ?? [], tags_checked: tagsJson?.heroes[h.slug]?.checked ?? false,
     })

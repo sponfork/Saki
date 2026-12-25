@@ -268,13 +268,36 @@ def test_strong_duo_outweighs_a_typical_counter_edge():
     assert synergy > WEIGHTS["counters"] * 2.5
 
 
+def test_lanes_pros_never_play_are_dropped():
+    heroes = {"heroes": [hero("flex", ["Jungle", "EXP"]), hero("rare", ["Jungle", "EXP"]), hero("odd", ["Mid", "Roam"]),
+                         *(hero(x, ["Gold"]) for x in "abcd")]}
+    def game(jungler): return {"winner": "blue", "blue": {"picks": ["a", jungler, "b", "c", "odd"], "bans": []},
+                               "red": {"picks": [], "bans": []}}
+    games = [game("flex")] * 10 + [game("rare")] * 9
+    lanes = lambda pro: {s: h.lanes for s, h in build_game_data(heroes, pro).heroes.items()}
+    got = lanes({"picks_in_lane_order": True, "games": games})
+    assert got["flex"] == ("Jungle",)                 # 10 picks, never EXP
+    assert got["rare"] == ("Jungle", "EXP")           # 9 picks: too few to say
+    assert got["odd"] == ("Roam",)
+    assert got["a"] == ("Gold",)                      # never seen in any listed lane: keep the list
+    assert lanes({"games": games})["flex"] == ("Jungle", "EXP")  # order not known to be lanes
+
+
+def test_stack_does_not_suggest_aulus_for_exp():
+    data = load_game_data("season")
+    exp = [s.slug for s in suggest(new_draft("ranked_stack"), data, len(data.heroes), lane="EXP")]
+    jungle = [s.slug for s in suggest(new_draft("ranked_stack"), data, len(data.heroes), lane="Jungle")]
+    assert "aulus" not in exp and "aulus" in jungle
+    assert load_game_data().heroes["aulus"].lanes == ("Jungle", "EXP")  # other formats keep the ranked lanes
+
+
 def test_stack_learns_from_games_after_the_season_reset():
     """The 5-stack experiment: its own pro games, a lower duo minimum, and evidence that says so."""
     stack = FORMATS["ranked_stack"]
     assert (stack.pro_data, FORMATS["mpl"].pro_data, FORMATS["ranked"].pro_data) == ("season", "mpl", "mpl")
     season, mpl = load_game_data(stack.pro_data), load_game_data()
     assert 0 < season.pro_games < mpl.pro_games
-    assert season.heroes == mpl.heroes and season.beats == mpl.beats  # counters don't change
+    assert season.heroes.keys() == mpl.heroes.keys() and season.beats == mpl.beats  # counters don't change
     meta = [e for e in suggest(new_draft("ranked_stack"), season, 1)[0].evidence if e["type"] == "meta"][0]
     assert (meta["source"], meta["pro_games"]) == (season.pro_label, season.pro_games)
     five = _duo_data(5, 4)

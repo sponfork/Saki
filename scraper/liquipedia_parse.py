@@ -128,7 +128,9 @@ def main():
         out = {
             "source": f"Liquipedia (CC-BY-SA 3.0): tier 1-3 tournament games since {SEASON_FROM} (ranked season {RANKED_SEASON})",
             "label": f"S{RANKED_SEASON} pro",  # how evidence names these games, instead of "MPL"
-            "note": out["note"], "games": games,
+            "note": out["note"],
+            "picks_in_lane_order": True,  # EXP, Jungle, Mid, Gold, Roam; the engine reads lanes from it
+            "games": games,
         }
     path = SEASON_MATCHES if season else PRO_MATCHES
     with open(path, "w", encoding="utf-8") as f:

@@ -9,6 +9,11 @@ from scraper.paths import HERO_TAGS, HEROES, PRO_MATCHES, SEASON_MATCHES
 # Which pro games a format learns from (`pro_data` in formats.json).
 PRO_SOURCES = {"mpl": PRO_MATCHES, "season": SEASON_MATCHES}
 
+# Liquipedia lists a team's picks lane by lane, in this order. Only trusted for files that say
+# "picks_in_lane_order" (checked against single-lane heroes in tests/test_liquipedia_parse.py).
+PICK_ORDER = ("EXP", "Jungle", "Mid", "Gold", "Roam")
+MIN_LANE_GAMES = 10  # with fewer pro picks, a lane nobody played proves nothing
+
 
 @dataclass(frozen=True)
 class Hero:
@@ -65,11 +70,27 @@ class GameData:
         return self.pro.get(slug, ProStats()).presence(self.pro_games)
 
 
+def played_lanes(lanes: list[str], slug: str, pro_json: dict | None) -> tuple[str, ...]:
+    """The hero's lanes minus those pros never used, e.g. Aulus: Jungle/EXP -> Jungle.
+
+    mlbbhub's lanes describe normal ranked games. A hero's pro presence is earned in the lanes
+    pros play, so it must not recommend the hero somewhere else.
+    """
+    if not (pro_json or {}).get("picks_in_lane_order"):
+        return tuple(lanes)
+    seen = [PICK_ORDER[g[side]["picks"].index(slug)] for g in pro_json["games"]
+            for side in ("blue", "red") if slug in g[side]["picks"]]
+    if len(seen) < MIN_LANE_GAMES:
+        return tuple(lanes)
+    return tuple(x for x in lanes if x in seen) or tuple(lanes)
+
+
 def build_game_data(heroes_json: dict, pro_json: dict | None = None,
                     tags_json: dict | None = None) -> GameData:
     tags = (tags_json or {}).get("heroes", {})
     heroes = {
-        h["slug"]: Hero(h["slug"], h["name"], tuple(h["roles"]), tuple(h["lanes"]),
+        h["slug"]: Hero(h["slug"], h["name"], tuple(h["roles"]),
+                        played_lanes(h["lanes"], h["slug"], pro_json),
                         h["win_rate"], h.get("peak_phase"), h.get("weak_phase"), h.get("title", ""),
                         tuple(tags.get(h["slug"], {}).get("tags", ())), tags.get(h["slug"], {}).get("checked", False))
         for h in heroes_json["heroes"]

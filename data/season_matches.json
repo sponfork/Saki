@@ -2,6 +2,7 @@
   "source": "Liquipedia (CC-BY-SA 3.0): tier 1-3 tournament games since 2026-12-17 (ranked season 43)",
   "label": "S43 pro",
   "note": "pick/ban lists are per team; their order is not guaranteed to be draft order",
+  "picks_in_lane_order": true,
   "games": [
     {
       "region": "M8",

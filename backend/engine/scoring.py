@@ -34,6 +34,7 @@ BAN score for team S banning hero c:
 
 PRO DATA: `data` decides which pro games presence and duos come from. Callers load the format's
 pro_data ("mpl", or "season" = tournament games since the last ranked season reset).
+With "season", a hero also loses the lanes pros never play them in (data.py: played_lanes).
 
 LANE FILTER: suggest(..., lane="Jungle") ranks only heroes who can play that lane.
 It doesn't change any score, it just narrows the list (so factors still add up).

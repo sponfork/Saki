@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+from backend.engine.data import PICK_ORDER
 from scraper.liquipedia_parse import ParseError, iso_date, make_resolver, parse_alias_table, parse_wikitext
 from scraper.liquipedia import SEASON_FROM
 from scraper.names import normalize_name
@@ -103,6 +104,16 @@ def test_iso_date_handles_the_wikis_spacing():
 
 def test_unplayed_maps_are_skipped(resolve):
     assert parse_wikitext(WIKITEXT.replace("winner=2", "winner="), "M8", resolve) == []
+
+
+def test_season_picks_are_in_lane_order():
+    """The engine reads lanes from pick order, so check it with heroes who have only one lane."""
+    heroes = json.loads(HEROES.read_text(encoding="utf-8"))["heroes"]
+    only = {h["slug"]: h["lanes"][0] for h in heroes if len(h["lanes"]) == 1}
+    games = json.loads(SEASON_MATCHES.read_text(encoding="utf-8"))["games"]
+    hits = [only[s] == lane for g in games for side in ("blue", "red")
+            for s, lane in zip(g[side]["picks"], PICK_ORDER) if s in only]
+    assert sum(hits) / len(hits) > 0.9
 
 
 def test_season_games_are_all_after_the_reset():
