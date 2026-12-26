@@ -21,7 +21,8 @@ export interface Env {
 }
 
 // Built once per Worker instance and reused across requests (like lru_cache in Python).
-const data = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never)
+const data = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never, undefined, false)
+const proLanesData = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never)
 const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never, [seasonJson] as never, seasonRates)
 const cache = new Map<string, string>()
 
@@ -31,7 +32,7 @@ export default {
     if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
       const model = env.GROQ_MODEL || 'qwen/qwen3.8-27b'
       const deps: Deps = {
-        data, seasonData, model, cache,
+        data, proLanesData, seasonData, model, cache,
         explainer: env.GROQ_API_KEY ? new GroqExplainer(env.GROQ_API_KEY, model) : null,
       }
       return handleApi(request, deps)

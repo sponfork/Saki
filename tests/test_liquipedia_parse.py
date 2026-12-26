@@ -116,6 +116,17 @@ def test_season_picks_are_in_lane_order():
     assert sum(hits) / len(hits) > 0.9
 
 
+def test_mpl_picks_are_in_lane_order():
+    """Heroes who only play Jungle or Gold sit in that slot. EXP and Roam heroes match less often
+    because pros move them on purpose (Belerick EXP, Rafaela Mid), not because the order is loose."""
+    heroes = json.loads(HEROES.read_text(encoding="utf-8"))["heroes"]
+    only = {h["slug"]: h["lanes"][0] for h in heroes if h["lanes"] in (["Jungle"], ["Gold"])}
+    data = json.loads(PRO_MATCHES.read_text(encoding="utf-8"))
+    hits = [only[s] == lane for g in data["games"] for side in ("blue", "red")
+            for s, lane in zip(g[side]["picks"], PICK_ORDER) if s in only]
+    assert data["picks_in_lane_order"] and sum(hits) / len(hits) > 0.97
+
+
 def test_season_games_are_all_after_the_reset():
     with open(SEASON_MATCHES, encoding="utf-8") as f:
         games = json.load(f)["games"]

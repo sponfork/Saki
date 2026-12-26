@@ -276,13 +276,24 @@ def test_lanes_pros_never_play_are_dropped():
     def game(jungler): return {"winner": "blue", "blue": {"picks": ["a", jungler, "b", "c", "odd"], "bans": []},
                                "red": {"picks": [], "bans": []}}
     games = [game("flex")] * 10 + [game("rare")] * 9
-    lanes = lambda pro: {s: h.lanes for s, h in build_game_data(heroes, pro).heroes.items()}
+    lanes = lambda pro, **kw: {s: h.lanes for s, h in build_game_data(heroes, pro, **kw).heroes.items()}
     got = lanes({"picks_in_lane_order": True, "games": games})
     assert got["flex"] == ("Jungle",)                 # 10 picks, never EXP
     assert got["rare"] == ("Jungle", "EXP")           # 9 picks: too few to say
     assert got["odd"] == ("Roam",)
     assert got["a"] == ("Gold",)                      # never seen in any listed lane: keep the list
     assert lanes({"games": games})["flex"] == ("Jungle", "EXP")  # order not known to be lanes
+    assert lanes({"picks_in_lane_order": True, "games": games}, pro_lanes=False)["flex"] == ("Jungle", "EXP")
+
+
+def test_a_lane_pros_rarely_play_is_dropped():
+    heroes = {"heroes": [hero("flex", ["Jungle", "EXP"]), *(hero(x, ["Gold"]) for x in "abcd")]}
+    def game(*picks): return {"winner": "blue", "blue": {"picks": list(picks), "bans": []}, "red": {"picks": [], "bans": []}}
+    def lanes(exp, jungle):
+        games = [game("flex", "a", "b", "c", "d")] * exp + [game("a", "flex", "b", "c", "d")] * jungle
+        return build_game_data(heroes, {"picks_in_lane_order": True, "games": games}).heroes["flex"].lanes
+    assert lanes(exp=1, jungle=19) == ("Jungle",)          # 5%: a one-off
+    assert lanes(exp=2, jungle=18) == ("Jungle", "EXP")    # 10%: a flex
 
 
 def test_stack_does_not_suggest_aulus_for_exp():
@@ -290,7 +301,33 @@ def test_stack_does_not_suggest_aulus_for_exp():
     exp = [s.slug for s in suggest(new_draft("ranked_stack"), data, len(data.heroes), lane="EXP")]
     jungle = [s.slug for s in suggest(new_draft("ranked_stack"), data, len(data.heroes), lane="Jungle")]
     assert "aulus" not in exp and "aulus" in jungle
-    assert load_game_data().heroes["aulus"].lanes == ("Jungle", "EXP")  # other formats keep the ranked lanes
+    assert load_game_data().heroes["aulus"].lanes == ("Jungle", "EXP")  # Ranked keeps the ranked lanes
+
+
+def test_tournament_uses_the_lanes_pros_play():
+    """Harley: Jungle in all 49 MPL picks, so next to another jungler he isn't a Mid, he's a clash."""
+    data = load_game_data(FORMATS["mpl"].pro_data)
+    assert data.heroes["harley"].lanes == ("Jungle",)
+    assert data.heroes["gloo"].lanes == ("Roam",)             # 1 EXP game in 96 doesn't make him a flex
+    assert data.heroes["alice"].lanes == ("EXP", "Jungle")    # 30% Jungle: a real flex
+    state = DraftState("mpl", (SKIP,) * 6 + ("suyou",))
+    state = apply(apply(state, "atlas", data), "kimmy", data)  # blue has a jungler and picks again
+    assert score_pick(state, "blue", "harley", data).factors["lane"] < 0
+    assert "harley" not in [s.slug for s in suggest(state, data, len(data.heroes))]
+    assert load_game_data(FORMATS["ranked"].pro_data).heroes["harley"].lanes == ("Jungle", "Mid")
+
+
+def test_late_bans_skip_heroes_the_enemy_has_no_lane_for():
+    data = load_game_data(FORMATS["mpl"].pro_data)
+    # Blue: Suyou (Jungle), Lukas (EXP), Bruno (Gold). Red bans first in the second ban phase.
+    state = DraftState("mpl", (SKIP,) * 6 + ("suyou", "atlas", "kimmy", "lukas", "bruno", "eudora"))
+    assert (current_step(state).side, current_step(state).action) == ("red", "ban")
+    top = suggest(state, data, len(data.heroes))
+    assert top and all({"Mid", "Roam"} & set(data.heroes[s.slug].lanes) for s in top)
+    # You can still ask for a lane they have covered.
+    assert suggest(state, data, 5, lane="Jungle")
+    # First ban phase: nobody has picked, so every hero is a candidate.
+    assert len(suggest(new_draft("mpl"), data, len(data.heroes))) == len(data.heroes)
 
 
 def _stack_picks(data, *picks):
@@ -357,7 +394,7 @@ def test_a_forced_off_lane_pick_counts_in_that_lane():
 def test_stack_learns_from_games_after_the_season_reset():
     """The 5-stack experiment: its own pro games, a lower duo minimum, and evidence that says so."""
     stack = FORMATS["ranked_stack"]
-    assert (stack.pro_data, FORMATS["mpl"].pro_data, FORMATS["ranked"].pro_data) == ("season", "mpl", "mpl")
+    assert (stack.pro_data, FORMATS["mpl"].pro_data, FORMATS["ranked"].pro_data) == ("season", "mpl_pro_lanes", "mpl")
     season, mpl = load_game_data(stack.pro_data), load_game_data()
     assert 0 < season.pro_games < mpl.pro_games
     assert season.heroes.keys() == mpl.heroes.keys()

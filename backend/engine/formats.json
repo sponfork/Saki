@@ -4,6 +4,7 @@
     "short": "TOURNAMENT",
     "pro_weight": 1.0,
     "untested_weight": 1.0,
+    "pro_data": "mpl_pro_lanes",
     "description": "Ban 3 each (blue first), picks 1-2-2-1 (blue first), ban 2 each (red first), picks 1-2-1 (red has last pick).",
     "steps": [
       {"side": "blue", "action": "ban"},

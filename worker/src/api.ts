@@ -12,7 +12,8 @@ import { LANES, suggest, type Suggestion } from './engine/scoring'
 import { buildMessages, explain, LLMBusy, type Explainer } from './llm/saki'
 
 export interface Deps {
-  data: GameData // heroes + MPL games (hero pages and most formats)
+  data: GameData // heroes + MPL games (hero pages and Ranked)
+  proLanesData: GameData // the same, with heroes only in the lanes pros play (formats with pro_data "mpl_pro_lanes")
   seasonData: GameData // heroes + tournament games since the last season reset (formats with pro_data "season")
   explainer: Explainer | null // null when GROQ_API_KEY isn't set
   model: string
@@ -51,8 +52,11 @@ function parseDraftIn(body: unknown): { format: string; choices: string[]; n: nu
 }
 
 /** The data a format learns from. An unknown format is rejected later, in replay. */
-const draftData = (deps: Deps, format: string): GameData =>
-  Object.hasOwn(FORMATS, format) && FORMATS[format].pro_data === 'season' ? deps.seasonData : deps.data
+const draftData = (deps: Deps, format: string): GameData => {
+  const source = Object.hasOwn(FORMATS, format) ? FORMATS[format].pro_data : 'mpl'
+  if (source === 'season') return deps.seasonData
+  return source === 'mpl_pro_lanes' ? deps.proLanesData : deps.data
+}
 
 /** Rebuild the draft from the list of choices, checking every move is legal. */
 function replay(format: string, choices: string[], data: GameData): DraftState {

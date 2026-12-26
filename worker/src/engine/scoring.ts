@@ -247,7 +247,12 @@ export function suggest(state: DraftState, data: GameData, n = 5, lane: string |
     .map((c) => score(state, step.side, c, data))
   // Higher score first; slug breaks ties (code-point order, like Python) -> deterministic.
   ranked.sort((a, b) => b.score - a.score || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0))
-  // Never offer a lane conflict while something else fits. With a lane filter the user asked for that lane.
-  const fitting = step.action === 'pick' && lane === null ? ranked.filter((s) => s.factors.lane > 0) : []
+  // Never offer a lane conflict while something else fits, or a ban the enemy has no lane for.
+  // With a lane filter the user asked for that lane.
+  let fitting: Suggestion[] = []
+  if (lane === null) {
+    if (step.action === 'pick') fitting = ranked.filter((s) => s.factors.lane > 0)
+    else if (heroes(state, other(step.side), 'pick').length) fitting = ranked.filter((s) => 'enemy_lane' in s.factors)
+  }
   return (fitting.length ? fitting : ranked).slice(0, n)
 }

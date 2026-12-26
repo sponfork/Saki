@@ -15,7 +15,8 @@ import { heroProfile } from '../src/engine/profile'
 import { suggest } from '../src/engine/scoring'
 import { buildMessages } from '../src/llm/saki'
 
-const mplData = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never)
+const mplData = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never, undefined, false)
+const proLanesData = buildGameData(heroesJson as never, proJson as never, tagsJson as never, [proJson, seasonJson] as never)
 const seasonData = buildGameData(heroesJson as never, seasonJson as never, tagsJson as never, [seasonJson] as never, seasonRates)
 
 type Position = { format: string; choices: string[]; suggestions: unknown[]; fact_sheet?: string; lane?: string; matchup: unknown }
@@ -26,7 +27,7 @@ describe('parity with the Python engine', () => {
   it('has fixtures', () => expect(positions.length).toBeGreaterThan(100))
 
   it.each(positions.map((p, i) => [i, p] as const))('position %i: same suggestions and fact sheet', (_, p) => {
-    const data = FORMATS[p.format].pro_data === 'season' ? seasonData : mplData
+    const data = { mpl: mplData, mpl_pro_lanes: proLanesData, season: seasonData }[FORMATS[p.format].pro_data]!
     let state = newDraft(p.format)
     for (const c of p.choices) state = apply(state, c, data)
     const sug = suggest(state, data, 15, p.lane ?? null)

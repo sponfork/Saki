@@ -15,6 +15,7 @@ PRO_SOURCES = {"mpl": PRO_MATCHES, "season": SEASON_MATCHES}
 # "picks_in_lane_order" (checked against single-lane heroes in tests/test_liquipedia_parse.py).
 PICK_ORDER = ("EXP", "Jungle", "Mid", "Gold", "Roam")
 MIN_LANE_GAMES = 10  # with fewer pro picks, a lane nobody played proves nothing
+MIN_LANE_SHARE = 0.1  # a lane needs this share of the hero's pro picks; less is a one-off, not a flex
 
 
 @dataclass(frozen=True)
@@ -78,7 +79,7 @@ class GameData:
 
 
 def played_lanes(lanes: list[str], slug: str, pro_json: dict | None) -> tuple[str, ...]:
-    """The hero's lanes minus those pros never used, e.g. Aulus: Jungle/EXP -> Jungle.
+    """The hero's lanes minus those pros (almost) never use, e.g. Aulus: Jungle/EXP -> Jungle.
 
     mlbbhub's lanes describe normal ranked games. A hero's pro presence is earned in the lanes
     pros play, so it must not recommend the hero somewhere else.
@@ -89,19 +90,20 @@ def played_lanes(lanes: list[str], slug: str, pro_json: dict | None) -> tuple[st
             for side in ("blue", "red") if slug in g[side]["picks"]]
     if len(seen) < MIN_LANE_GAMES:
         return tuple(lanes)
-    return tuple(x for x in lanes if x in seen) or tuple(lanes)
+    return tuple(x for x in lanes if seen.count(x) >= MIN_LANE_SHARE * len(seen)) or tuple(lanes)
 
 
 def build_game_data(heroes_json: dict, pro_json: dict | None = None,
                     tags_json: dict | None = None, all_pro: Sequence[dict] = (),
-                    season_rates: dict | None = None) -> GameData:
-    """season_rates: season_win_rates.json, to use nothing measured before the season reset. Its win
+                    season_rates: dict | None = None, pro_lanes: bool = True) -> GameData:
+    """pro_lanes: suggest heroes only for the lanes pros play them in. False keeps mlbbhub's lanes (Ranked).
+    season_rates: season_win_rates.json, to use nothing measured before the season reset. Its win
     rates replace mlbbhub's older ones; counter edges and game phases have no post-reset version, so
     they are left out."""
     tags = (tags_json or {}).get("heroes", {})
     heroes = {
         h["slug"]: Hero(h["slug"], h["name"], tuple(h["roles"]),
-                        played_lanes(h["lanes"], h["slug"], pro_json),
+                        played_lanes(h["lanes"], h["slug"], pro_json) if pro_lanes else tuple(h["lanes"]),
                         season_rates["win_rates"][h["slug"]] if season_rates else h["win_rate"],
                         None if season_rates else h.get("peak_phase"),
                         None if season_rates else h.get("weak_phase"), h.get("title", ""),
@@ -150,7 +152,11 @@ def build_game_data(heroes_json: dict, pro_json: dict | None = None,
 
 @lru_cache(maxsize=None)
 def load_game_data(source: str = "mpl") -> GameData:
-    """Heroes + one set of pro games (a PRO_SOURCES key). Each is loaded once per process (lru_cache)."""
+    """Heroes + one set of pro games. Each is loaded once per process (lru_cache).
+
+    source: a PRO_SOURCES key, or "mpl_pro_lanes" = the MPL games with heroes only in the lanes pros
+    play them in (Tournament). Plain "mpl" keeps the ranked lanes, for Ranked and the hero pages.
+    """
     with open(HEROES, encoding="utf-8") as f:
         heroes_json = json.load(f)
     pro = {}
@@ -162,4 +168,6 @@ def load_game_data(source: str = "mpl") -> GameData:
     if source == "season":
         with open(SEASON_RATES, encoding="utf-8") as f:
             return build_game_data(heroes_json, pro[source], tags_json, [pro[source]], json.load(f))
-    return build_game_data(heroes_json, pro[source], tags_json, list(pro.values()))
+    if source not in ("mpl", "mpl_pro_lanes"):
+        raise ValueError(f"unknown pro data {source!r}")
+    return build_game_data(heroes_json, pro["mpl"], tags_json, list(pro.values()), pro_lanes=source == "mpl_pro_lanes")

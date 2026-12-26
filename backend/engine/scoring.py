@@ -38,12 +38,13 @@ BAN score for team S banning hero c:
   untested        as for picks, x enemy_untested_weight: would the enemy even pick it?
 
 LANE CONFLICTS: without a lane filter, suggest() only offers picks that take an open lane.
+The same goes for bans once the enemy has picks: a hero they have no lane for isn't worth a ban.
 
 PRO DATA: `data` decides which pro games presence and duos come from. Callers load the format's
-pro_data ("mpl", or "season" = tournament games since the last ranked season reset).
+pro_data ("mpl", "mpl_pro_lanes", or "season" = tournament games since the last ranked season reset).
 "season" also swaps in post-reset ranked win rates and has no counter edges (none are known to be
 post-reset), so counters, countered, exposure and threat stay out of 5-stack scores.
-With "season", a hero also loses the lanes pros never play them in (data.py: played_lanes).
+With "season" and "mpl_pro_lanes", a hero loses the lanes pros (almost) never play them in (data.py: played_lanes).
 
 LANE FILTER: suggest(..., lane="Jungle") ranks only heroes who can play that lane.
 It doesn't change any score, it just narrows the list (so factors still add up).
@@ -283,6 +284,9 @@ def suggest(state: DraftState, data: GameData, n: int = 5, lane: str | None = No
                   and (lane is None or lane in data.heroes[h].lanes)]
     ranked = sorted((score(state, step.side, c, data) for c in candidates),
                     key=lambda s: (-s.score, s.slug))  # slug breaks ties -> deterministic
-    if step.action == "pick" and lane is None:  # with a lane filter the user asked for that lane
-        ranked = [s for s in ranked if s.factors["lane"] > 0] or ranked
+    if lane is None:  # with a lane filter the user asked for that lane
+        if step.action == "pick":
+            ranked = [s for s in ranked if s.factors["lane"] > 0] or ranked
+        elif state.heroes(other(step.side), "pick"):  # don't ban what the enemy has no lane for
+            ranked = [s for s in ranked if "enemy_lane" in s.factors] or ranked
     return ranked[:n]

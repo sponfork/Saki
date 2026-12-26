@@ -29,7 +29,7 @@ from backend.engine.formats import FORMATS
 from backend.engine.matchup import EVEN_MARGIN, _side_score
 from scraper.paths import HEROES
 
-SOURCE_FORMAT = {"mpl": "mpl", "season": "ranked_stack"}  # whose min_synergy_games applies
+SOURCE_FORMAT = {"mpl": "mpl", "season": "ranked_stack"}  # whose data and min_synergy_games apply
 
 
 def game_date(game: dict) -> datetime:
@@ -100,7 +100,7 @@ def main():
     games = json.loads(PRO_SOURCES[source].read_text(encoding="utf-8"))["games"]
     games.sort(key=game_date)
     blue_won = [g["winner"] == "blue" for g in games]
-    data = load_game_data(source)
+    data = load_game_data(FORMATS[SOURCE_FORMAT[source]].pro_data)
     leads = [factor_leads(g, data) for g in games]
     totals = [x["total"] for x in leads]
 

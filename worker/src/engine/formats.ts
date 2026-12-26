@@ -24,7 +24,7 @@ export interface DraftFormat {
   untested_weight: number // penalty for picking a hero pros don't use; 0 = off
   enemy_untested_weight: number // same for bans; defaults to untested_weight
   untested_below: number // picks + bans from which a hero counts as tested
-  pro_data: string // which pro games to learn from: "mpl" or "season" (since the last season reset)
+  pro_data: string // which pro games to learn from: "mpl", "mpl_pro_lanes" (heroes only in the lanes pros play) or "season" (since the last season reset)
   test: boolean // test mode: shown apart from the main formats, not counted on the homepage
 }
 

@@ -61,8 +61,9 @@ type ProJson = { label?: string; picks_in_lane_order?: boolean; games: GameJson[
 // Liquipedia lists a team's picks lane by lane, in this order. Only trusted for files that say so.
 const PICK_ORDER = ['EXP', 'Jungle', 'Mid', 'Gold', 'Roam']
 const MIN_LANE_GAMES = 10 // with fewer pro picks, a lane nobody played proves nothing
+const MIN_LANE_SHARE = 0.1 // a lane needs this share of the hero's pro picks; less is a one-off, not a flex
 
-/** The hero's lanes minus those pros never used, e.g. Aulus: Jungle/EXP -> Jungle (see data.py). */
+/** The hero's lanes minus those pros (almost) never use, e.g. Aulus: Jungle/EXP -> Jungle (see data.py). */
 function playedLanes(lanes: string[], slug: string, proJson?: ProJson): string[] {
   if (!proJson?.picks_in_lane_order) return lanes
   const seen: string[] = []
@@ -73,16 +74,17 @@ function playedLanes(lanes: string[], slug: string, proJson?: ProJson): string[]
     }
   }
   if (seen.length < MIN_LANE_GAMES) return lanes
-  const played = lanes.filter((l) => seen.includes(l))
+  const played = lanes.filter((l) => seen.filter((x) => x === l).length >= MIN_LANE_SHARE * seen.length)
   return played.length ? played : lanes
 }
 
-/** seasonRates: use nothing measured before the season reset. See build_game_data in data.py. */
-export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: ProJson, tagsJson?: TagsJson, allPro: ProJson[] = [], seasonRates?: { win_rates: Record<string, number> }): GameData {
+/** proLanes: suggest heroes only for the lanes pros play them in; false keeps mlbbhub's lanes (Ranked).
+ * seasonRates: use nothing measured before the season reset. See build_game_data in data.py. */
+export function buildGameData(heroesJson: { heroes: HeroJson[] }, proJson?: ProJson, tagsJson?: TagsJson, allPro: ProJson[] = [], seasonRates?: { win_rates: Record<string, number> }, proLanes = true): GameData {
   const heroes = new Map<string, Hero>()
   for (const h of heroesJson.heroes) {
     heroes.set(h.slug, {
-      slug: h.slug, name: h.name, title: h.title ?? '', roles: h.roles, lanes: playedLanes(h.lanes, h.slug, proJson), all_lanes: h.lanes,
+      slug: h.slug, name: h.name, title: h.title ?? '', roles: h.roles, lanes: proLanes ? playedLanes(h.lanes, h.slug, proJson) : h.lanes, all_lanes: h.lanes,
       win_rate: seasonRates ? seasonRates.win_rates[h.slug] : h.win_rate,
       peak_phase: seasonRates ? null : h.peak_phase ?? null, weak_phase: seasonRates ? null : h.weak_phase ?? null,
       tags: tagsJson?.heroes[h.slug]?.tags ?? [], tags_checked: tagsJson?.heroes[h.slug]?.checked ?? false,

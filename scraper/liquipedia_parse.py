@@ -122,6 +122,7 @@ def main():
     out = {
         "source": f"Liquipedia (CC-BY-SA 3.0): MPL ID/PH/MY Season {SEASON} regular season + playoffs",
         "note": "pick/ban lists are per team; their order is not guaranteed to be draft order",
+        "picks_in_lane_order": True,  # EXP, Jungle, Mid, Gold, Roam; the engine reads lanes from it
         "games": games,
     }
     if season:
@@ -129,7 +130,7 @@ def main():
             "source": f"Liquipedia (CC-BY-SA 3.0): tier 1-3 tournament games since {SEASON_FROM} (ranked season {RANKED_SEASON})",
             "label": f"S{RANKED_SEASON} pro",  # how evidence names these games, instead of "MPL"
             "note": out["note"],
-            "picks_in_lane_order": True,  # EXP, Jungle, Mid, Gold, Roam; the engine reads lanes from it
+            "picks_in_lane_order": True,
             "games": games,
         }
     path = SEASON_MATCHES if season else PRO_MATCHES

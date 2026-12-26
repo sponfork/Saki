@@ -1,6 +1,7 @@
 {
   "source": "Liquipedia (CC-BY-SA 3.0): MPL ID/PH/MY Season 18 regular season + playoffs",
   "note": "pick/ban lists are per team; their order is not guaranteed to be draft order",
+  "picks_in_lane_order": true,
   "games": [
     {
       "region": "ID",

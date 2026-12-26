@@ -43,7 +43,7 @@ class DraftFormat:
     enemy_untested_weight: float = 0.0
     # Picks + bans in pro games from which a hero counts as tested. Lower for a small sample.
     untested_below: int = 10
-    # Which pro games to learn from: a key of PRO_SOURCES in data.py.
+    # Which pro games to learn from: see load_game_data in data.py.
     pro_data: str = "mpl"
     # Test mode: offered in the UI apart from the main formats and not counted on the homepage.
     test: bool = False
